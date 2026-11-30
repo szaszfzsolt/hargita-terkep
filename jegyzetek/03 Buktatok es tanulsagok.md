@@ -61,3 +61,7 @@ Amibe belefutottunk (vagy várhatóan belefutunk), és hogyan oldottuk meg.
 **Mi történt:** böngészőnagyítás (Ctrl + görgő) közben a bal és a jobb oldali panel összecsukódott, csak a szerkesztő és a térkép látszott. A Ctrl+0 (nagyítás visszaállítása) és az F5 (újratöltés) nem állította vissza.
 **Megoldás:** a panelek szélén lévő szaggatott függőleges vonalat (a képernyő bal és jobb szélén, kb. a szerkesztő magasságában) kell az egérrel befelé húzni.
 **Tanulság:** a Chrome Fordítója (angol → magyar) is zavarhatja az oldalt; az Earth Engine-hez érdemes kikapcsolni (⋮ → „Soha ne fordítsa az angol nyelvet").
+
+### 2026-11-30 – Felülírt Earth Engine-app
+- Mi történt: a T01 app forrását a T02 kódja írta felül, két cím ugyanazt mutatta három hétig.
+- Megoldás: Apps → a jó app ceruzája → Overwrite with current contents of editor (a jó szkripttel a szerkesztőben) → Update. Frissítés előtt mindig nézd meg az App Details ablak címét és URL-jét.

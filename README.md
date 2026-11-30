@@ -9,7 +9,7 @@ Indult: 2026. november 4.
 
 **Kezdőlap mind a négy térképpel: https://szaszfzsolt.github.io/hargita-terkep/**
 
-Mind böngészőben fut, bejelentkezés nélkül (telefonon, okostáblán is). Az első kettő ugyanarra a nyári műholdképre nyílik, de mást mutat: az első **a megye mai képét**, a második **a változást két év között**.
+Mind böngészőben fut, bejelentkezés nélkül (telefonon, okostáblán is). Az első **a megye mai képét** mutatja, a második **a változást két év között**.
 
 | Térkép | Mire jó | Mit kell kipróbálni |
 |---|---|---|

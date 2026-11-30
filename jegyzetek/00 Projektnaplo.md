@@ -126,7 +126,7 @@
 - Részletek és tanulságok: [[T07 Arviz]]. A téma app nélkül lezárva.
 
 ## 2026-11-30 – Rendrakás
-- README: mindhárom közzétett app (a T03 eddig hiányzott), mindegyiknél mire jó és mit érdemes kipróbálni – az első kettő ugyanarra a műholdképre nyílik, ezért tűnt egyformának.
+- README: mindhárom közzétett app (a T03 eddig hiányzott), mindegyiknél mire jó és mit érdemes kipróbálni.
 - Témák áttekintése, T03 és T07 jegyzet, szkript-README és ez a napló frissítve.
 
 ## 2026-11-30 – T04 Fogyó hó beköltözik (`web/`)
@@ -135,3 +135,9 @@
 - Közzététel: `.github/workflows/pages.yml` a `web/` mappát teszi ki GitHub Pagesre minden feltöltéskor (a Pages magától csak a gyökeret vagy a `docs/`-ot tudná).
 - **Teendő (Zsolt), egyszer:** GitHub → a repó **Settings** → **Pages** → Build and deployment / Source: **GitHub Actions**. Utána: **Actions** fül → „GitHub Pages (web mappa)” → **Run workflow**. Cím: https://szaszfzsolt.github.io/hargita-terkep/
 - Forrás és frissítés: lásd [[T04 Hoboritottsag]] (mindig a műhelyben javítunk, a kész oldalt ide másoljuk).
+
+## 2026-11-30 – Hiba: a T01 app az erdőváltozás kódját futtatta (javítva)
+- Tünet (Zsolt vette észre): a `hargita-megye-muholdrol` és a `hargita-erdovaltozas` cím ugyanazt az appot mutatta (a T02 erdőváltozást). Az alaptérkép közzétett változata „elveszett”.
+- Ok (valószínű): a T02 v2.5 frissítésekor (2026-11-06 este) a T01 appot írtuk felül az erdős kóddal („Overwrite with current contents of editor” rossz appnál).
+- Javítás: Code Editor → `T01_proba/app_v1` (benne a `T01_app_v3.js` kódja) → Run → Apps → *Hargita megye műholdról* (ceruza) → Overwrite with current contents of editor → Update. Inkognitóban ellenőrizve: működik.
+- **Tanulság:** app frissítése előtt az App Details ablak **címét és URL-jét** ellenőrizni; frissítés után mindkét appot inkognitóban megnézni.
