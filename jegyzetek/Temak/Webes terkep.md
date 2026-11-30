@@ -17,6 +17,15 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - Körrepülés gomb (lassú forgás, egy érintés megállítja), látnivalók gombjai: Szent Anna-tó és Mohos, Madarasi-Hargita, Gyilkos-tó, Gyergyói- és Csíki-medence, az egész megye.
 - A domborzati modell (Mapzen Joerd, nálunk kb. 30 m-es SRTM) ennél élesebbet nem ad; a T06-hoz a Copernicus DEM-ből saját csempe lehetne.
 
+## Fogyó hó téma (v1.2, 2026-11-30 este)
+- Panel → **Téma: ❄ Fogyó hó**. Mit mutasson: változás / 2002–2011 / 2016–2025; hogyan: községenként (kitöltött községek) vagy részletesen (500 m-es képpontok).
+- Adat: `python3 szkriptek/web/ho_adat.py` a kész T04-oldalból (`web/hargita-fogyo-ho.html`) készíti a `web/adat/ho.js`-t (620 KB, csak a téma választásakor töltődik be). A községek román név alapján párosítva (6 eltérő magyar névalak volt, pl. Gyergyóditró ↔ Ditró, Galambod ↔ Galambfalva). A T04-képek lon/lat-ban lineárisak (6 állomásból: eltérés < 0,0001), ezeket soronként Mercatorra vetítjük. **Ha a T04 frissül, ezt a szkriptet újra kell futtatni.**
+- Községre kattintva a kártyán: két időszak átlaga, változás, 24 tél oszlopdiagramja, trend és szignifikancia.
+
+## Nyomtatható községlap (v1.2)
+- A községkártyán „🖨 Nyomtatható községlap (A4)”: egy rejtett, 760×598-as (×2 felbontású) második térkép rajzolja meg a községet, ebből kép lesz; mellé északjel, lépték (és kb. méretarány), jelmagyarázat, adatok, a falvak táblázata (népességgel), forrásmegjelölés és link. Ha a Fogyó hó téma be van kapcsolva, a hó-számok és a grafikon is rákerül; különben „Megfigyelések” sorok a diákoknak.
+- Nyomtatás: a böngésző nyomtatás ablaka (A4, álló, „Háttérgrafika” be) → papír vagy PDF. A környék nyomtatásban világos (kevesebb tinta). 9-nél több falunál sűrűbb táblázat, a térkép rugalmasan kisebb (min. 95 mm), így Siménfalva (14 falu) is elfér egy lapon.
+
 ## Következő lépések (javaslat)
 1. Élő ellenőrzés okostáblán és telefonon (Zsolt).
 2. Témarétegek beköltöztetése: T04 havas napok (községenként színezve), T02 vágások (EE-exportból PMTiles/PNG), T03 inverzió (MODIS éjszakai átlag).

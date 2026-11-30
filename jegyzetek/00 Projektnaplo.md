@@ -150,3 +150,4 @@
 - **Élesben még nem láttuk** (a munkakörnyezetből a csempeszolgáltatók nem érhetők el): Zsolt nézze meg a valódi képeket, főleg a 2018-as és 2020-as EOX-réteget és a domborzati színeket.
 - Részletek, következő lépések: [[Webes terkep]].
 - 18:10 – 3D v1.1: magasságnagyítás-csúszka (×1–×4), Nap iránya csúszka, árnyékok a műholdképen, égbolt/pára, körrepülés, 6 látnivaló-gomb. html-ellenőrző: 0 JS-hiba.
+- 19:00 – v1.2: Fogyó hó téma a webes térképen (községenként és 500 m-es képpontokkal, kártyán grafikon), nyomtatható A4-es községlap. html-ellenőrző 0 hiba; PDF-próba Bögözzel és Siménfalvával (14 falu): egy lapra fér. Részletek: [[Webes terkep]].
