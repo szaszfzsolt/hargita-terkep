@@ -149,4 +149,4 @@
 - Ellenőrzés: html-ellenőrző 4 méretben, minden gomb, régi iPhone-utánzással: 0 JS-hiba (a jelzett „internetet használ” sorok a háttércsempék, ez szándékos). Tanulság: a MapLibre `setTiles` csempehiba után összeomlott a rajzolásban → évenként külön réteg.
 - **Élesben még nem láttuk** (a munkakörnyezetből a csempeszolgáltatók nem érhetők el): Zsolt nézze meg a valódi képeket, főleg a 2018-as és 2020-as EOX-réteget és a domborzati színeket.
 - Részletek, következő lépések: [[Webes terkep]].
-
+- 18:10 – 3D v1.1: magasságnagyítás-csúszka (×1–×4), Nap iránya csúszka, árnyékok a műholdképen, égbolt/pára, körrepülés, 6 látnivaló-gomb. html-ellenőrző: 0 JS-hiba.

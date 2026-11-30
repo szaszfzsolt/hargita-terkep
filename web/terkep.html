@@ -77,6 +77,18 @@ h2:first-child{margin-top:4px}
 .kapcs input{width:22px;height:22px;accent-color:var(--acc);margin:0}
 #b3d{width:100%;margin-top:10px;font:inherit;font-weight:700;font-size:16px;min-height:50px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
 #b3d[aria-pressed=true]{background:var(--acc2);color:var(--acc)}
+#d3Panel{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+#d3Panel[hidden]{display:none}
+.csuszka{display:block;font-size:15px;margin:4px 0 10px}
+.csuszka b{color:var(--acc)}
+.csuszka input{width:100%;height:34px;accent-color:var(--acc);margin:2px 0 0}
+.csuszka small{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+#bKor{width:100%;font:inherit;font-weight:600;min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:4px 0 10px}
+#bKor[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.helyek{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.helyek button{font:inherit;font-size:14px;font-weight:600;line-height:1.2;min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;padding:6px 8px;text-align:left}
+.helyek button:hover{border-color:var(--acc)}
+#tulzJel{position:absolute;left:12px;top:12px;z-index:2;background:#0d1824cc;color:#fff;font-size:14px;border-radius:8px;padding:6px 10px;display:none;pointer-events:none}
 #info{display:none;margin-top:14px;border:1px solid var(--line);border-left:5px solid var(--sel);border-radius:10px;padding:12px 14px;background:var(--bg)}
 #info.lat{display:block}
 #info h3{margin:0;font-size:22px;line-height:1.15}
@@ -184,6 +196,18 @@ h2:first-child{margin-top:4px}
       <label class="kapcs"><input type="checkbox" id="kArnyek"> Domborzatárnyék a képen</label>
       <label class="kapcs"><input type="checkbox" id="kMaszk" checked> A környék elhalványítása</label>
       <button id="b3d" aria-pressed="false">⛰ 3D domborzat</button>
+      <div id="d3Panel" hidden>
+        <label class="csuszka">Magasság nagyítása: <b id="tulzErt">×2</b>
+          <input type="range" id="tulz" min="1" max="4" step="0.5" value="2" aria-label="Magasság nagyítása">
+          <small><span>×1 valódi</span><span>×4 erősen túlozva</span></small></label>
+        <label class="csuszka">Honnan süt a Nap: <b id="napErt">északnyugat</b>
+          <input type="range" id="nap" min="0" max="355" step="5" value="315" aria-label="A megvilágítás iránya">
+          <small><span>É</span><span>K</span><span>D</span><span>Ny</span><span>É</span></small></label>
+        <label class="kapcs"><input type="checkbox" id="kPlaszt" checked> Árnyékok a képen (plasztikusabb)</label>
+        <button id="bKor" aria-pressed="false">↻ Körrepülés</button>
+        <div style="font-size:14px;color:var(--mut);margin-bottom:6px">Látnivalók 3D-ben:</div>
+        <div class="helyek" id="helyek"></div>
+      </div>
 
       <div class="forras">
         Kattints a térképen egy községre, vagy válaszd ki a listából. A falvak nevére kattintva a lakosságát is látod.<br>
@@ -191,7 +215,7 @@ h2:first-child{margin-top:4px}
       </div>
     </div>
   </aside>
-  <div id="map" role="region" aria-label="Térkép"><div id="jelzes" role="status"></div></div>
+  <div id="map" role="region" aria-label="Térkép"><div id="jelzes" role="status"></div><div id="tulzJel"></div></div>
 </div>
 
 <dialog id="forrasok">
@@ -260,7 +284,7 @@ var stilus = {
   sources:{
     esri:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Légifotó: Esri, Maxar, Earthstar Geographics'},
     otm:{type:'raster',tiles:['https://a.tile.opentopomap.org/{z}/{x}/{y}.png','https://b.tile.opentopomap.org/{z}/{x}/{y}.png','https://c.tile.opentopomap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:17,attribution:'© <a href="https://opentopomap.org" target="_blank">OpenTopoMap</a> (CC BY-SA), © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'},
-    dem:{type:'raster-dem',tiles:[DEM],tileSize:256,maxzoom:14,encoding:'terrarium',attribution:'Domborzat: <a href="https://github.com/tilezen/joerd" target="_blank">Mapzen Joerd</a> (AWS Open Data)'},
+    dem:{type:'raster-dem',tiles:[DEM],tileSize:256,maxzoom:15,encoding:'terrarium',attribution:'Domborzat: <a href="https://github.com/tilezen/joerd" target="_blank">Mapzen Joerd</a> (AWS Open Data)'},
     dem3d:{type:'raster-dem',tiles:[DEM],tileSize:256,maxzoom:14,encoding:'terrarium'},
     megye:{type:'geojson',data:D.megye},
     kozsegek:{type:'geojson',data:D.kozsegek,promoteId:'id'},
@@ -275,7 +299,8 @@ var stilus = {
     {id:'otm',type:'raster',source:'otm',layout:{visibility:'none'}},
     {id:'szinek',type:'color-relief',source:'dem',layout:{visibility:'none'},paint:{'color-relief-opacity':1,'color-relief-color':['interpolate',['linear'],['elevation'],
       0,'#5f9e57',300,'#5f9e57',550,'#a9c46c',800,'#e8dc8a',1050,'#d8a35c',1300,'#b4734a',1600,'#8f5b47',1900,'#d9cfc5',2100,'#f4f1ec']}},
-    {id:'arnyek',type:'hillshade',source:'dem',layout:{visibility:'none'},paint:{'hillshade-exaggeration':0.55,'hillshade-shadow-color':'#2b2018','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#3b3228'}},
+    {id:'arnyek',type:'hillshade',source:'dem',layout:{visibility:'none'},paint:{'hillshade-exaggeration':0.55,'hillshade-illumination-anchor':'map','hillshade-shadow-color':'#2b2018','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#3b3228'}},
+    {id:'arnyek3d',type:'hillshade',source:'dem',layout:{visibility:'none'},paint:{'hillshade-method':'combined','hillshade-exaggeration':0.7,'hillshade-illumination-anchor':'map','hillshade-illumination-direction':315,'hillshade-illumination-altitude':35,'hillshade-shadow-color':'#140c04','hillshade-highlight-color':'rgba(255,246,224,0.9)'}},
     {id:'maszk',type:'fill',source:'maszk',paint:{'fill-color':'#0d1824','fill-opacity':0.5}},
     {id:'kozseg-kitolt',type:'fill',source:'kozsegek',paint:{'fill-color':'#ffd23f','fill-opacity':['case',['boolean',['feature-state','hover'],false],0.18,0]}},
     {id:'belso-hatar',type:'line',source:'belso',paint:{'line-color':'#ffffff','line-opacity':0.75,'line-width':['interpolate',['linear'],['zoom'],8,0.8,12,1.8],'line-dasharray':[3,2]}},
@@ -306,7 +331,7 @@ EVEK.slice().reverse().forEach(function(e){
 var map = new maplibregl.Map({
   container:'map', style:stilus, bounds:MEGYE_BB, fitBoundsOptions:{padding:30},
   maxBounds:[[MEGYE_BB[0][0]-2.2,MEGYE_BB[0][1]-1.4],[MEGYE_BB[1][0]+2.2,MEGYE_BB[1][1]+1.4]],
-  minZoom:6.5, maxZoom:18, maxPitch:75, attributionControl:{compact:true}, dragRotate:true, touchPitch:true
+  minZoom:6.5, maxZoom:18, maxPitch:85, attributionControl:{compact:true}, dragRotate:true, touchPitch:true
 });
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
 map.addControl(new maplibregl.FullscreenControl({container:document.getElementById('app')}),'top-right');
@@ -342,11 +367,13 @@ function alap(a){
   $('#evek').style.display = a==='s2' ? 'flex' : 'none';
   $('#jm').classList.toggle('lat',a==='dom');
   szovegSzin();
+  if (typeof plasztFrissit==='function') plasztFrissit();
 }
 function arnyekFrissit(){
   var be = allapot.alap==='dom' || $('#kArnyek').checked;
   map.setLayoutProperty('arnyek','visibility',be?'visible':'none');
   map.setPaintProperty('arnyek','hillshade-exaggeration', allapot.alap==='dom'?0.6:0.35);
+  map.setPaintProperty('arnyek','hillshade-method', allapot.alap==='dom'?'combined':'standard');
 }
 function ev(e){
   allapot.ev=e;
@@ -470,11 +497,62 @@ $('#kMaszk').addEventListener('change',function(){
   if (this.checked) map.getSource('maszk').setData(maszk(allapot.kozseg?kozsegNev[allapot.kozseg].geometry:D.megye.geometry));
 });
 $('#bMegye').addEventListener('click',megyeVissza);
+var HELYEK=[
+  {n:'Szent Anna-tó és a Mohos',c:[25.893,46.118],z:13.3,p:68,b:15,t:'Két egymásba nőtt kráter a Csomád hegységben: az egyikben tó, a másikban tőzegláp.'},
+  {n:'Madarasi-Hargita (1801 m)',c:[25.70,46.45],z:11.4,p:74,b:95,t:'A Hargita vulkáni gerince, mögötte lent a Csíki-medence.'},
+  {n:'Gyilkos-tó',c:[25.79,46.785],z:13.4,p:72,b:60,t:'1837-ben egy hegyomlás gátolta el a patakot: így született a tó.'},
+  {n:'Gyergyói-medence',c:[25.57,46.70],z:10.2,p:70,b:10,t:'Körben hegyek: nyugaton a Görgényi-havasok, keleten a Gyergyói-havasok.'},
+  {n:'Csíki-medence',c:[25.80,46.20],z:10.4,p:72,b:5,t:'Hosszú, hegyek közé zárt medence: télen itt gyűlik meg a hideg levegő (T03).'},
+  {n:'Az egész megye',c:[25.55,46.25],z:8.6,p:62,b:15,t:'Nyugaton a dombvidék, középen a vulkáni Hargita, keleten a medencék és a Keleti-Kárpátok.'}
+];
+var korAnim=null;
+function korStop(){ if(korAnim){ cancelAnimationFrame(korAnim); korAnim=null; $('#bKor').setAttribute('aria-pressed','false'); $('#bKor').textContent='↻ Körrepülés'; } }
+function korStart(){
+  korStop(); var elozo=performance.now();
+  $('#bKor').setAttribute('aria-pressed','true'); $('#bKor').textContent='■ Körrepülés megállítása';
+  (function lep(most){ var dt=Math.min(100,(most||elozo)-elozo); elozo=most||elozo; map.setBearing(map.getBearing()+dt*0.006); korAnim=requestAnimationFrame(lep); })(elozo);
+}
+['mousedown','touchstart','wheel'].forEach(function(ev){ map.getCanvasContainer().addEventListener(ev,korStop,{passive:true}); });
+function iranyNev(f){ return ['észak','északkelet','kelet','délkelet','dél','délnyugat','nyugat','északnyugat'][Math.round(f/45)%8]; }
+function tulzFrissit(){
+  var t=+$('#tulz').value; $('#tulzErt').textContent='×'+String(t).replace('.',',');
+  if (allapot.d3) map.setTerrain({source:'dem3d',exaggeration:t});
+  var j=$('#tulzJel'); j.style.display=allapot.d3?'block':'none';
+  j.textContent = t===1 ? '3D · valódi magasságok' : '3D · a magasság '+String(t).replace('.',',')+'-szeresére nagyítva';
+}
+function plasztFrissit(){
+  var be = allapot.d3 && $('#kPlaszt').checked && allapot.alap!=='dom';
+  map.setLayoutProperty('arnyek3d','visibility',be?'visible':'none');
+  map.setPaintProperty('arnyek3d','hillshade-exaggeration', allapot.alap==='otm'?0.45:0.7);
+}
+HELYEK.forEach(function(h){
+  var b=document.createElement('button'); b.type='button'; b.textContent=h.n;
+  b.addEventListener('click',function(){
+    korStop(); mobilCsuk();
+    map.flyTo({center:h.c,zoom:h.z,pitch:h.p,bearing:h.b,duration:3500,essential:true,curve:1.2});
+    jelez(h.t,7000);
+  });
+  $('#helyek').appendChild(b);
+});
+$('#tulz').addEventListener('input',tulzFrissit);
+$('#nap').addEventListener('input',function(){
+  var f=+this.value; $('#napErt').textContent=iranyNev(f);
+  map.setPaintProperty('arnyek3d','hillshade-illumination-direction',f);
+  map.setPaintProperty('arnyek','hillshade-illumination-direction',f);
+});
+$('#kPlaszt').addEventListener('change',plasztFrissit);
+$('#bKor').addEventListener('click',function(){ korAnim?korStop():korStart(); });
 $('#b3d').addEventListener('click',function(){
   allapot.d3=!allapot.d3; this.setAttribute('aria-pressed',allapot.d3);
   this.textContent = allapot.d3 ? '⛰ 3D bekapcsolva – kikapcsol' : '⛰ 3D domborzat';
-  if (allapot.d3){ map.setTerrain({source:'dem3d',exaggeration:1.6}); map.easeTo({pitch:60,bearing:map.getBearing()||-15,duration:1200}); jelez('Forgatás: jobb egérgomb vagy két ujj. Döntés: Ctrl + húzás.',5000); }
-  else { map.setTerrain(null); map.easeTo({pitch:0,bearing:0,duration:900}); }
+  $('#d3Panel').hidden=!allapot.d3;
+  if (allapot.d3){
+    map.setTerrain({source:'dem3d',exaggeration:+$('#tulz').value});
+    map.setSky({'sky-color':'#6fa8dc','horizon-color':'#e4edf5','fog-color':'#e4edf5','sky-horizon-blend':0.6,'horizon-fog-blend':0.7,'fog-ground-blend':0.55,'atmosphere-blend':['interpolate',['linear'],['zoom'],7,1,12,0.4]});
+    map.easeTo({pitch:65,bearing:map.getBearing()||-15,zoom:Math.max(map.getZoom(),allapot.kozseg?map.getZoom():8.6),duration:1400});
+    jelez('Forgatás: jobb egérgomb vagy két ujj. Döntés: Ctrl + húzás. Próbáld ki a látnivalókat!',6000);
+  } else { korStop(); map.setTerrain(null); map.easeTo({pitch:0,bearing:0,duration:900}); }
+  tulzFrissit(); plasztFrissit();
 });
 $('#bForras').addEventListener('click',function(){ $('#forrasok').showModal(); });
 
