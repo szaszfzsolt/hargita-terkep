@@ -2,6 +2,7 @@
 
 | # | Téma | Adat | Állapot |
 |---|---|---|---|
+| W | [[Webes terkep]] – a projekt saját térképe (GitHub Pages) | EOX S2 cloudless, Esri, AWS Terrain, geoBoundaries | ✅ v1 kész (`web/terkep.html`) |
 | T01 | [[T01 Felhomentes mozaik]] – alaptérkép + domborzat + határok + községválasztó | Sentinel-2, Copernicus DEM | ✅ EE App kész (v3) · webes változat később |
 | T02 | [[T02 Erdovaltozas]] (vágások, széldöntés, szúkár) | Sentinel-2 2018–2025, Hansen GFC 2001–2024 | ✅ EE App kész (v2.5) |
 | T03 | [[T03 Homersekleti inverzio]] – a Csíki- és a Gyergyói-medence hidegtava | Landsat 8–9 hősáv, MODIS éjszakai LST, Copernicus DEM | ✅ EE App kész (v1) |

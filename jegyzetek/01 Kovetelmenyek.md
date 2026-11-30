@@ -4,20 +4,20 @@ Mit kell tudnia a kész térképnek. Ha új igény jön, ide kerül.
 
 ## Kötelező
 
-- [ ] Interaktív webes térkép, böngészőben fut, telepítés nélkül
-- [ ] Működik okostáblán (nagy kijelző, érintés) és telefonon is
-- [ ] Rétegváltó: műholdkép, domborzat, határok, településnevek, témarétegek
-- [ ] **Községválasztó:** legördülő lista / kereső a megye 67 településére (pl. Bögöz); a térkép ráközelít, a határon kívüli rész elhalványul
-- [ ] Megye → község ráközelítés legyen természetes
-- [ ] Forrásmegjelölés minden rétegnél (Copernicus, USGS/NASA stb.)
-- [ ] Magyar nyelvű felület
+- [x] Interaktív webes térkép, böngészőben fut, telepítés nélkül (webes térkép v1, 2026-11-30)
+- [x] Működik okostáblán (nagy kijelző, érintés) és telefonon is (webes térkép v1, 2026-11-30)
+- [~] Rétegváltó: műholdkép, domborzat, határok, településnevek ✅ (v1) · témarétegek (T02–T04) még nincsenek benne
+- [x] **Községválasztó** (v1: kereső 67 községre + 264 falura, népies alakra is, pl. Árvádfalva; `#Bögöz` link): legördülő lista / kereső a megye 67 településére (pl. Bögöz); a térkép ráközelít, a határon kívüli rész elhalványul
+- [x] Megye → község ráközelítés legyen természetes (webes térkép v1, 2026-11-30)
+- [x] Forrásmegjelölés minden rétegnél (Copernicus, USGS/NASA stb.) (webes térkép v1, 2026-11-30)
+- [x] Magyar nyelvű felület (webes térkép v1, 2026-11-30)
 
 ## Szeretnénk
 
 - [ ] „Előtte–utána" csúszka (két időpont vagy két réteg összehasonlítása)
 - [ ] Idővonal (évek közti váltás, pl. erdőváltozás)
 - [ ] Régi térkép (mapire.eu, katonai felmérések) vs. mai műholdkép
-- [ ] 3D domborzat (pl. Csomád, Szent Anna-tó)
+- [x] 3D domborzat (webes térkép v1, általános; a T06 kiemelt helyei még hátravannak)
 - [ ] Községenkénti kivágat nyomtatható A4-es lapként (PNG/PDF), jelmagyarázattal, léptékkel
 - [ ] Községenkénti statisztika (erdő/rét/szántó/település %)
 - [x] Településnevek magyarul, kapcsolhatóan, megyei nézetben is (T02 app v2.3)

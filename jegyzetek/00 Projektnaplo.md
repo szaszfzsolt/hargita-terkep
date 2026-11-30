@@ -141,3 +141,12 @@
 - Ok (valószínű): a T02 v2.5 frissítésekor (2026-11-06 este) a T01 appot írtuk felül az erdős kóddal („Overwrite with current contents of editor” rossz appnál).
 - Javítás: Code Editor → `T01_proba/app_v1` (benne a `T01_app_v3.js` kódja) → Run → Apps → *Hargita megye műholdról* (ceruza) → Overwrite with current contents of editor → Update. Inkognitóban ellenőrizve: működik.
 - **Tanulság:** app frissítése előtt az App Details ablak **címét és URL-jét** ellenőrizni; frissítés után mindkét appot inkognitóban megnézni.
+
+## 2026-11-30 este – Webes térkép v1 (`web/terkep.html`)
+- A követelménylista fő célja: saját, Earth Engine nélküli térkép. MapLibre GL JS 5.24 (helyben, `web/lib/`), adatok és betűk beágyazva (`web/adat/adat.js`, `betuk.js`), így pendrive-ról is betölt (a háttérképekhez internet kell).
+- Alaptérképek: Sentinel-2 cloudless (EOX) 2018/2020/2022/2024, Esri légifotó, domborzat magassági színekkel + árnyékolás (AWS Terrain Tiles), OpenTopoMap. 3D gomb (terrain, 1,6× túlzás).
+- Községhatárok, maszk (a környék elhalványul), 264 magyar településnév (kiemeltek megyei nézetben), kereső községre és falura (ékezet nélkül, népies alakra is), községkártya: terület, népesség, falvak gombként; `#Bögöz` közvetlen link.
+- Ellenőrzés: html-ellenőrző 4 méretben, minden gomb, régi iPhone-utánzással: 0 JS-hiba (a jelzett „internetet használ” sorok a háttércsempék, ez szándékos). Tanulság: a MapLibre `setTiles` csempehiba után összeomlott a rajzolásban → évenként külön réteg.
+- **Élesben még nem láttuk** (a munkakörnyezetből a csempeszolgáltatók nem érhetők el): Zsolt nézze meg a valódi képeket, főleg a 2018-as és 2020-as EOX-réteget és a domborzati színeket.
+- Részletek, következő lépések: [[Webes terkep]].
+

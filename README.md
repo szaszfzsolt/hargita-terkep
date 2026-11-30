@@ -7,12 +7,15 @@ Indult: 2026. november 4.
 
 ## 🗺️ Az interaktív térképek
 
-**Kezdőlap mind a négy térképpel: https://szaszfzsolt.github.io/hargita-terkep/**
+**Kezdőlap az összes térképpel: https://szaszfzsolt.github.io/hargita-terkep/**
+
+**Új: a saját webes térkép (alaptérkép): https://szaszfzsolt.github.io/hargita-terkep/terkep.html**
 
 Mind böngészőben fut, bejelentkezés nélkül (telefonon, okostáblán is). Az első **a megye mai képét** mutatja, a második **a változást két év között**.
 
 | Térkép | Mire jó | Mit kell kipróbálni |
 |---|---|---|
+| **[0. Hargita megye térképe](https://szaszfzsolt.github.io/hargita-terkep/terkep.html)** (webes térkép, v1) | A projekt saját térképe, Earth Engine nélkül: felhőmentes Sentinel-2 műholdkép (2018/2020/2022/2024), légifotó, domborzat magassági színekkel, 3D, turistatérkép; községhatárok, 264 magyar településnév, községválasztó és falukereső. Gyors, okostáblán és telefonon is. | Írd be: Árvátfalva → ráközelít Felsőboldogfalvára, és megmutatja a falut. Utána: Domborzat + 3D. Közvetlen link egy községre: `terkep.html#Bögöz`. |
 | **[1. Hargita megye műholdról](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-megye-muholdrol)** (T01) | Alaptérkép: mi hol van ma. 2025 nyári műholdkép, infravörös, NDVI (növényzet), domborzat, Google légifotó. | Válassz egy községet (pl. Bögöz) → kivágás, terület, magasság. |
 | **[2. Hargita erdőváltozás 2018–2025](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-erdovaltozas)** (T02) | Mi változott: két év összehasonlítása függönnyel, évenkénti vágás és erdőkár, erdővesztés 2001–2024 (Hansen), községi számok és grafikon, épületek, magyar településnevek. | Állíts be két különböző évet, és húzd a függönyt (pl. Gyergyótölgyes 2018 ↔ 2025). |
 | **[3. Hőmérsékleti inverzió Hargita megyében](https://tidal-velocity-494919-e2.projects.earthengine.app/view/homersekleti-inverzio-hargita-megyeben)** (T03) | Miért hidegebb télen a medencealj, mint a hegyoldal (a Csíki- és a Gyergyói-medence „hidegtava”). Landsat-felszínhőmérséklet és MODIS éjszakai átlagok, diagram. | Téli éjszaka ↔ nyári éjszaka a Gyergyói-medencében. |
@@ -29,7 +32,7 @@ Az árvíztémához (T07) nem készült app, csak Earth Engine-szkriptek és jeg
 | `szkriptek/qgis/` | QGIS-lépések, Python-szkriptek |
 | `adatok/nyers/` | Letöltött, feldolgozatlan adatok (NEM kerül a GitHubra) |
 | `adatok/kesz/` | Kivágott, feldolgozott rétegek (GeoTIFF, GeoJSON) |
-| `web/` | A GitHub Pages-en közzétett oldalak (`.github/workflows/pages.yml` teszi közzé minden feltöltéskor): `index.html` (kezdőlap), `hargita-fogyo-ho.html` (T04). A T04 forrása a privát műhelyben van, ide csak a kész oldal kerül. |
+| `web/` | A GitHub Pages-en közzétett oldalak (`.github/workflows/pages.yml` teszi közzé minden feltöltéskor): `index.html` (kezdőlap), `terkep.html` (webes térkép; adatai az `adat/` mappában, a MapLibre a `lib/`-ben, újragyártás: `python3 szkriptek/web/adat_js.py`), `hargita-fogyo-ho.html` (T04). A T04 forrása a privát műhelyben van, ide csak a kész oldal kerül. |
 
 ## Hol tartunk?
 

@@ -9,7 +9,7 @@ Minden használt adat ide kerül: honnan, milyen felbontás, milyen licenc, mely
 | Sentinel-2 | 10 m (látható, NIR), 20 m (SWIR) | valós színes kép, NDVI, erdő, víz, hó | Earth Engine / Copernicus Data Space | szabad, forrásmegjelöléssel |
 | Landsat 5–9 | 30 m, hősáv ~100 m | idősor 1984-től, felszíni hőmérséklet | Earth Engine / USGS | szabad (public domain) |
 | Sentinel-1 (radar) | 10 m | felhőn át: árvíz, nedvesség | Earth Engine / Copernicus | szabad |
-| Sentinel-2 cloudless mozaik (EOX) | 10 m | kész háttérkép, nem kell tárolni | s2maps.eu | CC BY 4.0 (ellenőrizni az évet) |
+| Sentinel-2 cloudless mozaik (EOX) | 10 m | kész háttérkép, nem kell tárolni | s2maps.eu | 2016: CC BY 4.0; 2018–2024: CC BY-NC-SA 4.0 (iskolai használat rendben). A webes térkép háttere: `tiles.maps.eox.at/wmts/1.0.0/s2cloudless-ÉV_3857/default/g/{z}/{y}/{x}.jpg` |
 
 ## Domborzat
 
@@ -50,3 +50,5 @@ Minden használt adat ide kerül: honnan, milyen felbontás, milyen licenc, mely
 |---|---|---|---|
 | 2026-11-04 | geoBoundaries ROU ADM2 (gbOpen) | GitHub: wmgeolab/geoBoundaries, teljes felbontás | `adatok/kesz/hatarok/` – megye + 67 település |
 | 2026-11-04 | Sentinel-2 SR Harmonized | 2025-06-01 – 2025-08-31, medián, SCL felhőmaszk | T01 próba |
+| 2026-11-30 | Webes térkép háttérrétegei (csempék, nem tároljuk) | EOX Sentinel-2 cloudless 2018/2020/2022/2024; Esri World Imagery; OpenTopoMap; AWS Terrain Tiles (Mapzen Joerd, terrarium) a domborzathoz és a 3D-hez | `web/terkep.html` |
+| 2026-11-30 | Határok és nevek a webes térképhez | a `adatok/kesz/` fájljai, mapshaper-rel 12%-ra egyszerűsítve (`web/adat/`), betűk: Noto Sans (protomaps/basemaps-assets, OFL) | `web/adat/adat.js`, `betuk.js` |

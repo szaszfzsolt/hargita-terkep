@@ -18,6 +18,8 @@ a.card:hover,a.card:focus-visible{border-color:var(--acc);outline:none;box-shado
 h2{font-size:22px;margin:0;line-height:1.2}
 .card p{margin:0;color:var(--mut);font-size:15px}
 .kind{margin-top:auto;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+a.card.fo{grid-column:1/-1;border:2px solid var(--acc);background:linear-gradient(135deg,var(--card) 55%,light-dark(#fbeee3,#2a2218))}
+a.card.fo h2{font-size:28px}
 footer{margin-top:40px;font-size:14px;color:var(--mut)}
 footer a{color:inherit}
 </style>
@@ -27,6 +29,12 @@ footer a{color:inherit}
   <h1>Hargita megye műholdról</h1>
   <p class="lead">Interaktív térképek Hargita megyéről, ingyenes műholdadatokból (Copernicus, NASA, USGS), földrajzórára és felfedezéshez. Böngészőben futnak, bejelentkezés nélkül, okostáblán és telefonon is.</p>
   <div class="grid">
+  <a class="card fo" href="terkep.html">
+      <span class="tag">Alaptérkép · új</span>
+      <h2>Hargita megye térképe</h2>
+      <p>Egyetlen saját térkép: felhőmentes műholdkép (2018–2024), légifotó, domborzat magassági színekkel és 3D-ben, turistatérkép. Keresd meg a községedet vagy a faludat: ráközelít, és mutatja a falvait, a lakosságot.</p>
+      <span class="kind">Saját weboldal · gyors, bejelentkezés nélkül · a képekhez internet kell</span>
+    </a>
     <a class="card" href="https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-megye-muholdrol" target="_blank" rel="noopener">
       <span class="tag">T01 · Alaptérkép</span>
       <h2>Hargita megye műholdról</h2>
