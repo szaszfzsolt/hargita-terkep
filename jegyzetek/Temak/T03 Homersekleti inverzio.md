@@ -1,6 +1,6 @@
 # T03 – Hőmérsékleti inverzió – a Csíki-medence hidegtava
 
-**Állapot:** 🔧 folyamatban (indítás: 2026-11-07)
+**Állapot:** ✅ kész (2026-11-07) · app: https://tidal-velocity-494919-e2.projects.earthengine.app/view/homersekleti-inverzio-hargita-megyeben
 
 ## Cél
 Megmutatni, hogy derült, szélcsendes téli időben a medencealj hidegebb, mint a hegyoldal (inverzió), és nyáron fordított a rend.

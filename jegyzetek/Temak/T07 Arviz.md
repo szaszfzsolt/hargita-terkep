@@ -2,6 +2,14 @@
 
 **Cél:** a megyét ért nagy árvizek bemutatása műholdképről, a lehető legjobb felbontásban. A mai diákok nem emlékeznek rájuk, de otthon hallhattak róluk.
 
+**Állapot:** ⏹ lezárva app nélkül (2026-11-08; összegzés: 2026-11-30)
+
+## Összegzés (röviden)
+- **2025, 2018 – radar (Sentinel-1):** az elöntéstérkép nem megbízható (eső áztatta legelők, dombtetők hamis jelei; a hirtelen, helyi áradást a 6 napos radar elhibázza). Nem közöljük elöntött területként. Szkript kísérletként megmarad: `T07_arviz_terkep_v1.js`.
+- **2010, Olt – Landsat 5/7:** használható „árvíz utáni nyom” (1,05 km², az Olt menti réteken, 3–7 nappal az árvíz után, 30 m). Szkript: `T07_arviz_2010_landsat.js`.
+- **2005, Nyikó – Landsat:** az előtte–utána kép használhatatlan (SLC-off csíkok, 30 m). Helyette magyarázó térkép: „Miért tudott egy kis patak 16 életet követelni?” (domborzat, lejtés, völgyfenék, falvak). Szkript: `T07_nyiko_2005_miert.js`.
+- **Ha egyszer folytatjuk:** kis app a két használható eredményből (2010 Olt + 2005 Nyikó-magyarázó); további ötletek: csapadék (GPM IMERG), árvízveszélyes sávok (HAND), Copernicus EMS hivatalos térkép.
+
 ## Események (sorrend)
 1. **2025. május–június** (Praid: Korond-patak és sóbánya, Csíkszereda, Székelyudvarhely, Kovászna megye) – Sentinel-1 radar + Sentinel-2, 10 m.
 2. **2018. június** (Székelyföld, Olt mente) – Sentinel-1 + Sentinel-2, 10 m.

@@ -3,21 +3,23 @@
 > Minden munkamenet végén ide kerül: mit csináltunk, mi lett az eredmény, mi a következő lépés.
 > Új beszélgetésben Claude-nak elég ezt a fájlt megmutatni, és onnan folytatja.
 
-## Jelenlegi állapot (2026-11-05, 19:20)
+## Jelenlegi állapot (2026-11-30)
 
-- **Fázis:** T01 ✅ kész · T02 Erdőváltozás 🔧 folyamatban
-- **Earth Engine:** projekt `tidal-velocity-494919-e2`, felhasználó `szaszfzsolt`, szkriptek: `users/szaszfzsolt/T01_proba/…`
-- **Közzétett app (T01, v3):** https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-megye-muholdrol
-- **Assetek (mind „Anyone can read"):** `hargita_kozsegek_shp`, `hargita_megye_shp`, `T01_s2_2025_nyar_10m`
+- **Kész, közzétett appok:** T01 alaptérkép (v3), T02 erdőváltozás (v2.5), T03 hőmérsékleti inverzió (v1) – linkek a [README](../README.md)-ben.
+- **Lezárva app nélkül:** T07 árvíz (részeredmények: [[T07 Arviz]]).
+- **Earth Engine:** projekt `tidal-velocity-494919-e2`, felhasználó `szaszfzsolt`.
 - **Projektmappa a gépen:** `C:\Users\Zsolt\hargita-terkep` (GitHub: szaszfzsolt/hargita-terkep)
 
-### ▶ Innen folytatjuk (T02)
-1. EE: új fájl `evi_mozaikok_export` ← `T02_evi_mozaikok_export.js` → Run → Tasks: **8× RUN** (`T02_s2_nyar_2018` … `_2025`).
-2. Ha mind kész: Assets → mind a 8 → SHARE → **Anyone can read**.
-3. `erdo_app_v1` kódját lecserélni ← `T02_erdovaltozas_app_v2.js` → Save → Run.
-4. Teszt: Gyergyótölgyes 2018–2025 (több színes folt, kék oszlopok a pirosak mellett); 2020-as széldöntés keresése a csíki/gyergyói községekben.
-5. Tisztázni: a Direcția Silvică táblázat (ha, m³) mire vonatkozik?
-6. Utána: T02 app közzététele, kártya a `szemleltetok` oldalra.
+### ▶ Innen folytathatjuk (választani kell)
+1. **Saját webes térkép (GitHub Pages, `web/` mappa)** – a projekt eredeti fő célja ([[01 Kovetelmenyek]]): egy oldal rétegváltóval és községválasztóval, okostáblán és telefonon; a három app közös felülete.
+2. **T06 Vulkáni formák 3D-ben** (Csomád, Szent Anna-tó, Mohos) – gyors, látványos új téma.
+3. **T07 kis app** a két használható eredményből (2010 Olt, 2005 Nyikó-magyarázó).
+
+### Nyitott apróságok
+- Balánbánya (1,4 km²) és Tusnádfürdő (1,9 km²) területe a forrásadatban gyanúsan kicsi – ellenőrizni.
+- 48 bizonytalan magyar településnév (`adatok/kesz/telepulesek/hargita_falvak.csv`).
+- T02: Homoródszentlászló és Ábránfalva felirata összeér; vágáspöttyök szűrése közeli nagyításon.
+- ANCPI ortofotó felhasználási feltételei.
 
 ---
 
@@ -116,3 +118,12 @@
 - Eredmény: téli éjszakai inverzió Gyergyói-medence ≈ 2,5–3 °C, Csíki-medence ≈ 1,5–2 °C; Landsat-nap (2017-01-19, délelőtt) ≈ 5–6 °C.
 - Tanulságok: (1) az App-ID a közzétételkor a megadott név alapján készül, az ékezetes betűk kimaradnak, ellenőrizni kell az Apps listában; (2) törölt és újra létrehozott asset megosztását újra be kell állítani, és a közzétett app pár percig a régi állapotot mutathatja (kemény frissítés, várakozás); (3) a MODIS-szűrőnél a 0 érték = nincs adat, a QC 0 és 1 is elfogadható.
 - Későbbre: téli hajnali Landsat-nap helyett ECOSTRESS (hajnali sávok), 2 m-es léghőmérséklet-adatok (ERA5-Land) összevetése, kisebb medencék (Gyimes, Maroshévíz) saját elemzése.
+
+## 2026-11-08 – T07 Árvíz (utólag bevezetve)
+- Radaros elöntéstérkép (Sentinel-1, 2025 és 2018): nem megbízható, nem közöljük; szkript kísérletként marad.
+- 2010, Olt: árvíz utáni nyom Landsatról (1,05 km²). 2005, Nyikó: előtte–utána használhatatlan → domborzati magyarázó térkép.
+- Részletek és tanulságok: [[T07 Arviz]]. A téma app nélkül lezárva.
+
+## 2026-11-30 – Rendrakás
+- README: mindhárom közzétett app (a T03 eddig hiányzott), mindegyiknél mire jó és mit érdemes kipróbálni – az első kettő ugyanarra a műholdképre nyílik, ezért tűnt egyformának.
+- Témák áttekintése, T03 és T07 jegyzet, szkript-README és ez a napló frissítve.

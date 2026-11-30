@@ -4,13 +4,13 @@
 |---|---|---|---|
 | T01 | [[T01 Felhomentes mozaik]] – alaptérkép + domborzat + határok + községválasztó | Sentinel-2, Copernicus DEM | ✅ EE App kész (v3) · webes változat később |
 | T02 | [[T02 Erdovaltozas]] (vágások, széldöntés, szúkár) | Sentinel-2 2018–2025, Hansen GFC 2001–2024 | ✅ EE App kész (v2.5) |
-| T03 | Hőmérsékleti inverzió – a Csíki-medence hidegtava | Landsat 8–9 hősáv, MODIS éjszakai LST, Copernicus DEM | 🔧 folyamatban |
+| T03 | [[T03 Homersekleti inverzio]] – a Csíki- és a Gyergyói-medence hidegtava | Landsat 8–9 hősáv, MODIS éjszakai LST, Copernicus DEM | ✅ EE App kész (v1) |
 | T04 | Hóborítottság és olvadás | Sentinel-2, MODIS | ötlet |
 | T05 | Vegetáció évszakos ritmusa (NDVI) | Sentinel-2 | ötlet |
 | T06 | Vulkáni formák 3D-ben (Csomád, Szent Anna-tó, Mohos) | Copernicus DEM | ötlet |
-| T07 | [[T07 Arviz]] – árvíz térképe, események sorban (2025, 2018, 2005/2010) | Sentinel-1 radar, Sentinel-2, Landsat 5, Copernicus DEM | 🔧 folyamatban |
+| T07 | [[T07 Arviz]] – árvíz térképe, események sorban (2025, 2018, 2005/2010) | Sentinel-1 radar, Sentinel-2, Landsat 5, Copernicus DEM | ⏹ lezárva, app nélkül (2010: Olt-menti nyom; 2005: domborzati magyarázó térkép; a radaros elöntéstérkép nem megbízható) |
 | T08 | Felszínborítás és községi statisztika | ESA WorldCover | ötlet |
 | T09 | Éjszakai fények | VIIRS | ötlet |
 | T10 | Régi térkép vs. mai műholdkép | mapire.eu + Sentinel-2 | ötlet |
 
-Állapotok: ötlet → 🔧 folyamatban → 🔧 folyamatban → ✅ kész
+Állapotok: ötlet → 🔧 folyamatban → ✅ kész (közzétett app) · ⏹ lezárva (részeredménnyel, app nélkül)

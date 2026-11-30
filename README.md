@@ -5,15 +5,17 @@ Ingyenesen elérhető műholdadatokból (Sentinel, Landsat, Copernicus DEM stb.)
 Készíti: Szász Ferenc Zsolt, Claude segítségével
 Indult: 2026. november 4.
 
-## 🗺️ Az interaktív térkép
+## 🗺️ Az interaktív térképek
 
-**[Hargita megye műholdról – megnyitás](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-megye-muholdrol)**
+Mindhárom böngészőben fut, bejelentkezés nélkül (telefonon, okostáblán is). Az első kettő ugyanarra a nyári műholdképre nyílik, de mást mutat: az első **a megye mai képét**, a második **a változást két év között**.
 
-Böngészőben fut, bejelentkezés nélkül (telefonon, okostáblán is). Községválasztó, műholdkép, infravörös, NDVI, domborzat, Google légifotó.
+| Térkép | Mire jó | Mit kell kipróbálni |
+|---|---|---|
+| **[1. Hargita megye műholdról](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-megye-muholdrol)** (T01) | Alaptérkép: mi hol van ma. 2025 nyári műholdkép, infravörös, NDVI (növényzet), domborzat, Google légifotó. | Válassz egy községet (pl. Bögöz) → kivágás, terület, magasság. |
+| **[2. Hargita erdőváltozás 2018–2025](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-erdovaltozas)** (T02) | Mi változott: két év összehasonlítása függönnyel, évenkénti vágás és erdőkár, erdővesztés 2001–2024 (Hansen), községi számok és grafikon, épületek, magyar településnevek. | Állíts be két különböző évet, és húzd a függönyt (pl. Gyergyótölgyes 2018 ↔ 2025). |
+| **[3. Hőmérsékleti inverzió Hargita megyében](https://tidal-velocity-494919-e2.projects.earthengine.app/view/homersekleti-inverzio-hargita-megyeben)** (T03) | Miért hidegebb télen a medencealj, mint a hegyoldal (a Csíki- és a Gyergyói-medence „hidegtava”). Landsat-felszínhőmérséklet és MODIS éjszakai átlagok, diagram. | Téli éjszaka ↔ nyári éjszaka a Gyergyói-medencében. |
 
-**[Hargita erdőváltozás 2018–2025 – megnyitás](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-erdovaltozas)**
-
-Két év összehasonlítása függönnyel, évenkénti vágás/erdőkár (Sentinel-2), erdővesztés 2001–2024 (Hansen), községenkénti számok és grafikon, beépített terület, magyar településnevek.
+Az árvíztémához (T07) nem készült app, csak Earth Engine-szkriptek és jegyzet: [T07 Arviz](jegyzetek/Temak/T07%20Arviz.md).
 
 ## Mappaszerkezet
 
