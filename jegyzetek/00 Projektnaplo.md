@@ -6,12 +6,13 @@
 ## Jelenlegi állapot (2026-11-30)
 
 - **Kész, közzétett appok:** T01 alaptérkép (v3), T02 erdőváltozás (v2.5), T03 hőmérsékleti inverzió (v1) – linkek a [README](../README.md)-ben.
+- **Saját weboldal (GitHub Pages, `web/`):** kezdőlap https://szaszfzsolt.github.io/hargita-terkep/ és T04 fogyó hó ([[T04 Hoboritottsag]]).
 - **Lezárva app nélkül:** T07 árvíz (részeredmények: [[T07 Arviz]]).
 - **Earth Engine:** projekt `tidal-velocity-494919-e2`, felhasználó `szaszfzsolt`.
 - **Projektmappa a gépen:** `C:\Users\Zsolt\hargita-terkep` (GitHub: szaszfzsolt/hargita-terkep)
 
 ### ▶ Innen folytathatjuk (választani kell)
-1. **Saját webes térkép (GitHub Pages, `web/` mappa)** – a projekt eredeti fő célja ([[01 Kovetelmenyek]]): egy oldal rétegváltóval és községválasztóval, okostáblán és telefonon; a három app közös felülete.
+1. **Saját webes térkép bővítése (GitHub Pages, `web/` mappa; a T04 az első darabja)** – a projekt eredeti fő célja ([[01 Kovetelmenyek]]): egy oldal rétegváltóval és községválasztóval, okostáblán és telefonon; a három app közös felülete.
 2. **T06 Vulkáni formák 3D-ben** (Csomád, Szent Anna-tó, Mohos) – gyors, látványos új téma.
 3. **T07 kis app** a két használható eredményből (2010 Olt, 2005 Nyikó-magyarázó).
 
@@ -127,3 +128,10 @@
 ## 2026-11-30 – Rendrakás
 - README: mindhárom közzétett app (a T03 eddig hiányzott), mindegyiknél mire jó és mit érdemes kipróbálni – az első kettő ugyanarra a műholdképre nyílik, ezért tűnt egyformának.
 - Témák áttekintése, T03 és T07 jegyzet, szkript-README és ez a napló frissítve.
+
+## 2026-11-30 – T04 Fogyó hó beköltözik (`web/`)
+- A műhelyben ma készült „Fogyó hó Hargita megyében” oldal (MODIS 2002–2026, ANM-állomások) a `web/hargita-fogyo-ho.html`-be került; mellé kezdőlap (`web/index.html`) mind a négy térképpel.
+- Javítás közzététel előtt: Google Fonts helyett beágyazott betűk (a műhely forrásában is: `betuk_beagyaz.py`). html-ellenőrző: 4 méretben, minden gomb, 0 hiba.
+- Közzététel: `.github/workflows/pages.yml` a `web/` mappát teszi ki GitHub Pagesre minden feltöltéskor (a Pages magától csak a gyökeret vagy a `docs/`-ot tudná).
+- **Teendő (Zsolt), egyszer:** GitHub → a repó **Settings** → **Pages** → Build and deployment / Source: **GitHub Actions**. Utána: **Actions** fül → „GitHub Pages (web mappa)” → **Run workflow**. Cím: https://szaszfzsolt.github.io/hargita-terkep/
+- Forrás és frissítés: lásd [[T04 Hoboritottsag]] (mindig a műhelyben javítunk, a kész oldalt ide másoljuk).

@@ -7,13 +7,16 @@ Indult: 2026. november 4.
 
 ## 🗺️ Az interaktív térképek
 
-Mindhárom böngészőben fut, bejelentkezés nélkül (telefonon, okostáblán is). Az első kettő ugyanarra a nyári műholdképre nyílik, de mást mutat: az első **a megye mai képét**, a második **a változást két év között**.
+**Kezdőlap mind a négy térképpel: https://szaszfzsolt.github.io/hargita-terkep/**
+
+Mind böngészőben fut, bejelentkezés nélkül (telefonon, okostáblán is). Az első kettő ugyanarra a nyári műholdképre nyílik, de mást mutat: az első **a megye mai képét**, a második **a változást két év között**.
 
 | Térkép | Mire jó | Mit kell kipróbálni |
 |---|---|---|
 | **[1. Hargita megye műholdról](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-megye-muholdrol)** (T01) | Alaptérkép: mi hol van ma. 2025 nyári műholdkép, infravörös, NDVI (növényzet), domborzat, Google légifotó. | Válassz egy községet (pl. Bögöz) → kivágás, terület, magasság. |
 | **[2. Hargita erdőváltozás 2018–2025](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-erdovaltozas)** (T02) | Mi változott: két év összehasonlítása függönnyel, évenkénti vágás és erdőkár, erdővesztés 2001–2024 (Hansen), községi számok és grafikon, épületek, magyar településnevek. | Állíts be két különböző évet, és húzd a függönyt (pl. Gyergyótölgyes 2018 ↔ 2025). |
 | **[3. Hőmérsékleti inverzió Hargita megyében](https://tidal-velocity-494919-e2.projects.earthengine.app/view/homersekleti-inverzio-hargita-megyeben)** (T03) | Miért hidegebb télen a medencealj, mint a hegyoldal (a Csíki- és a Gyergyói-medence „hidegtava”). Landsat-felszínhőmérséklet és MODIS éjszakai átlagok, diagram. | Téli éjszaka ↔ nyári éjszaka a Gyergyói-medencében. |
+| **[4. Fogyó hó Hargita megyében](https://szaszfzsolt.github.io/hargita-terkep/hargita-fogyo-ho.html)** (T04) | Hogyan fogy a hó: havas napok 2002 és 2026 között minden községre (NASA MODIS, 500 m), az állomások hőmérsékletével együtt. Önálló oldal, nem Earth Engine: letöltve internet nélkül is működik. | Kattints a saját községedre: havas napok telenként, és a változás 20 év alatt. |
 
 Az árvíztémához (T07) nem készült app, csak Earth Engine-szkriptek és jegyzet: [T07 Arviz](jegyzetek/Temak/T07%20Arviz.md).
 
@@ -26,7 +29,7 @@ Az árvíztémához (T07) nem készült app, csak Earth Engine-szkriptek és jeg
 | `szkriptek/qgis/` | QGIS-lépések, Python-szkriptek |
 | `adatok/nyers/` | Letöltött, feldolgozatlan adatok (NEM kerül a GitHubra) |
 | `adatok/kesz/` | Kivágott, feldolgozott rétegek (GeoTIFF, GeoJSON) |
-| `web/` | Az interaktív térképoldal (ez kerül a GitHub Pages-re) |
+| `web/` | A GitHub Pages-en közzétett oldalak (`.github/workflows/pages.yml` teszi közzé minden feltöltéskor): `index.html` (kezdőlap), `hargita-fogyo-ho.html` (T04). A T04 forrása a privát műhelyben van, ide csak a kész oldal kerül. |
 
 ## Hol tartunk?
 

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hargita megye műholdról – térképek</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f7f9,#0d1824);--card:light-dark(#fff,#15253a);--ink:light-dark(#0e2a47,#e8eef5);--mut:light-dark(#4d6178,#9db0c6);--line:light-dark(#d7e0ea,#28405c);--acc:#c0621c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,64px) max(4vw,16px)}
+h1{font-size:clamp(30px,4.5vw,48px);line-height:1.1;margin:0 0 10px}
+.lead{color:var(--mut);max-width:65ch;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-height:44px}
+a.card:hover,a.card:focus-visible{border-color:var(--acc);outline:none;box-shadow:0 8px 28px -16px #0e2a4788}
+.tag{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+h2{font-size:22px;margin:0;line-height:1.2}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.kind{margin-top:auto;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+footer{margin-top:40px;font-size:14px;color:var(--mut)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hargita megye műholdról</h1>
+  <p class="lead">Interaktív térképek Hargita megyéről, ingyenes műholdadatokból (Copernicus, NASA, USGS), földrajzórára és felfedezéshez. Böngészőben futnak, bejelentkezés nélkül, okostáblán és telefonon is.</p>
+  <div class="grid">
+    <a class="card" href="https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-megye-muholdrol" target="_blank" rel="noopener">
+      <span class="tag">T01 · Alaptérkép</span>
+      <h2>Hargita megye műholdról</h2>
+      <p>Mi hol van ma: 2025 nyári műholdkép, infravörös, növényzet (NDVI), domborzat, légifotó. Válassz egy községet, és ráközelít.</p>
+      <span class="kind">Earth Engine-app · internet kell</span>
+    </a>
+    <a class="card" href="https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-erdovaltozas" target="_blank" rel="noopener">
+      <span class="tag">T02 · Erdő</span>
+      <h2>Erdőváltozás 2018–2025</h2>
+      <p>Mi változott: két év összehasonlítása függönnyel, évenkénti vágások és erdőkár, községi számok és grafikon.</p>
+      <span class="kind">Earth Engine-app · internet kell</span>
+    </a>
+    <a class="card" href="https://tidal-velocity-494919-e2.projects.earthengine.app/view/homersekleti-inverzio-hargita-megyeben" target="_blank" rel="noopener">
+      <span class="tag">T03 · Éghajlat</span>
+      <h2>Hőmérsékleti inverzió</h2>
+      <p>Miért hidegebb télen a medencealj, mint a hegyoldal: a Csíki- és a Gyergyói-medence „hidegtava” műholdas hőtérképen.</p>
+      <span class="kind">Earth Engine-app · internet kell</span>
+    </a>
+    <a class="card" href="hargita-fogyo-ho.html">
+      <span class="tag">T04 · Hó</span>
+      <h2>Fogyó hó Hargita megyében</h2>
+      <p>Havas napok 2002 és 2026 között minden községre (NASA MODIS), a meteorológiai állomások hőmérsékletével együtt. Kattints a községekre.</p>
+      <span class="kind">Önálló oldal · letöltve internet nélkül is működik</span>
+    </a>
+  </div>
+  <footer>Készíti: Szász Ferenc Zsolt, Claude segítségével · A projekt jegyzetei és szkriptjei: <a href="https://github.com/szaszfzsolt/hargita-terkep">github.com/szaszfzsolt/hargita-terkep</a></footer>
+</main>
+</body>
+</html>
