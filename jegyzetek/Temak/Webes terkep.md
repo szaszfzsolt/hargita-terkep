@@ -39,6 +39,13 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - Kattintás téma közben: érték a pontban (év / °C) + „→ község kiválasztása” gomb. A domborzati metszet hőkép-témánál a hőmérsékletet is rajzolja (jobb tengely, kék vonal).
 - `ret://` protokoll: üres csempét nem kér le (nincs 404). Pendrive-ról (file://) ez a két téma nem működik, a térkép ezt kiírja.
 
+## Földrajzi nevek és idegenvezető a körrepüléshez (v1.5, 2026-12-01 este)
+- Réteg: „Hegyek, folyók, tavak, látnivalók” (3D-ben és körrepüléskor magától bekapcsol). Adat: `python3 szkriptek/web/foldrajzi_nevek.py <muhely>/adatok/gis` → `web/adat/foldrajz.js` (100 KB): 479 csúcs (OSM, magyar névvel, ahol van; 1500 m felett megyei nézetben is), 16 folyó (OSM-szakaszok magyar név szerint összefűzve, ≥10 km a megyében), 7 tó, 15 válogatott természeti látnivaló rövid leírással.
+- Látnivalók koordinátái: Wikipédia, OSM, turisztikai oldalak. Közelítő hely: Lucs-tőzegláp, Az Olt forrása (a Kovácspéter-hágó mellett), Borszéki travertínó, Tusnádi-szoros, Békási-szoros. A Vargyas-szoros kimaradt, mert a helyét nem tudtam biztosan megadni.
+- **Idegenvezető:** körrepülés közben kb. másodpercenként megnézi, mi van a kép közepén a látóhatár felé (a kép felső 62%-a, középső 44%-a), és a legérdekesebbet kiírja egy kártyára: „Előtted, kelet felé · kb. 25 km-re · ⭐ Lucs-tőzegláp – …”. Elsőbbség: látnivaló > tó > magas csúcs; az utolsó 7-et nem ismétli. A megnevezett helyet sárga gyűrű jelöli.
+- Kattintás egy csúcsra, folyóra, tóra vagy látnivalóra: felugró ablak (magasság, román név, leírás).
+- Javítandó: OSM-ben hiányzik a Homoród (patakként van jelölve); a „Saca Mare” OSM-ben „Nagy-Mező-havas”, a tankönyv szerint Mezőhavas – Zsolt nézze át a fontosabb neveket.
+
 ## Következő lépések (javaslat)
 1. Élő ellenőrzés okostáblán és telefonon (Zsolt).
 2. Témarétegek beköltöztetése: T04 havas napok (községenként színezve), T02 vágások (EE-exportból PMTiles/PNG), T03 inverzió (MODIS éjszakai átlag).
