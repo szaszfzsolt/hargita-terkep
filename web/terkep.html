@@ -131,6 +131,24 @@ h2:first-child{margin-top:4px}
 #forrasok li{margin-bottom:6px;font-size:15px}
 #forrasok a{color:var(--acc)}
 #forrasok button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+#bMeres{width:100%;font:inherit;font-weight:700;font-size:16px;min-height:50px;border-radius:10px;border:2px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer}
+#bMeres[aria-pressed=true]{background:var(--acc);color:#fff}
+#meresSav{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 8px 24px -10px #0007;max-width:calc(100% - 110px)}
+#meresSav.lat{display:flex}
+#meresSav .tav{font-size:20px;font-weight:800;white-space:nowrap}
+#meresSav .tipp{font-size:14px;color:var(--mut)}
+#meresSav button{font:inherit;font-size:15px;font-weight:600;min-height:42px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#meresSav button.fo{background:var(--acc);border-color:var(--acc);color:#fff}
+#meresSav button[hidden]{display:none}
+#profil{position:absolute;left:10px;right:10px;bottom:34px;z-index:3;display:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px -12px #0008;padding:10px 14px 8px;max-width:1100px;margin:0 auto}
+#profil.lat{display:block}
+#profil .fej{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+#profil .fej b{color:var(--ink);font-size:15px}
+#profil .fej .cim{font-weight:800;color:var(--ink);font-size:16px}
+#profil .fej #pStat{flex:1}
+#profil .fej button{font:inherit;font-weight:600;min-height:38px;min-width:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#profilRajz{width:100%;height:clamp(120px,22vh,220px);display:block;margin-top:4px;touch-action:none}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){ #profil{bottom:70px;padding:8px 10px} #profilRajz{height:110px} #profil .fej{font-size:12px} #meresSav{top:8px;max-width:calc(100% - 70px)} }
 #jelzes{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;box-shadow:0 6px 20px -8px #0006;z-index:2;display:none;max-width:90%}
 .maplibregl-popup-content{background:var(--card);color:var(--ink);font-size:15px;padding:10px 14px;border-radius:10px}
 .maplibregl-popup-content b{font-size:17px}
@@ -267,6 +285,10 @@ h2:first-child{margin-top:4px}
         <div class="sk"><span>300 m</span><span>800</span><span>1300</span><span>1800</span><span>2100 m</span></div>
       </div>
 
+      <h2>Eszközök</h2>
+      <button id="bMeres" aria-pressed="false">📏 Mérés és domborzati metszet</button>
+      <p class="hint" style="margin-top:6px">Kattints pontokat a térképre: megkapod a távolságot és a vonal mentén a domborzat keresztmetszetét.</p>
+
       <h2>Rétegek</h2>
       <label class="kapcs"><input type="checkbox" id="kHatar" checked> Községhatárok</label>
       <label class="kapcs"><input type="checkbox" id="kNev" checked> Településnevek (magyarul)</label>
@@ -292,7 +314,12 @@ h2:first-child{margin-top:4px}
       </div>
     </div>
   </aside>
-  <div id="map" role="region" aria-label="Térkép"><div id="jelzes" role="status"></div><div id="tulzJel"></div></div>
+  <div id="map" role="region" aria-label="Térkép"><div id="jelzes" role="status"></div><div id="tulzJel"></div>
+  <div id="meresSav" role="toolbar" aria-label="Mérés"><span class="tav" id="mTav">0 km</span><span class="tipp" id="mTipp">Kattints a kezdőpontra</span>
+    <button id="mVissza">↶ Vissza</button><button id="mTorol">Töröl</button><button id="mKesz" class="fo">Kész</button></div>
+  <div id="profil" aria-live="polite"><div class="fej"><span class="cim">⛰ Domborzati metszet</span><span id="pStat"></span><button id="pBezar" aria-label="Metszet bezárása">✕</button></div>
+    <svg id="profilRajz" role="img" aria-label="Domborzati metszet"></svg></div>
+</div>
 </div>
 
 <div id="lapKeret" aria-hidden="true">
@@ -373,6 +400,8 @@ var stilus = {
     belso:{type:'geojson',data:D.belso_hatarok},
     maszk:{type:'geojson',data:maszk(D.megye.geometry)},
     valasztott:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
+    meres:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
+    meresJelolo:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
     falvak:{type:'geojson',data:D.telepulesek,attribution:'Határok: geoBoundaries (CC BY 4.0) · Nevek: Szász F. Zs.'}
   },
   layers:[
@@ -391,6 +420,10 @@ var stilus = {
     {id:'megye-hatar',type:'line',source:'megye',paint:{'line-color':'#ffffff','line-width':2.2}},
     {id:'valasztott-kont',type:'line',source:'valasztott',paint:{'line-color':'#0d1824','line-opacity':0.7,'line-width':7}},
     {id:'valasztott',type:'line',source:'valasztott',paint:{'line-color':'#ffd23f','line-width':3.5}},
+    {id:'meres-vonal-kont',type:'line',source:'meres',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':6}},
+    {id:'meres-vonal',type:'line',source:'meres',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#e4572e','line-width':3,'line-dasharray':[2,1.2]}},
+    {id:'meres-pont',type:'circle',source:'meres',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':6,'circle-color':'#e4572e','circle-stroke-color':'#fff','circle-stroke-width':2.5}},
+    {id:'meres-jelolo',type:'circle',source:'meresJelolo',paint:{'circle-radius':8,'circle-color':'#ffffff','circle-stroke-color':'#e4572e','circle-stroke-width':4}},
     {id:'falu-pont',type:'circle',source:'falvak',minzoom:9,paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,2.5,13,5],'circle-color':'#ffffff','circle-stroke-color':'#0d1824','circle-stroke-width':1.2}},
     {id:'nevek-falu',type:'symbol',source:'falvak',minzoom:10.3,filter:['==',['get','ki'],0],
       layout:{'text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],10,13,14,17],'text-offset':[0,0.9],'text-anchor':'top','text-padding':3},
@@ -650,12 +683,132 @@ map.on('mousemove','kozseg-kitolt',function(e){
 });
 map.on('mouseleave','kozseg-kitolt',function(){ if (hoverId!==null) map.setFeatureState({source:'kozsegek',id:hoverId},{hover:false}); hoverId=null; map.getCanvas().style.cursor=''; });
 map.on('click',function(e){
+  if (meres.aktiv) { meresPont(e.lngLat); return; }
   var pad=8, box=[[e.point.x-pad,e.point.y-pad],[e.point.x+pad,e.point.y+pad]];
   var f=map.queryRenderedFeatures(box,{layers:['falu-pont','nevek-falu','nevek-valasztott','nevek-kiemelt']});
   if (f.length){ faluPopup({geometry:f[0].geometry,properties:f[0].properties}); return; }
   var k=map.queryRenderedFeatures(e.point,{layers:['kozseg-kitolt']});
   if (k.length){ if (k[0].properties.nev_hu!==allapot.kozseg) valaszt(k[0].properties.nev_hu); }
 });
+
+/* ---------- mérés és domborzati metszet ---------- */
+var meres={aktiv:false,pontok:[],profilAdat:null};
+function kmTxt(m){ return m<1000 ? Math.round(m)+' m' : (m/1000).toLocaleString('hu-HU',{maximumFractionDigits:m<10000?2:1})+' km'; }
+function meresHossz(){ var d=0; for (var i=1;i<meres.pontok.length;i++) d+=tavolsag(meres.pontok[i-1],meres.pontok[i]); return d; }
+function meresRajz(){
+  var f=meres.pontok.map(function(p){ return {type:'Feature',properties:{},geometry:{type:'Point',coordinates:[p.lng,p.lat]}}; });
+  if (meres.pontok.length>1) f.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:meres.pontok.map(function(p){ return [p.lng,p.lat]; })}});
+  map.getSource('meres').setData({type:'FeatureCollection',features:f});
+  $('#mTav').textContent=kmTxt(meresHossz());
+  $('#mTipp').textContent = !meres.aktiv ? 'Kész mérés' : meres.pontok.length===0 ? 'Kattints a kezdőpontra' : meres.pontok.length===1 ? 'Kattints a következő pontra' : 'Újabb pont, vagy Kész';
+  $('#mVissza').disabled=!meres.pontok.length||!meres.aktiv; $('#mKesz').hidden=!meres.aktiv;
+}
+function meresIndit(){
+  meres.aktiv=true; meres.pontok=[]; $('#profil').classList.remove('lat'); jeloloTorol();
+  $('#bMeres').setAttribute('aria-pressed','true'); $('#bMeres').textContent='📏 Mérés folyamatban – kilépés';
+  $('#meresSav').classList.add('lat'); map.getCanvas().style.cursor='crosshair'; map.doubleClickZoom.disable();
+  popup.remove(); meresRajz(); mobilCsuk();
+}
+function meresVege(torol){
+  meres.aktiv=false; map.getCanvas().style.cursor=''; setTimeout(function(){ map.doubleClickZoom.enable(); },300);
+  $('#bMeres').setAttribute('aria-pressed','false'); $('#bMeres').textContent='📏 Mérés és domborzati metszet';
+  if (torol || meres.pontok.length<2) { meres.pontok=[]; $('#meresSav').classList.remove('lat'); $('#profil').classList.remove('lat'); jeloloTorol(); }
+  meresRajz();
+  if (!torol && meres.pontok.length>=2) profilKeszit();
+}
+function meresPont(ll){ meres.pontok.push({lng:ll.lng,lat:ll.lat}); meresRajz(); }
+$('#bMeres').addEventListener('click',function(){ meres.aktiv ? meresVege(meres.pontok.length<2) : meresIndit(); });
+$('#mVissza').addEventListener('click',function(){ meres.pontok.pop(); meresRajz(); });
+$('#mTorol').addEventListener('click',function(){ meresVege(true); });
+$('#mKesz').addEventListener('click',function(){ if (meres.pontok.length<2){ jelez('Legalább két pont kell.',2500); return; } meresVege(false); });
+$('#pBezar').addEventListener('click',function(){ $('#profil').classList.remove('lat'); jeloloTorol(); });
+map.on('dblclick',function(e){ if (meres.aktiv && meres.pontok.length>=2){ e.preventDefault(); meres.pontok.pop(); meresVege(false); } });
+document.addEventListener('keydown',function(e){
+  if (!meres.aktiv || document.activeElement.tagName==='INPUT') return;
+  if (e.key==='Escape') meresVege(true);
+  if (e.key==='Enter' && meres.pontok.length>=2) meresVege(false);
+  if (e.key==='Backspace' || (e.key==='z' && e.ctrlKey)) { meres.pontok.pop(); meresRajz(); }
+});
+function jeloloTorol(){ map.getSource('meresJelolo').setData({type:'FeatureCollection',features:[]}); }
+
+// Magasság a domborzati csempékből (Mapzen terrarium: R·256 + G + B/256 − 32768 méter)
+var csempeTar={};
+function csempe(z,x,y){
+  var k=z+'/'+x+'/'+y;
+  if (!csempeTar[k]) csempeTar[k]=new Promise(function(ok,hiba){
+    var im=new Image(); im.crossOrigin='anonymous';
+    im.onload=function(){ var c=document.createElement('canvas'); c.width=c.height=256; var g=c.getContext('2d'); g.drawImage(im,0,0); try{ ok(g.getImageData(0,0,256,256).data); }catch(e){ hiba(e); } };
+    im.onerror=function(){ delete csempeTar[k]; hiba(new Error('csempe')); };
+    im.src=DEM.replace('{z}',z).replace('{x}',x).replace('{y}',y);
+  });
+  return csempeTar[k];
+}
+function magassagok(pontok,z){
+  var n=Math.pow(2,z);
+  return Promise.all(pontok.map(function(p){
+    var fx=(p.lng+180)/360*n, la=p.lat*Math.PI/180, fy=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
+    var x=Math.floor(fx), y=Math.floor(fy), px=Math.min(255,Math.floor((fx-x)*256)), py=Math.min(255,Math.floor((fy-y)*256));
+    return csempe(z,x,y).then(function(d){ var i=(py*256+px)*4; return d[i]*256+d[i+1]+d[i+2]/256-32768; });
+  }));
+}
+function mintavetel(){
+  var hossz=meresHossz(), db=Math.max(40,Math.min(400,Math.round(hossz/25))), lepes=hossz/(db-1), ki=[], szakasz=0, szKezd=0;
+  var szH=[]; for (var i=1;i<meres.pontok.length;i++) szH.push(tavolsag(meres.pontok[i-1],meres.pontok[i]));
+  for (var j=0;j<db;j++){
+    var t=Math.min(hossz,j*lepes);
+    while (szakasz<szH.length-1 && t>szKezd+szH[szakasz]) { szKezd+=szH[szakasz]; szakasz++; }
+    var a=meres.pontok[szakasz], b=meres.pontok[szakasz+1], r=szH[szakasz]?Math.min(1,(t-szKezd)/szH[szakasz]):0;
+    ki.push({lng:a.lng+(b.lng-a.lng)*r,lat:a.lat+(b.lat-a.lat)*r,d:t});
+  }
+  return ki;
+}
+function profilKeszit(){
+  var mp=mintavetel(), hossz=meresHossz(), z=hossz<4000?13:hossz<15000?12:11;
+  $('#profil').classList.add('lat'); $('#pStat').textContent='A magasságok betöltése…'; $('#profilRajz').innerHTML='';
+  magassagok(mp,z).then(function(h){
+    mp.forEach(function(p,i){ p.h=Math.round(h[i]); });
+    meres.profilAdat=mp; profilRajz();
+  }).catch(function(){ meres.profilAdat=null; $('#pStat').textContent='A domborzati adat nem töltődött be (internet kell hozzá). A távolság: '+kmTxt(hossz)+'.'; });
+}
+function profilRajz(){
+  var mp=meres.profilAdat; if(!mp) return;
+  var svg=$('#profilRajz'), W=Math.round(svg.clientWidth||800), H=Math.round(svg.clientHeight||180), bal=52, jobb=14, fel=12, al=22;
+  var hs=mp.map(function(p){ return p.h; }), min=Math.min.apply(null,hs), max=Math.max.apply(null,hs), L=mp[mp.length-1].d||1;
+  var emel=0, ereszk=0, maxMer=0;
+  for (var i=1;i<mp.length;i++){ var dh=mp[i].h-mp[i-1].h; if(dh>0) emel+=dh; else ereszk-=dh; var dd=mp[i].d-mp[i-1].d; if(dd>0) maxMer=Math.max(maxMer,Math.abs(dh)/dd); }
+  var tart=Math.max(40,max-min), lp=[10,20,25,50,100,200,250,500].filter(function(x){ return tart/x<=5; })[0]||1000;
+  var yMin=Math.floor((min-tart*0.05)/lp)*lp, yMax=Math.ceil((max+tart*0.12)/lp)*lp;
+  var X=function(d){ return bal+d/L*(W-bal-jobb); }, Y=function(h){ return fel+(yMax-h)/(yMax-yMin)*(H-fel-al); };
+  var o='<defs><linearGradient id="pGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4734a" stop-opacity=".85"/><stop offset="1" stop-color="#a9c46c" stop-opacity=".55"/></linearGradient></defs>';
+  for (var v=yMin; v<=yMax; v+=lp) o+='<line x1="'+bal+'" x2="'+(W-jobb)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(bal-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="currentColor" opacity=".7">'+v+' m</text>';
+  var kmL=[0.1,0.2,0.5,1,2,5,10,20,50].filter(function(x){ return L/1000/x<=8; })[0]||100;
+  for (var k=0;k<=L/1000+1e-9;k+=kmL) o+='<text x="'+X(k*1000)+'" y="'+(H-5)+'" font-size="11" text-anchor="'+(k===0?'start':'middle')+'" fill="currentColor" opacity=".7">'+(Math.round(k*10)/10).toLocaleString('hu-HU')+(k===0?'':' km')+'</text>';
+  var ut=mp.map(function(p,i){ return (i?'L':'M')+X(p.d).toFixed(1)+' '+Y(p.h).toFixed(1); }).join(' ');
+  o+='<path d="'+ut+' L'+X(L)+' '+(H-al)+' L'+X(0)+' '+(H-al)+'Z" fill="url(#pGr)"/><path d="'+ut+'" fill="none" stroke="#5a3a22" stroke-width="2"/>';
+  var dd2=0; for (var q=1;q<meres.pontok.length-1;q++){ dd2+=tavolsag(meres.pontok[q-1],meres.pontok[q]); o+='<line x1="'+X(dd2)+'" x2="'+X(dd2)+'" y1="'+fel+'" y2="'+(H-al)+'" stroke="#e4572e" stroke-dasharray="3 3" stroke-opacity=".6"/>'; }
+  var iMax=hs.indexOf(max);
+  o+='<circle cx="'+X(mp[iMax].d)+'" cy="'+Y(max)+'" r="4" fill="#e4572e"/><text x="'+Math.min(W-jobb-24,Math.max(bal+24,X(mp[iMax].d)))+'" y="'+(Y(max)-7)+'" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">'+max+' m</text>';
+  o+='<g id="pHover" style="display:none"><line id="pHl" y1="'+fel+'" y2="'+(H-al)+'" stroke="currentColor" stroke-opacity=".6"/><circle id="pHc" r="5" fill="#fff" stroke="#e4572e" stroke-width="3"/><rect id="pHr" rx="6" height="22" fill="var(--card)" stroke="var(--line)"/><text id="pHt" font-size="12" font-weight="700" fill="currentColor"></text></g>';
+  o+='<rect x="'+bal+'" y="0" width="'+(W-bal-jobb)+'" height="'+H+'" fill="transparent" id="pFogo"/>';
+  svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML=o;
+  // a rajz függőleges túlzása: 1 m magasság hány m vízszintesnek felel meg a rajzon
+  var tulz=(L/(W-bal-jobb))/((yMax-yMin)/(H-fel-al));
+  $('#pStat').innerHTML='Hossz <b>'+kmTxt(L)+'</b> · legmagasabb <b>'+max+' m</b> · legalacsonyabb <b>'+min+' m</b> · ↗ <b>'+Math.round(emel)+' m</b> ↘ <b>'+Math.round(ereszk)+' m</b> · legmeredekebb kb. <b>'+Math.round(maxMer*100)+'%</b> · a rajz <b>'+(tulz>=10?Math.round(tulz):Math.round(tulz*10)/10).toLocaleString('hu-HU')+'×</b> túlozva';
+  var fogo=$('#pFogo');
+  function mutat(ev){
+    var r=svg.getBoundingClientRect(), cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left, x=cx*W/r.width;
+    var d=Math.max(0,Math.min(L,(x-bal)/(W-bal-jobb)*L)), p=mp[Math.round(d/L*(mp.length-1))];
+    $('#pHover').style.display='';
+    $('#pHl').setAttribute('x1',X(p.d)); $('#pHl').setAttribute('x2',X(p.d)); $('#pHc').setAttribute('cx',X(p.d)); $('#pHc').setAttribute('cy',Y(p.h));
+    var t=$('#pHt'); t.textContent=kmTxt(p.d)+' · '+p.h+' m'; var tw=t.getComputedTextLength()+14, tx=Math.min(W-jobb-tw,Math.max(bal,X(p.d)-tw/2));
+    $('#pHr').setAttribute('x',tx); $('#pHr').setAttribute('y',fel); $('#pHr').setAttribute('width',tw); t.setAttribute('x',tx+7); t.setAttribute('y',fel+15);
+    map.getSource('meresJelolo').setData({type:'Feature',properties:{},geometry:{type:'Point',coordinates:[p.lng,p.lat]}});
+    if (ev.cancelable && ev.touches) ev.preventDefault();
+  }
+  fogo.addEventListener('mousemove',mutat); fogo.addEventListener('touchstart',mutat,{passive:false}); fogo.addEventListener('touchmove',mutat,{passive:false});
+  fogo.addEventListener('mouseleave',function(){ $('#pHover').style.display='none'; jeloloTorol(); });
+}
+window.addEventListener('resize',function(){ if ($('#profil').classList.contains('lat')) profilRajz(); });
 
 /* ---------- nyomtatható községlap ---------- */
 var ALAP_NEV={s2:function(){ return 'Sentinel-2 felhőmentes műholdkép, '+allapot.ev; },esri:function(){ return 'légifotó (Esri)'; },dom:function(){ return 'domborzat, magassági színekkel'; },otm:function(){ return 'turistatérkép (OpenTopoMap)'; }};

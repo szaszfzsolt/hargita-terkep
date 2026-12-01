@@ -26,6 +26,11 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - A községkártyán „🖨 Nyomtatható községlap (A4)”: egy rejtett, 760×598-as (×2 felbontású) második térkép rajzolja meg a községet, ebből kép lesz; mellé északjel, lépték (és kb. méretarány), jelmagyarázat, adatok, a falvak táblázata (népességgel), forrásmegjelölés és link. Ha a Fogyó hó téma be van kapcsolva, a hó-számok és a grafikon is rákerül; különben „Megfigyelések” sorok a diákoknak.
 - Nyomtatás: a böngésző nyomtatás ablaka (A4, álló, „Háttérgrafika” be) → papír vagy PDF. A környék nyomtatásban világos (kevesebb tinta). 9-nél több falunál sűrűbb táblázat, a térkép rugalmasan kisebb (min. 95 mm), így Siménfalva (14 falu) is elfér egy lapon.
 
+## Mérés és domborzati metszet (v1.3, 2026-12-01)
+- Panel → Eszközök → „📏 Mérés és domborzati metszet”: kattintott pontok → törött vonal, élő távolság; Kész (vagy dupla kattintás / Enter) után metszet a vonal mentén.
+- Magasság: ugyanazokból az AWS terrarium-csempékből, a böngészőben dekódolva (z13 4 km alatt, z12 15 km alatt, különben z11), 40–400 mintapont.
+- A metszeten: hossz, legmagasabb/legalacsonyabb pont, összes emelkedés és ereszkedés, legmeredekebb szakasz (%), és hogy a rajz hányszorosan túloz függőlegesen. Egérrel/ujjal végighúzva a térképen is mutatja a pontot. Esc = mégse, Backspace = utolsó pont vissza.
+
 ## Következő lépések (javaslat)
 1. Élő ellenőrzés okostáblán és telefonon (Zsolt).
 2. Témarétegek beköltöztetése: T04 havas napok (községenként színezve), T02 vágások (EE-exportból PMTiles/PNG), T03 inverzió (MODIS éjszakai átlag).

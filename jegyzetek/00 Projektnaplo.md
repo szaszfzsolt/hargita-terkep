@@ -151,3 +151,8 @@
 - Részletek, következő lépések: [[Webes terkep]].
 - 18:10 – 3D v1.1: magasságnagyítás-csúszka (×1–×4), Nap iránya csúszka, árnyékok a műholdképen, égbolt/pára, körrepülés, 6 látnivaló-gomb. html-ellenőrző: 0 JS-hiba.
 - 19:00 – v1.2: Fogyó hó téma a webes térképen (községenként és 500 m-es képpontokkal, kártyán grafikon), nyomtatható A4-es községlap. html-ellenőrző 0 hiba; PDF-próba Bögözzel és Siménfalvával (14 falu): egy lapra fér. Részletek: [[Webes terkep]].
+
+## 2026-12-01 – Méréseszköz, export a vágásokhoz és az inverzióhoz
+- v1.3: távolságmérés és domborzati metszet a webes térképen (html-ellenőrző: 0 hiba).
+- Zsolt döntése: a falu szintű (becsült) határokkal nem foglalkozunk, amíg nincs hivatalos határ; a feladatlap most nem kell. Előbb a T02 vágások és a T03 inverzió kerüljön a webes térképre.
+- `szkriptek/earth-engine/W01_webes_export.js`: a meglévő assetekből 3 GeoTIFF a Drive „hargita_web” mappájába (vágások 20 m: S2-vágás éve + Hansen; Landsat-hőképek 60 m, 7 nap; MODIS téli/nyári éjszakák 1 km). Zsolt futtatja.
