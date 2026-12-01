@@ -31,6 +31,14 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - Magasság: ugyanazokból az AWS terrarium-csempékből, a böngészőben dekódolva (z13 4 km alatt, z12 15 km alatt, különben z11), 40–400 mintapont.
 - A metszeten: hossz, legmagasabb/legalacsonyabb pont, összes emelkedés és ereszkedés, legmeredekebb szakasz (%), és hogy a rajz hányszorosan túloz függőlegesen. Egérrel/ujjal végighúzva a térképen is mutatja a pontot. Esc = mégse, Backspace = utolsó pont vissza.
 
+## Erdőkivágás és hőkép/inverzió (v1.4, 2026-12-01 este)
+- Adatút: `szkriptek/earth-engine/W01_webes_export.js` (Zsolt futtatja) → Drive „hargita_web” → letöltve → `python3 szkriptek/web/retegek_csempe.py <mappa>` (kb. 8 perc) → `web/retegek/` (2486 csempe, 38 MB) + `retegek.js` (leírás + csempelista, `retegek_index.py`) → `python3 szkriptek/web/vagas_stat.py <mappa>` → `web/retegek/vagas_stat.js` (községenként, évenként ha).
+- **Vágások:** színes csempék z8–13, minden évnek egyedi színe; a böngésző a kattintott képpont színéből olvassa vissza az évet. Kis nagyításon a „max” (legújabb vágás) marad meg, hogy a foltok ne tűnjenek el. Két forrás: Sentinel-2 (2019–2025, T02 szabályai) és Hansen (2001–2024). Községkártyán évenkénti oszlopdiagram, összesen ha és a község területének %-a.
+- Ellenőrzés: egy 2020-as S2-folt (Csíkszentdomokos, 25,797° K / 46,689° É) Hansenben is 2020 → a 2020-as kiugrás (megyei 3317 ha S2, 3622 ha Hansen) egybevág a 2020-as széldöntéssel.
+- **Hőképek:** „terrarium” kódolású csempék (°C, mint a domborzat), MapLibre `color-relief`-fel színezve; a skála a böngészőben állítható (saját p1–p99 vagy közös: tél −18…+10, nyár 20…46 °C). Nincs adat = −9999 (átlátszó). 7 Landsat-nap (z7–11) + 2 MODIS-átlag (z6–9). A Landsat-export a maszkolt képpontokat 0-ként írta ki, ezért a pontosan 0,0 °C is „nincs adat”.
+- Kattintás téma közben: érték a pontban (év / °C) + „→ község kiválasztása” gomb. A domborzati metszet hőkép-témánál a hőmérsékletet is rajzolja (jobb tengely, kék vonal).
+- `ret://` protokoll: üres csempét nem kér le (nincs 404). Pendrive-ról (file://) ez a két téma nem működik, a térkép ezt kiírja.
+
 ## Következő lépések (javaslat)
 1. Élő ellenőrzés okostáblán és telefonon (Zsolt).
 2. Témarétegek beköltöztetése: T04 havas napok (községenként színezve), T02 vágások (EE-exportból PMTiles/PNG), T03 inverzió (MODIS éjszakai átlag).

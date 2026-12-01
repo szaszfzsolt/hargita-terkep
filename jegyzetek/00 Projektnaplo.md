@@ -156,3 +156,5 @@
 - v1.3: távolságmérés és domborzati metszet a webes térképen (html-ellenőrző: 0 hiba).
 - Zsolt döntése: a falu szintű (becsült) határokkal nem foglalkozunk, amíg nincs hivatalos határ; a feladatlap most nem kell. Előbb a T02 vágások és a T03 inverzió kerüljön a webes térképre.
 - `szkriptek/earth-engine/W01_webes_export.js`: a meglévő assetekből 3 GeoTIFF a Drive „hargita_web” mappájába (vágások 20 m: S2-vágás éve + Hansen; Landsat-hőképek 60 m, 7 nap; MODIS téli/nyári éjszakák 1 km). Zsolt futtatja.
+- 20:45 – Zsolt lefuttatta a W01 exportot; a fájlok a Drive-ról a laptop Letöltések mappáján át jöttek (a Drive-kapcsoló a fájlt szövegként adná, nagy fájlra nem jó).
+- v1.4: erdőkivágás (Sentinel-2 2019–2025, Hansen 2001–2024) és hőkép/inverzió (7 Landsat-nap, 2 MODIS-átlag) témák; kattintásra érték, községenkénti vágásstatisztika, metszeten hőmérséklet, a nyomtatható lapon jelmagyarázat. html-ellenőrző: 0 hiba.

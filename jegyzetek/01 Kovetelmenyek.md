@@ -6,7 +6,7 @@ Mit kell tudnia a kész térképnek. Ha új igény jön, ide kerül.
 
 - [x] Interaktív webes térkép, böngészőben fut, telepítés nélkül (webes térkép v1, 2026-11-30)
 - [x] Működik okostáblán (nagy kijelző, érintés) és telefonon is (webes térkép v1, 2026-11-30)
-- [~] Rétegváltó: műholdkép, domborzat, határok, településnevek ✅ (v1) · témarétegek: T04 Fogyó hó ✅ (v1.2), T02–T03 még nincs
+- [x] Rétegváltó: műholdkép, domborzat, határok, településnevek ✅ (v1) · témarétegek: T04 Fogyó hó ✅ (v1.2), T02 erdőkivágás ✅ és T03 hőkép/inverzió ✅ (v1.4)
 - [x] **Községválasztó** (v1: kereső 67 községre + 264 falura, népies alakra is, pl. Árvádfalva; `#Bögöz` link): legördülő lista / kereső a megye 67 településére (pl. Bögöz); a térkép ráközelít, a határon kívüli rész elhalványul
 - [x] Megye → község ráközelítés legyen természetes (webes térkép v1, 2026-11-30)
 - [x] Forrásmegjelölés minden rétegnél (Copernicus, USGS/NASA stb.) (webes térkép v1, 2026-11-30)
