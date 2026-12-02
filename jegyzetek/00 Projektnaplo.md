@@ -165,3 +165,4 @@
 - Adatok: a műhely `adatok/infrastruktura/hargita/` mappájából (TED, megyei tanács, OSM); a munkák listája kézzel összeállítva (`utjavitasok.json`), szkript: `szkriptek/web/utak_adat.py`.
 - **Zsolt nézze meg élesben:** az útszámok olvashatók-e műholdképen, és stimmelnek-e a kiemelt szakaszok (főleg a közelítő helyűek: DJ127, DJ123E, DN13A átereszek).
 - Következő: kisebb javítások (SEAP), régebbi évek (2016–2019), a hiányzó DJ134C vonala.
+- 21:30 – v1.7: az útjavítás-téma helyén közös **🚦 Közlekedés** réteg: közutak és útjavítások, vasút (vonalak, 42 állomás, CFR-pályamunkák 2024–2027 szakaszonként) és repülőterek, kapcsolókkal, közös évválasztóval. Szkript: `szkriptek/web/kozlekedes_adat.py`. html-ellenőrző: 0 hiba. Részletek: [[Webes terkep]].

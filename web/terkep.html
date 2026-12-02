@@ -103,7 +103,8 @@ h2:first-child{margin-top:4px}
 .utjm i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:5px;vertical-align:2px}
 .utjm i.sz{background:repeating-linear-gradient(90deg,#5aa9ff 0 5px,transparent 5px 8px)!important}
 .utjm i.pt{width:11px;height:11px;border-radius:50%;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px #0006}
-#utLista{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-height:260px;overflow:auto}
+#utLista{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-height:300px;overflow:auto}
+#utLista h3{font-size:13px;margin:8px 0 2px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 #utLista button{flex:none;font:inherit;font-size:13.5px;line-height:1.25;text-align:left;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:5px 8px;display:flex;gap:8px;align-items:flex-start}
 #utLista button:hover{border-color:var(--acc)}
 #utLista button.halvany{opacity:.45}
@@ -297,7 +298,7 @@ h2:first-child{margin-top:4px}
         <button data-tema="ho" aria-pressed="false">❄ Fogyó hó</button>
         <button data-tema="vag" aria-pressed="false">🌲 Erdőkivágás</button>
         <button data-tema="inv" aria-pressed="false">🌡 Hőkép, inverzió</button>
-        <button data-tema="ut" aria-pressed="false">🛣 Utak, útjavítások</button>
+        <button data-tema="ut" aria-pressed="false">🚦 Közlekedés</button>
       </div>
       <div id="hoPanel" hidden>
         <div class="szeg" role="group" aria-label="Mit mutasson">
@@ -332,13 +333,16 @@ h2:first-child{margin-top:4px}
       </div>
 
       <div id="utPanel" hidden>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kKozut" checked> 🛣 Közutak és útjavítások</label>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kVasut" checked> 🚆 Vasút, állomások, pályamunkák</label>
+        <label class="kapcs" style="font-size:14px;min-height:38px;margin-bottom:6px"><input type="checkbox" id="kRepter" checked> ✈ Repülőterek</label>
         <div class="utevek" id="utEvek" role="group" aria-label="Melyik év"></div>
         <button id="utLejatszas" aria-pressed="false">▶ Lejátszás évről évre</button>
-        <div class="utjm"><span><i style="background:#3ddc84"></i>kész</span><span><i style="background:#ff9f1c"></i>munka folyik</span><span><i class="sz"></i>tervezés, közbeszerzés</span><span><i style="background:#b9aea1"></i>régóta nincs róla hír</span><span><i class="pt" style="background:#ff9f1c"></i>híd, áteresz, átjáró</span></div>
-        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kUtszam" checked> Útszámok a térképen (DN = országos, DJ = megyei út)</label>
+        <div class="utjm"><span><i style="background:#3ddc84"></i>kész</span><span><i style="background:#ff9f1c"></i>munka folyik</span><span><i class="sz"></i>tervezés, közbeszerzés</span><span><i style="background:#b9aea1"></i>régóta nincs róla hír</span><span><i class="pt" style="background:#ff9f1c"></i>híd, áteresz, átjáró</span><span><i style="background:repeating-linear-gradient(90deg,#1b1b1b 0 6px,#fff 6px 12px);border:1px solid #1b1b1b"></i>vasút</span><span><i style="background:#c04cfd"></i>pályamunka</span><span><i class="pt" style="background:#fff;border-color:#1b1b1b"></i>állomás</span><span>✈ repülőtér</span></div>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kUtszam" checked> Útszámok (DN = országos, DJ = megyei út)</label>
         <p class="hint" id="utSzoveg"></p>
         <div id="utLista"></div>
-        <p class="hint">Kattints egy útra vagy egy kiemelt szakaszra: mikor mi történt rajta, forrásokkal. Csak a nagyobb, nyilvánosan meghirdetett munkák szerepelnek (TED-közbeszerzések és a megyei tanács hírei, 2020–2026); a kátyúzás és a kisebb javítások nem. Utak: © OpenStreetMap-közreműködők.</p>
+        <p class="hint">Kattints egy útra, vasútvonalra, állomásra, repülőtérre vagy kiemelt szakaszra: mikor mi történt rajta, forrásokkal. Útjavítások: csak a nagyobb, nyilvánosan meghirdetett munkák (TED-közbeszerzések és a megyei tanács hírei, 2020–2026), a kátyúzás nem. Pályamunkák: a CFR hálózati dokumentuma (2024–2027), benne a tervezettek is. Utak, vasút: © OpenStreetMap-közreműködők; repülőterek: OurAirports.</p>
       </div>
 
       <h2>Alaptérkép</h2>
@@ -767,7 +771,9 @@ map.on('mousemove','kozseg-kitolt',function(e){
 map.on('mouseleave','kozseg-kitolt',function(){ if (hoverId!==null) map.setFeatureState({source:'kozsegek',id:hoverId},{hover:false}); hoverId=null; map.getCanvas().style.cursor=''; });
 map.on('click',function(e){
   if (meres.aktiv) { meresPont(e.lngLat); return; }
+  utPopup.remove();
   var pad=8, box=[[e.point.x-pad,e.point.y-pad],[e.point.x+pad,e.point.y+pad]];
+  if (utPontKattint(box)) return;
   var f=map.queryRenderedFeatures(box,{layers:['falu-pont','nevek-falu','nevek-valasztott','nevek-kiemelt']});
   if (f.length){ faluPopup({geometry:f[0].geometry,properties:f[0].properties}); return; }
   if (fnBe && map.getLayer('fn-hely')) {
@@ -1290,10 +1296,12 @@ function temaKattint(ll){
 var UT=null, utAll={ev:0, jatszik:null};
 var UT_SZIN={t:'#5aa9ff',m:'#ff9f1c',k:'#3ddc84',n:'#b9aea1'}, UT_FN={t:'tervezés, közbeszerzés',m:'munka folyik',k:'kész',l:'lezárás, forgalomkorlátozás',n:'régóta nincs róla hír'};
 var UT_IKON={t:'📝',m:'🚧',k:'✅',l:'⛔'};
-var utPopup=new maplibregl.Popup({closeButton:true,maxWidth:'360px',offset:10});
+// closeOnClick nélkül: a térképkattintás maga zárja be, különben egy új pontra kattintva az új ablak is azonnal bezárulna
+var utPopup=new maplibregl.Popup({closeButton:true,closeOnClick:false,maxWidth:'360px',offset:10});
 function utBetolt(kesz){
-  scriptBetolt('adat/utak.js','HARGITA_UTAK',function(){
-    UT=window.HARGITA_UTAK; UT.p={}; UT.projektek.forEach(function(p){ UT.p[p.id]=p; });
+  scriptBetolt('adat/kozlekedes.js','HARGITA_KOZL',function(){
+    UT=window.HARGITA_KOZL; UT.p={}; UT.projektek.forEach(function(p){ UT.p[p.id]=p; });
+    UT.v={}; UT.vasmunka.forEach(function(m){ UT.v[m.id]=m; });
     kesz();
   });
 }
@@ -1318,15 +1326,46 @@ function utReteg(){
   map.addLayer({id:'ut-szak',type:'line',source:'ut-szak',filter:['all',['==',['geometry-type'],'LineString'],['!=',['get','f'],'t']],layout:{visibility:'none','line-join':'round','line-cap':'round'},paint:{'line-color':['match',['get','f'],'k',UT_SZIN.k,'n',UT_SZIN.n,UT_SZIN.m],'line-opacity':['case',['get','a'],1,0.4],'line-width':['interpolate',['linear'],['zoom'],8,4.5,13,9]}},ala);
   map.addLayer({id:'ut-szak-terv',type:'line',source:'ut-szak',filter:['all',['==',['geometry-type'],'LineString'],['==',['get','f'],'t']],layout:{visibility:'none','line-join':'round'},paint:{'line-color':UT_SZIN.t,'line-opacity':['case',['get','a'],1,0.4],'line-width':['interpolate',['linear'],['zoom'],8,4.5,13,9],'line-dasharray':[1.2,0.8]}},ala);
   map.addLayer({id:'ut-pont',type:'circle',source:'ut-szak',filter:['==',['geometry-type'],'Point'],layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],8,6,13,10],'circle-color':['match',['get','f'],'k',UT_SZIN.k,'t',UT_SZIN.t,'n',UT_SZIN.n,UT_SZIN.m],'circle-opacity':['case',['get','a'],1,0.45],'circle-stroke-color':'#ffffff','circle-stroke-width':2.5,'circle-stroke-opacity':['case',['get','a'],1,0.45]}},ala);
+  map.addSource('vas-vonal',{type:'geojson',data:UT.vasut,attribution:'Vasút: © OpenStreetMap-közreműködők, pályamunkák: CFR · Repülőterek: OurAirports'});
+  map.addSource('vas-munka',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  map.addSource('vas-allomas',{type:'geojson',data:UT.allomasok});
+  map.addSource('repter',{type:'geojson',data:UT.repter});
+  map.addLayer({id:'vas-meg',type:'line',source:'vas-vonal',filter:['==',['get','k'],'meg'],layout:{visibility:'none'},paint:{'line-color':'#cfc8be','line-opacity':0.8,'line-width':1.4,'line-dasharray':[2,2]}},ala);
+  map.addLayer({id:'vas-munka-alap',type:'line',source:'vas-munka',layout:{visibility:'none','line-cap':'round','line-join':'round'},paint:{'line-color':'#c04cfd','line-opacity':['match',['get','s'],'jov',0.0,0.95],'line-width':['interpolate',['linear'],['zoom'],8,9,13,16]}},ala);
+  map.addLayer({id:'vas-munka-jov',type:'line',source:'vas-munka',filter:['==',['get','s'],'jov'],layout:{visibility:'none','line-join':'round'},paint:{'line-color':'#c04cfd','line-width':['interpolate',['linear'],['zoom'],8,7,13,12],'line-dasharray':[1,0.9]}},ala);
+  map.addLayer({id:'vas-alap',type:'line',source:'vas-vonal',filter:['==',['get','k'],'uz'],layout:{visibility:'none','line-join':'round'},paint:{'line-color':'#1b1b1b','line-width':['interpolate',['linear'],['zoom'],8,3,13,5.5]}},ala);
+  map.addLayer({id:'vas-csik',type:'line',source:'vas-vonal',filter:['==',['get','k'],'uz'],layout:{visibility:'none','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],8,1.4,13,2.8],'line-dasharray':[3,3]}},ala);
+  map.addLayer({id:'vas-allomas',type:'circle',source:'vas-allomas',minzoom:8.5,layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],8.5,['case',['==',['get','t'],1],4,2.5],13,['case',['==',['get','t'],1],8,5.5]],'circle-color':'#ffffff','circle-stroke-color':'#1b1b1b','circle-stroke-width':2}},ala);
+  if (!map.hasImage('repulo')) {
+    var cv=document.createElement('canvas'); cv.width=cv.height=56; var c=cv.getContext('2d');
+    c.beginPath(); c.arc(28,28,25,0,Math.PI*2); c.fillStyle='#1f5fbf'; c.fill(); c.lineWidth=4; c.strokeStyle='#ffffff'; c.stroke();
+    c.translate(28,28); c.rotate(-Math.PI/4); c.fillStyle='#ffffff'; c.beginPath();
+    c.moveTo(0,-17); c.lineTo(3,-12); c.lineTo(3,-4); c.lineTo(15,3); c.lineTo(15,7); c.lineTo(3,3); c.lineTo(3,10); c.lineTo(7,14); c.lineTo(7,17); c.lineTo(0,15); c.lineTo(-7,17); c.lineTo(-7,14); c.lineTo(-3,10); c.lineTo(-3,3); c.lineTo(-15,7); c.lineTo(-15,3); c.lineTo(-3,-4); c.lineTo(-3,-12); c.closePath(); c.fill();
+    map.addImage('repulo',c.getImageData(0,0,56,56),{pixelRatio:2});
+  }
   map.addSource('ut-cimkek',{type:'geojson',data:UT.cimkek});
+  map.addLayer({id:'vas-allomas-nev',type:'symbol',source:'vas-allomas',minzoom:10.2,layout:{visibility:'none','text-field':['coalesce',['get','hu'],['get','ro']],'text-font':['Noto Sans Medium'],'text-size':12.5,'text-offset':[0,0.9],'text-anchor':'top','text-optional':true},paint:{'text-color':'#ffffff','text-halo-color':'#1b1b1b','text-halo-width':1.8}});
+  map.addLayer({id:'repter',type:'symbol',source:'repter',layout:{visibility:'none','icon-image':'repulo','icon-size':['interpolate',['linear'],['zoom'],8,0.75,13,1.1],'icon-allow-overlap':true,'text-field':['step',['zoom'],['case',['==',['get','icao'],'LRHR'],['get','nev'],''],9.5,['get','nev']],'text-font':['Noto Sans Medium'],'text-size':13,'text-offset':[0,1.4],'text-anchor':'top','text-optional':true},paint:{'text-color':'#d9e8ff','text-halo-color':'#0b2550','text-halo-width':1.8}});
   map.addLayer({id:'ut-szam',type:'symbol',source:'ut-cimkek',filter:['any',['==',['get','k'],'DN'],['>=',['zoom'],8.6]],layout:{visibility:'none','text-field':['get','r'],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],8,['match',['get','k'],'DN',13,11.5],13,['match',['get','k'],'DN',16,14]],'text-letter-spacing':0.04,'text-padding':4,'symbol-sort-key':['match',['get','k'],'DN',0,1]},paint:{'text-color':['match',['get','k'],'DN','#ffffff','#2b2100'],'text-halo-color':['match',['get','k'],'DN','#b3261e','#ffd36b'],'text-halo-width':2.6}});
 }
-var UT_RETEGEK=['ut-vonal-kont','ut-vonal','ut-szak-kont','ut-szak','ut-szak-terv','ut-pont'];
+var UT_RETEGEK=['ut-vonal-kont','ut-vonal','ut-szak-kont','ut-szak','ut-szak-terv','ut-pont'], VAS_RETEGEK=['vas-meg','vas-munka-alap','vas-munka-jov','vas-alap','vas-csik','vas-allomas','vas-allomas-nev'];
+function kozlLathato(){
+  var be=allapot.tema==='ut' && UT, ku=be&&$('#kKozut').checked, kv=be&&$('#kVasut').checked, kr=be&&$('#kRepter').checked;
+  if (!map.getLayer('ut-vonal')) return;
+  UT_RETEGEK.forEach(function(id){ map.setLayoutProperty(id,'visibility',ku?'visible':'none'); });
+  map.setLayoutProperty('ut-szam','visibility',ku&&$('#kUtszam').checked?'visible':'none');
+  VAS_RETEGEK.forEach(function(id){ map.setLayoutProperty(id,'visibility',kv?'visible':'none'); });
+  map.setLayoutProperty('repter','visibility',kr?'visible':'none');
+}
+function vasAllapot(m,ev){ // 'akt' = folyik (az adott évben / ma), 'jov' = tervezett, 'mult' = lezajlott
+  var ma=UT.keszult, a=ev?ev+'-01-01':ma, b=ev?ev+'-12-31':ma, akt=false, jov=false;
+  m.idok.forEach(function(t){ if (t.k<=b && t.v>=a) akt=true; else if (t.k>b) jov=true; });
+  return akt?'akt':jov?'jov':'mult';
+}
 function utFrissit(){
   var be=allapot.tema==='ut' && UT;
-  if (!be) { if (map.getLayer('ut-vonal')) UT_RETEGEK.concat(['ut-szam']).forEach(function(id){ map.setLayoutProperty(id,'visibility','none'); }); utPopup.remove(); utMegallit(); return; }
-  UT_RETEGEK.forEach(function(id){ map.setLayoutProperty(id,'visibility','visible'); });
-  map.setLayoutProperty('ut-szam','visibility',$('#kUtszam').checked?'visible':'none');
+  kozlLathato();
+  if (!be) { utPopup.remove(); utMegallit(); return; }
   var ev=utAll.ev, f=[], db={t:0,m:0,k:0,n:0}, aktiv=0;
   UT.szakaszok.features.forEach(function(g){
     var a=utAllapot(UT.p[g.properties.p],ev); if (!a) return;
@@ -1334,19 +1373,34 @@ function utFrissit(){
   });
   UT.projektek.forEach(function(p){ var a=utAllapot(p,ev); if (a) { db[a.f]++; if (a.idei) aktiv++; } });
   map.getSource('ut-szak').setData({type:'FeatureCollection',features:f});
+  var vf=[], vdb={akt:0,jov:0};
+  UT.vasgeo.features.forEach(function(g){ var st=vasAllapot(UT.v[g.properties.v],ev); if (st==='akt'||(st==='jov'&&!ev)) vf.push({type:'Feature',geometry:g.geometry,properties:{v:g.properties.v,s:st}}); });
+  UT.vasmunka.forEach(function(m){ var st=vasAllapot(m,ev); if (vdb[st]!==undefined) vdb[st]++; });
+  map.getSource('vas-munka').setData({type:'FeatureCollection',features:vf});
   document.querySelectorAll('[data-utev]').forEach(function(b){ b.setAttribute('aria-pressed',+b.dataset.utev===ev); });
   $('#utSzoveg').textContent = ev
     ? ev+'. év végén: '+db.k+' kész, '+db.m+' folyamatban, '+db.t+' tervezés alatt'+(db.n?', '+db.n+' régóta hír nélkül':'')+'. Élénk színnel az a '+aktiv+' munka, amelyről '+ev+'-ben hír vagy hirdetmény jelent meg; halványan a korábbiak.'
-    : 'Ma: '+db.k+' kész, '+db.m+' folyamatban, '+db.t+' tervezés alatt, '+db.n+' régóta hír nélkül ('+UT.projektek.length+' munka 2020 és 2026 között). Válassz egy évet, vagy játszd le.';
+    : 'Utak ma: '+db.k+' kész, '+db.m+' folyamatban, '+db.t+' tervezés alatt, '+db.n+' régóta hír nélkül ('+UT.projektek.length+' munka 2020 és 2026 között). Válassz egy évet, vagy játszd le.';
+  if ($('#kVasut').checked) $('#utSzoveg').textContent += ev ? ' Vasút: '+vdb.akt+' szakaszon volt pályamunka '+ev+'-ben.' : ' Vasút: '+vdb.akt+' szakaszon folyik most pályamunka'+(vdb.jov?', '+vdb.jov+' szakaszon tervezett (szaggatott)':'')+'.';
   utLista();
 }
 function utLista(){
   var ev=utAll.ev, sor=UT.projektek.map(function(p){ return {p:p,a:utAllapot(p,ev)}; }).filter(function(x){ return x.a; });
   sor.sort(function(x,y){ return (y.a.idei-x.a.idei) || (y.a.d<x.a.d?-1:y.a.d>x.a.d?1:0); });
-  $('#utLista').innerHTML = sor.length ? sor.map(function(x){
+  var o='';
+  if ($('#kKozut').checked) o += '<h3>Útjavítások</h3>' + (sor.length ? sor.map(function(x){
     return '<button data-utp="'+x.p.id+'"'+(x.a.idei?'':' class="halvany"')+'><i style="background:'+UT_SZIN[x.a.f]+'"></i><span>'+esc(x.p.cim)+'<small>'+UT_FN[x.a.f]+' · '+utDatum(x.a.d)+'</small></span></button>';
-  }).join('') : '<p class="hint">Ebben az évben még nincs adat.</p>';
+  }).join('') : '<p class="hint">Ebben az évben még nincs adat.</p>');
+  if ($('#kVasut').checked) {
+    var vs=UT.vasmunka.map(function(m){ return {m:m,s:vasAllapot(m,ev)}; }).filter(function(x){ return x.s==='akt'||(x.s==='jov'&&!ev); });
+    o += '<h3>Vasúti pályamunkák</h3>' + (vs.length ? vs.map(function(x){
+      var t=x.m.idok, k=t[0].k, v=t[t.length-1].v;
+      return '<button data-vasm="'+x.m.id+'"><i style="background:#c04cfd'+(x.s==='jov'?';opacity:.5':'')+'"></i><span>'+esc(x.m.cim)+'<small>'+(x.s==='jov'?'tervezett · ':'')+utDatum(k)+' – '+utDatum(v)+'</small></span></button>';
+    }).join('') : '<p class="hint">'+(ev?'Ebben az évben nincs adat (a CFR-táblák 2022-től szólnak).':'Most nincs.')+'</p>');
+  }
+  $('#utLista').innerHTML=o;
   document.querySelectorAll('[data-utp]').forEach(function(b){ b.addEventListener('click',function(){ utMutat(b.dataset.utp); }); });
+  document.querySelectorAll('[data-vasm]').forEach(function(b){ b.addEventListener('click',function(){ vasMutat(b.dataset.vasm); }); });
 }
 function utKoord(g){ return g.type==='Point'?[g.coordinates]:g.type==='LineString'?g.coordinates:[].concat.apply([],g.coordinates); }
 function utMutat(id){
@@ -1357,6 +1411,24 @@ function utMutat(id){
   mobilCsuk();
   map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{padding:panelPadding(),maxZoom:12.5,duration:1200});
   map.once('moveend',function(){ utProjektPopup(id,kozep); });
+}
+function vasMutat(id){
+  var cs=[]; UT.vasgeo.features.forEach(function(g){ if (g.properties.v===id) cs=cs.concat(utKoord(g.geometry)); });
+  if (!cs.length) return;
+  var bb=cs.reduce(function(b,c){ return [Math.min(b[0],c[0]),Math.min(b[1],c[1]),Math.max(b[2],c[0]),Math.max(b[3],c[1])]; },[180,90,-180,-90]);
+  var kozep=cs[Math.floor(cs.length/2)];
+  mobilCsuk();
+  map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{padding:panelPadding(),maxZoom:12.5,duration:1200});
+  map.once('moveend',function(){ vasPopup(id,kozep); });
+}
+function vasPopup(id,ll){
+  var m=UT.v[id], ev=utAll.ev, ma=UT.keszult;
+  var o='<div class="utp"><b class="c">🚆 '+esc(m.cim)+'</b><div class="meta">Vasúti pályamunka · '+esc(m.vonal)+' · '+szam(m.hossz_km)+' km a megyében<br>CFR-szakasz: '+esc(m.ro)+'</div><ol>';
+  o+=m.idok.map(function(t){
+    var akt = ev ? (t.k<=ev+'-12-31' && t.v>=ev+'-01-01') : (t.k<=ma && t.v>=ma), jov=!ev && t.k>ma;
+    return '<li style="--c:'+(akt?'#c04cfd':jov?'#d9a8f5':'#b9aea1')+'"'+(akt?' class="akt"':'')+'>'+(t.zar?'⛔ ':'🚧 ')+esc(t.sz||'Forgalomkorlátozás pályamunka miatt.')+'<span>'+utDatum(t.k)+' – '+utDatum(t.v)+(jov?' · tervezett':'')+'</span></li>';
+  }).join('')+'</ol><div class="meta">Forrás: '+esc(UT.forras_vasut)+'</div></div>';
+  popup.remove(); utPopup.setLngLat(ll).setHTML(o).addTo(map);
 }
 function utProjektHtml(p){
   var a=utAllapot(p,utAll.ev)||utAllapot(p,0), o='<b class="c">'+esc(p.cim)+'</b>';
@@ -1373,12 +1445,30 @@ function utProjektPopup(id,ll){
   popup.remove();
   utPopup.setLngLat(ll).setHTML('<div class="utp">'+utProjektHtml(UT.p[id])+'</div>').addTo(map);
 }
+function utPontKattint(box){ // repülőtér és állomás: ezek elsőbbséget kapnak a településnevek előtt
+  if (allapot.tema!=='ut' || !UT || !map.getLayer('repter')) return false;
+  var r=map.queryRenderedFeatures(box,{layers:['repter']});
+  if (r.length) { var q=r[0].properties;
+    utPopup.setLngLat(r[0].geometry.coordinates).setHTML('<div class="utp"><b class="c">✈ '+esc(q.nev)+'</b><div class="meta">'+esc(q.telepules)+(q.megye!=='Hargita'?' · megyén kívül':'')+(q.icao&&q.icao!=='null'?' · ICAO: '+esc(q.icao):'')+(q.magassag_m&&q.magassag_m!=='null'?' · '+szam(+q.magassag_m)+' m magasan':'')+'</div><div>'+esc(q.megjegyzes)+'</div><div class="meta" style="margin-top:4px">Eredeti név: '+esc(q.nev_eredeti)+' · Forrás: OurAirports</div></div>').addTo(map); return true; }
+  var a=map.queryRenderedFeatures(box,{layers:['vas-allomas']});
+  if (a.length) { var q2=a[0].properties;
+    utPopup.setLngLat(a[0].geometry.coordinates).setHTML('<div class="utp"><b class="c">🚉 '+esc(q2.hu||q2.ro)+'</b><div class="meta">'+(q2.hu?esc(q2.ro)+' · ':'')+(q2.t==1?'állomás':'megállóhely')+'</div>'+(q2.kor?'<div>Tartós korlát (CFR): '+esc(q2.kor)+'.</div>':'')+'</div>').addTo(map); return true; }
+  return false;
+}
 function utKattint(e){
   var pad=10, box=[[e.point.x-pad,e.point.y-pad],[e.point.x+pad,e.point.y+pad]];
+  if (utPontKattint(box)) return true;
+  var vm=map.queryRenderedFeatures(box,{layers:['vas-munka-alap','vas-munka-jov']});
+  if (vm.length) { vasPopup(vm[0].properties.v,e.lngLat); return true; }
   var f=map.queryRenderedFeatures(box,{layers:['ut-pont','ut-szak','ut-szak-terv']});
   if (f.length) { utProjektPopup(f[0].properties.p,e.lngLat); return true; }
   var u=map.queryRenderedFeatures(box,{layers:['ut-vonal','ut-szam']});
-  if (!u.length) return false;
+  if (!u.length) {
+    var vv=map.queryRenderedFeatures(box,{layers:['vas-alap','vas-meg']});
+    if (!vv.length) return false;
+    utPopup.setLngLat(e.lngLat).setHTML('<div class="utp"><b class="c">🚆 '+(vv[0].properties.k==='uz'?'Vasútvonal':'Megszűnt vagy használaton kívüli vasút')+'</b><div class="meta">'+(vv[0].properties.k==='uz'?'Kattints egy lila szakaszra a pályamunkákért, vagy egy állomásra.':'A sínek egy része már fel van szedve.')+'</div></div>').addTo(map);
+    return true;
+  }
   var r=u[0].properties.r, h=UT.utak.features.filter(function(x){ return x.properties.r===r; })[0].properties.h, pr=UT.projektek.filter(function(p){ return p.utak.indexOf(r)>=0; });
   var o='<div class="utp"><b class="c">'+r+'</b><div class="meta">'+(r.slice(0,2)==='DN'?'országos út (drum național)':'megyei út (drum județean)')+' · '+szam(h)+' km Hargita megyében</div>';
   o+= pr.length ? '<div>Ismert munkák ezen az úton:</div><div style="display:flex;flex-direction:column;gap:4px;margin-top:4px">'+pr.map(function(p){ return '<button class="pGomb" style="text-align:left" data-utp2="'+p.id+'">'+esc(p.cim)+'</button>'; }).join('')+'</div>'
@@ -1400,7 +1490,7 @@ $('#utLejatszas').addEventListener('click',function(){
   utEv(2020);
   utAll.jatszik=setInterval(function(){ if (utAll.ev>=2026) { utMegallit(); utEv(0); return; } utEv(utAll.ev+1); },1800);
 });
-$('#kUtszam').addEventListener('change',function(){ if (map.getLayer('ut-szam') && allapot.tema==='ut') map.setLayoutProperty('ut-szam','visibility',this.checked?'visible':'none'); });
+['#kUtszam','#kKozut','#kVasut','#kRepter'].forEach(function(id){ $(id).addEventListener('change',function(){ utPopup.remove(); if (allapot.tema==='ut' && UT) utFrissit(); }); });
 
 function tema(t){
   allapot.tema=t; popup.remove();
