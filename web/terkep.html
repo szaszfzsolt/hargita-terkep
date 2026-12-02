@@ -1213,12 +1213,18 @@ $('#kFn').addEventListener('change',function(){ fnLathato(this.checked); });
 // Kép a látnivalókhoz: Wikimedia Commons, szabad licenc. Új kép: fájl a kepek/latnivalok/ mappába + egy sor ide.
 var KEPEK={
   'Szent Anna-tó':{src:'kepek/latnivalok/szent-anna-to.jpg',szerzo:'Csanády (2006)',licenc:'közkincs (public domain)',url:'https://commons.wikimedia.org/wiki/File:Szent_Anna_t%C3%B3_3.jpg'},
+  'Mohos-tőzegláp':{src:'kepek/latnivalok/mohos.jpg',szerzo:'Csanády (2006)',licenc:'közkincs (public domain)',url:'https://commons.wikimedia.org/wiki/File:Mohos_Peat_Bog_3.jpg'},
+  'Csomád vulkán':{src:'kepek/latnivalok/csomad.jpg',szerzo:'Szabi237 (2010)',licenc:'CC BY-SA 3.0',lic:'https://creativecommons.org/licenses/by-sa/3.0/',url:'https://commons.wikimedia.org/wiki/File:Csom%C3%A1d.jpg'},
+  'Tusnádi-szoros':{src:'kepek/latnivalok/tusnadi-szoros.jpg',szerzo:'Emilia Țuțuianu (2014)',licenc:'CC BY-SA 4.0',lic:'https://creativecommons.org/licenses/by-sa/4.0/',url:'https://commons.wikimedia.org/wiki/File:Tu%C5%9Fnad_vedere_de_pe_Piatra_%C5%9Eoimului.jpg'},
+  'Gyilkos-tó':{src:'kepek/latnivalok/gyilkos-to.jpg',szerzo:'Kelemen Ferenc (KeFe)',licenc:'közkincs (public domain)',url:'https://commons.wikimedia.org/wiki/File:Gyilkost%C3%B3_4.jpg'},
+  'Békási-szoros':{src:'kepek/latnivalok/bekasi-szoros.jpg',szerzo:'Pear Blossom (2012)',licenc:'CC BY-SA 3.0',lic:'https://creativecommons.org/licenses/by-sa/3.0/',url:'https://commons.wikimedia.org/wiki/File:B%C3%A9k%C3%A1s-szoros.jpg'},
+  'Egyes-kő':{src:'kepek/latnivalok/egyes-ko.jpg',szerzo:'Csanády (2009)',licenc:'közkincs (public domain)',url:'https://commons.wikimedia.org/wiki/File:Egyesk%C5%91.jpg'},
   // 'Szent Anna-tó':{src:'kepek/latnivalok/szent-anna-to.jpg',szerzo:'…',licenc:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:…'}
 };
 function kepHtml(n,kicsi){
   var k=KEPEK[n]; if(!k) return '';
   return '<figure class="'+(kicsi?'kepK':'kepN')+'"><img src="'+esc(k.src)+'" alt="'+esc(n)+'" loading="lazy">'+
-    (kicsi?'':'<figcaption>Fotó: '+esc(k.szerzo)+', '+esc(k.licenc)+' · <a href="'+esc(k.url)+'" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>')+'</figure>';
+    (kicsi?'':'<figcaption>Fotó: '+esc(k.szerzo)+', '+(k.lic?'<a href="'+esc(k.lic)+'" target="_blank" rel="noopener">'+esc(k.licenc)+'</a>, kivágva':esc(k.licenc))+' · <a href="'+esc(k.url)+'" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>')+'</figure>';
 }
 var lebegoElemek=null, lebegoKeres=false, lebegoAktiv=null;
 function lebegoEpit(){

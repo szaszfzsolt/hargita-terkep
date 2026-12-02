@@ -171,3 +171,4 @@
 ## 2026-12-02
 - v1.6: lebegő látnivaló-feliratok vonallal (3D), képhely a felugró ablakban és az idegenvezetőn. Az első kép (Szent Anna-tó) Zsolt letöltésére vár. html-ellenőrző: 0 hiba.
 - 22:55 – Első látnivaló-kép: Szent Anna-tó (Commons, Csanády, 2006, public domain), 1000 px-re kicsinyítve, a fehér ég felső 12%-a levágva: `web/kepek/latnivalok/szent-anna-to.jpg`.
+- 23:40 – Még hat látnivaló-kép (Zsolt választotta a Commonsból): Mohos-tőzegláp (Csanády, PD), Csomád (Szabi237, CC BY-SA 3.0), Tusnádi-szoros (Emilia Țuțuianu, CC BY-SA 4.0), Gyilkos-tó (Kelemen Ferenc, PD), Békási-szoros (Pear Blossom, CC BY-SA 3.0), Egyes-kő (nyári kép, Csanády, PD). CC BY-SA-nál a felirat licenclinket és „kivágva” megjegyzést kap. Képek: `web/kepek/latnivalok/`, adatok: `KEPEK` a terkep.html-ben.
