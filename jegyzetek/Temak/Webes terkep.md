@@ -46,6 +46,15 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - Kattintás egy csúcsra, folyóra, tóra vagy látnivalóra: felugró ablak (magasság, román név, leírás).
 - Javítandó: OSM-ben hiányzik a Homoród (patakként van jelölve); a „Saca Mare” OSM-ben „Nagy-Mező-havas”, a tankönyv szerint Mezőhavas – Zsolt nézze át a fontosabb neveket.
 
+## Utak és útjavítások (v1.6, 2026-12-02 este)
+- Panel → **Téma: 🛣 Utak, útjavítások**. Az országos (DN, piros) és megyei (DJ, sárga) utak a megyében, útszám-feliratokkal (a DN mindig, a DJ 8,6-os nagyítástól; pontként lerakva kb. 12 km-enként, mert a kanyargós vonal mentén a felirat nem fért el). Kapcsoló: „Útszámok a térképen”.
+- A kiemelt szakaszok a felújítások: zöld = kész, narancs = munka folyik, kék szaggatott = tervezés, közbeszerzés, szürke = másfél éve nincs róla hír (valószínűleg kész, de nem tudjuk); pont = híd, áteresz, vasúti átjáró.
+- Évválasztó (Ma, 2020–2026) és „Lejátszás évről évre”: az adott év végi állapot; élénken az, amiről abban az évben hír vagy hirdetmény jelent meg, halványan a korábbiak. Lista a panelen; kattintásra odarepül, és a felugró ablakban az idővonal (dátum, mi történt, link a forrásra), a szerződéses érték (TED, ÁFA nélkül), a km-szelvény.
+- Útra kattintva: útszám, kategória, hossz a megyében, és az ismert munkák rajta (vagy hogy nincs).
+- Adat: `python3 szkriptek/web/utak_adat.py <muhely>` → `web/adat/utak.js` (220 KB, csak a téma választásakor töltődik be; pendrive-ról is megy). Bemenet a műhelyben: `adatok/infrastruktura/hargita/utjavitasok.json` (**kézzel összeállított** 19 munka, eseményenként forrással), az OSM-utak és a TED-, ill. megyei táblák (linkek, értékek). Szakasz megadása: két település között (útvonalkeresés az út mentén), egész út, km-szelvény egy kiinduló településtől (közelítő), vagy pont. Az OSM-ben megszakadó utakat a szkript 500 m-en belül összeköti.
+- **Korlátok:** csak a nagyobb, nyilvános munkák (TED és a megyei tanács hírei); a kátyúzás, kisebb javítások (SEAP) hiányoznak. A DJ134C nincs meg az OSM-útrétegben (ott csak két falu jelzi). A km-szelvényes szakaszok (DJ127, DJ123E, DN13A átereszek) helye közelítő, a DJ136B és a DJ138 nyári javításainál az egész út ki van emelve: ezt a felugró ablak jelzi.
+- Ellenőrzés: html-ellenőrző 4 méretben, minden gomb: 0 JS-hiba; célzott próba (téma be/ki, évek, lejátszás, lista, útra és szakaszra kattintás) asztali és telefonos méretben: 0 hiba.
+
 ## Következő lépések (javaslat)
 1. Élő ellenőrzés okostáblán és telefonon (Zsolt).
 2. Témarétegek beköltöztetése: T04 havas napok (községenként színezve), T02 vágások (EE-exportból PMTiles/PNG), T03 inverzió (MODIS éjszakai átlag).

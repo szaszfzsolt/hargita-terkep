@@ -159,3 +159,9 @@
 - 20:45 – Zsolt lefuttatta a W01 exportot; a fájlok a Drive-ról a laptop Letöltések mappáján át jöttek (a Drive-kapcsoló a fájlt szövegként adná, nagy fájlra nem jó).
 - v1.4: erdőkivágás (Sentinel-2 2019–2025, Hansen 2001–2024) és hőkép/inverzió (7 Landsat-nap, 2 MODIS-átlag) témák; kattintásra érték, községenkénti vágásstatisztika, metszeten hőmérséklet, a nyomtatható lapon jelmagyarázat. html-ellenőrző: 0 hiba.
 - 22:30 – v1.5: földrajzi nevek réteg (csúcsok, folyók, tavak, 15 látnivaló leírással) és idegenvezető a körrepüléshez. html-ellenőrző: 0 hiba.
+
+## 2026-12-02 este – Utak és útjavítások téma (v1.6)
+- Új téma a webes térképen: DN/DJ utak útszám-feliratokkal, 19 útfelújítás és -javítás 2020–2026 között (állapot szerint színezve), évválasztó, lejátszás, idővonal forrásokkal. Részletek: [[Webes terkep]].
+- Adatok: a műhely `adatok/infrastruktura/hargita/` mappájából (TED, megyei tanács, OSM); a munkák listája kézzel összeállítva (`utjavitasok.json`), szkript: `szkriptek/web/utak_adat.py`.
+- **Zsolt nézze meg élesben:** az útszámok olvashatók-e műholdképen, és stimmelnek-e a kiemelt szakaszok (főleg a közelítő helyűek: DJ127, DJ123E, DN13A átereszek).
+- Következő: kisebb javítások (SEAP), régebbi évek (2016–2019), a hiányzó DJ134C vonala.
