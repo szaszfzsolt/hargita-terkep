@@ -78,6 +78,10 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - Adat: `python3 szkriptek/web/nepesseg_adat.py <muhely>` → `web/adat/nepesseg.js` (118 KB). A `*` (titkosított kis szám) 0-nak számít. A szkript a `kozlekedes.js`-t is olvassa (távolságokhoz), ezért előbb az fusson.
 - Ellenőrzés: összegek: 2021: 291 950, 2011: 310 867 (= megyei végösszeg); html-ellenőrző 4 méretben, 0 hiba; célzott próba mind a 8 nézettel, falu- és községkattintással, témaváltással: 0 hiba.
 
+## Lebegő feliratok és képek a látnivalókhoz (v1.6, 2026-12-02)
+- Ha a térkép meg van döntve (több mint 22°), a látnivalók neve a levegőben lebeg, egy vonal mutatja a pontos helyet. A távolabbiak (fent) kisebbek, rövidebb vonallal. Ütközéskor a kiemelt, a képes, majd a közelebbi marad. A körrepülés éppen megnevezett helye sárgán kiemelve. 2D-ben a régi csillagos felirat látszik.
+- Kép: a `KEPEK` szótár a terkep.html-ben (src, szerző, licenc, Commons-link) + a fájl a `web/kepek/latnivalok/` mappában. A kép a felugró ablakban, a lebegő feliratban (kis kerek) és az idegenvezető kártyáján is megjelenik. Próba: egyetlen kép (Szent Anna-tó), Zsolt dönti el, megéri-e.
+
 ## Következő lépések (javaslat)
 1. Élő ellenőrzés okostáblán és telefonon (Zsolt).
 2. Témarétegek beköltöztetése: T04 havas napok (községenként színezve), T02 vágások (EE-exportból PMTiles/PNG), T03 inverzió (MODIS éjszakai átlag).

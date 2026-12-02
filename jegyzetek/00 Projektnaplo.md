@@ -167,3 +167,6 @@
 - Következő: kisebb javítások (SEAP), régebbi évek (2016–2019), a hiányzó DJ134C vonala.
 - 21:30 – v1.7: az útjavítás-téma helyén közös **🚦 Közlekedés** réteg: közutak és útjavítások, vasút (vonalak, 42 állomás, CFR-pályamunkák 2024–2027 szakaszonként) és repülőterek, kapcsolókkal, közös évválasztóval. Szkript: `szkriptek/web/kozlekedes_adat.py`. html-ellenőrző: 0 hiba. Részletek: [[Webes terkep]].
 - 22:45 – v1.8: **👥 Népesség** téma, 8 nézettel (falvak 2011→2021, láthatatlan elvándorlás, üres lakások, miből élnek, felekezetek, honnan jöttek, lakásméret, elérhetőség és fogyás), községkártyával. Adat: a műhely 2011-es és 2021-es népszámlálási táblái + TEMPO POP107D; szkript: `szkriptek/web/nepesseg_adat.py`. html-ellenőrző: 0 hiba. **Zsolt nézze át** a sárga keretes (gyanúsan nagy változású) falvakat: valódi változás vagy átsorolás? Részletek: [[Webes terkep]].
+
+## 2026-12-02
+- v1.6: lebegő látnivaló-feliratok vonallal (3D), képhely a felugró ablakban és az idegenvezetőn. Az első kép (Szent Anna-tó) Zsolt letöltésére vár. html-ellenőrző: 0 hiba.

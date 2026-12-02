@@ -165,6 +165,23 @@ h2:first-child{margin-top:4px}
 #iHo .szamok b{display:block;font-size:18px;color:var(--ink)}
 #iHo svg{width:100%;height:70px;display:block;margin-top:6px}
 #bNyomtat{margin-top:8px;width:100%;font:inherit;font-weight:700;min-height:46px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+#lebego{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .3s}
+.lb-vonal{position:absolute;left:-1px;bottom:0;width:2px;background:linear-gradient(#ffc61a,#fff);box-shadow:0 0 3px #000a}
+.lb-talp{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#ffc61a;border:2px solid #fff;box-shadow:0 0 4px #000a}
+.lb-cim{position:absolute;left:0;top:0;transform-origin:50% 100%;pointer-events:auto;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;font:700 15px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:#0d1824dd;border:2px solid #ffc61a;border-radius:999px;padding:5px 12px 5px 6px;box-shadow:0 4px 14px -4px #000c}
+.lb-cim img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #fff}
+.lb-cim span{padding-left:2px}
+.lb.rejtett .lb-cim{display:none}
+.lb.rejtett .lb-vonal{opacity:.35}
+.lb.aktiv .lb-cim{background:#ffc61a;color:#1d1400;border-color:#fff;font-size:17px}
+.lb.aktiv .lb-vonal{width:3px;background:#ffc61a}
+figure.kepN{margin:6px 0 4px}
+figure.kepN img{width:100%;max-height:200px;object-fit:cover;border-radius:8px;display:block}
+figure.kepN figcaption{font-size:11px;opacity:.75;margin-top:3px}
+figure.kepN a{color:inherit}
+figure.kepK{float:right;margin:0 0 4px 12px}
+figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);object-fit:cover;border-radius:8px;display:block;border:2px solid #fff3}
 #idegen{position:absolute;left:12px;bottom:40px;z-index:3;max-width:min(420px,70%);background:#0d1824e6;color:#fff;border-radius:14px;padding:10px 14px 12px;box-shadow:0 10px 30px -10px #000a;border-left:5px solid #ffc61a;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;pointer-events:none}
 #idegen.lat{opacity:1;transform:none}
 #idegen .kicsi{font-size:13px;opacity:.75}
@@ -216,6 +233,7 @@ h2:first-child{margin-top:4px}
 #profilRajz{width:100%;height:clamp(120px,22vh,220px);display:block;margin-top:4px;touch-action:none}
 @media (max-width:760px),(max-height:500px) and (max-width:1000px){ #profil{bottom:70px;padding:8px 10px} #profilRajz{height:110px} #profil .fej{font-size:12px} #meresSav{top:8px;max-width:calc(100% - 70px)} }
 #jelzes{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;box-shadow:0 6px 20px -8px #0006;z-index:2;display:none;max-width:90%}
+.maplibregl-popup{z-index:4}
 .maplibregl-popup-content{background:var(--card);color:var(--ink);font-size:15px;padding:10px 14px;border-radius:10px}
 .maplibregl-popup-content b{font-size:17px}
 .maplibregl-popup-tip{border-top-color:var(--card)!important;border-bottom-color:var(--card)!important}
@@ -435,7 +453,7 @@ h2:first-child{margin-top:4px}
       </div>
     </div>
   </aside>
-  <div id="map" role="region" aria-label="Térkép"><div id="jelzes" role="status"></div><div id="tulzJel"></div><div id="idegen" aria-live="polite"></div>
+  <div id="map" role="region" aria-label="Térkép"><div id="jelzes" role="status"></div><div id="tulzJel"></div><div id="lebego" aria-hidden="false"></div><div id="idegen" aria-live="polite"></div>
   <div id="meresSav" role="toolbar" aria-label="Mérés"><span class="tav" id="mTav">0 km</span><span class="tipp" id="mTipp">Kattints a kezdőpontra</span>
     <button id="mVissza">↶ Vissza</button><button id="mTorol">Töröl</button><button id="mKesz" class="fo">Kész</button></div>
   <div id="profil" aria-live="polite"><div class="fej"><span class="cim">⛰ Domborzati metszet</span><span id="pStat"></span><button id="pBezar" aria-label="Metszet bezárása">✕</button></div>
@@ -672,7 +690,7 @@ function panelPadding(){
   if (mob) { if (pn.offsetWidth < window.innerWidth*0.9) pad.right=pn.offsetWidth+20; else pad.bottom=Math.min(pn.offsetHeight, window.innerHeight*0.6)+20; }
   return pad;
 }
-var popup=new maplibregl.Popup({closeButton:true,maxWidth:'280px',offset:10});
+var popup=new maplibregl.Popup({closeButton:true,maxWidth:'320px',offset:10});
 function faluPopup(f){
   var p=f.properties, rang={2:'városközpont',1:'községközpont',0:'falu'}[p.rang];
   popup.setLngLat(f.geometry.coordinates).setHTML('<b>'+p.n+'</b><br><span style="opacity:.8">'+p.r+'</span><br>'+rang+(p.rang<2?', '+p.k+(p.rang===0?' községhez tartozik':''):'')+(p.p?'<br>Népesség: <b>'+szam(p.p)+'</b> fő':'')).addTo(map);
@@ -1142,8 +1160,8 @@ function fnBetolt(kesz){
 var FN_RETEGEK=['fn-folyo','fn-folyo-nev','fn-to-nev','fn-csucs-fo','fn-csucs','fn-hely'];
 function fnLathato(be){
   fnBe=be; $('#kFn').checked=be;
-  if (be) fnBetolt(function(){ FN_RETEGEK.forEach(function(id){ map.setLayoutProperty(id,'visibility',fnBe?'visible':'none'); }); });
-  else if (map.getLayer('fn-hely')) { FN_RETEGEK.forEach(function(id){ map.setLayoutProperty(id,'visibility','none'); }); idegenRejt(); }
+  if (be) fnBetolt(function(){ FN_RETEGEK.forEach(function(id){ map.setLayoutProperty(id,'visibility',fnBe?'visible':'none'); }); lebegoFrissit(); });
+  else if (map.getLayer('fn-hely')) { FN_RETEGEK.forEach(function(id){ map.setLayoutProperty(id,'visibility','none'); }); idegenRejt(); lebegoFrissit(); }
 }
 function fnSzin(){
   if (!map.getLayer('fn-hely')) return;
@@ -1174,14 +1192,15 @@ function idegen(){
   var p=legjobb.f.properties, ll=legjobb.f.geometry.coordinates, irany=iranyFok(map.getBearing());
   var cim=p.sz!==undefined?'⭐ '+p.n:p.e!==undefined?'▲ '+p.n:'💧 '+p.n;
   var reszlet=p.sz!==undefined?p.sz:p.e!==undefined?(p.v?'Vulkán':'Csúcs')+(p.e?', '+szam(p.e)+' m':'')+(p.ro&&p.ro!==p.n?' · románul: '+p.ro:''):'Tó'+(p.ro?' · románul: '+p.ro:'');
-  $('#idegen').innerHTML='<div class="kicsi">Előtted, '+irany+' felé · kb. '+kmTxt(Math.round(legjobb.d/100)*100)+'-re</div><div class="cim">'+esc(cim)+'</div><div class="szoveg">'+esc(reszlet)+'</div>';
+  lebegoAktiv=lebegoElemek?lebegoElemek.filter(function(o){ return o.f===legjobb.f; })[0]||null:null;
+  $('#idegen').innerHTML=(p.sz!==undefined?kepHtml(p.n,true):'')+'<div class="kicsi">Előtted, '+irany+' felé · kb. '+kmTxt(Math.round(legjobb.d/100)*100)+'-re</div><div class="cim">'+esc(cim)+'</div><div class="szoveg">'+esc(reszlet)+'</div>';
   $('#idegen').classList.add('lat');
   map.getSource('fn-kiemel').setData(legjobb.f);
 }
-function idegenRejt(){ idegenUtolso=null; idegenVolt=[]; $('#idegen').classList.remove('lat'); if (map.getSource('fn-kiemel')) map.getSource('fn-kiemel').setData({type:'FeatureCollection',features:[]}); }
+function idegenRejt(){ idegenUtolso=null; idegenVolt=[]; lebegoAktiv=null; $('#idegen').classList.remove('lat'); if (map.getSource('fn-kiemel')) map.getSource('fn-kiemel').setData({type:'FeatureCollection',features:[]}); }
 function fnPopup(f){
   var p=f.properties, html;
-  if (p.sz!==undefined) html='<b>⭐ '+esc(p.n)+'</b><br>'+esc(p.sz);
+  if (p.sz!==undefined) html='<b>⭐ '+esc(p.n)+'</b>'+kepHtml(p.n,false)+(KEPEK[p.n]?'':'<br>')+esc(p.sz);
   else if (p.e!==undefined) html='<b>▲ '+esc(p.n)+'</b>'+(p.e?'<br>'+szam(p.e)+' m':'')+(p.v?'<br>vulkán':'')+(p.ro&&p.ro!==p.n?'<br><span style="opacity:.8">'+esc(p.ro)+'</span>':'');
   else if (p.km!==undefined) html='<b>〰 '+esc(p.n)+'</b>'+(p.ro&&p.ro!==p.n?'<br><span style="opacity:.8">'+esc(p.ro)+'</span>':'')+'<br>kb. '+p.km+' km a megyében';
   else html='<b>💧 '+esc(p.n)+'</b>'+(p.ro?'<br><span style="opacity:.8">'+esc(p.ro)+'</span>':'');
@@ -1190,6 +1209,59 @@ function fnPopup(f){
 }
 
 $('#kFn').addEventListener('change',function(){ fnLathato(this.checked); });
+/* ---------- Lebegő látnivaló-feliratok vonallal (3D) és képek ---------- */
+// Kép a látnivalókhoz: Wikimedia Commons, szabad licenc. Új kép: fájl a kepek/latnivalok/ mappába + egy sor ide.
+var KEPEK={
+  // 'Szent Anna-tó':{src:'kepek/latnivalok/szent-anna-to.jpg',szerzo:'…',licenc:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:…'}
+};
+function kepHtml(n,kicsi){
+  var k=KEPEK[n]; if(!k) return '';
+  return '<figure class="'+(kicsi?'kepK':'kepN')+'"><img src="'+esc(k.src)+'" alt="'+esc(n)+'" loading="lazy">'+
+    (kicsi?'':'<figcaption>Fotó: '+esc(k.szerzo)+', '+esc(k.licenc)+' · <a href="'+esc(k.url)+'" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>')+'</figure>';
+}
+var lebegoElemek=null, lebegoKeres=false, lebegoAktiv=null;
+function lebegoEpit(){
+  if (lebegoElemek || !FN) return;
+  var c=$('#lebego'); lebegoElemek=[];
+  FN.helyek.features.forEach(function(f){
+    var el=document.createElement('div'); el.className='lb';
+    el.innerHTML='<button class="lb-cim" type="button">'+(KEPEK[f.properties.n]?'<img src="'+esc(KEPEK[f.properties.n].src)+'" alt="">':'⭐ ')+'<span>'+esc(f.properties.n)+'</span></button><div class="lb-vonal"></div><div class="lb-talp"></div>';
+    el.querySelector('.lb-cim').addEventListener('click',function(ev){ ev.stopPropagation(); korStop(); var fp=fnPopup(f); popup.setLngLat(fp.ll).setHTML(fp.html).addTo(map); });
+    c.appendChild(el); lebegoElemek.push({f:f,el:el});
+  });
+}
+function lebegoFrissit(){
+  lebegoKeres=false;
+  var c=$('#lebego'), be=fnBe && FN && map.getPitch()>22;
+  if (map.getLayer('fn-hely')) map.setLayoutProperty('fn-hely','visibility',fnBe&&!be?'visible':'none');
+  c.style.display=be?'':'none';
+  if (!be) return;
+  lebegoEpit();
+  var W=c.clientWidth, H=c.clientHeight, pf=Math.min(1,(map.getPitch()-22)/40), lerakott=[];
+  var lista=lebegoElemek.map(function(o){ return {o:o,p:map.project(o.f.geometry.coordinates)}; });
+  // elsőbbség: a kiemelt, aztán a képes látnivaló, aztán a közelebbi (lent lévő)
+  lista.sort(function(a,b){ var ka=(a.o===lebegoAktiv?2:0)+(KEPEK[a.o.f.properties.n]?1:0), kb=(b.o===lebegoAktiv?2:0)+(KEPEK[b.o.f.properties.n]?1:0); return kb-ka || b.p.y-a.p.y; });
+  lista.forEach(function(x){
+    var p=x.p, el=x.o.el;
+    if (p.x<-40||p.x>W+40||p.y<H*0.04||p.y>H+20) { el.style.display='none'; return; }
+    var mely=Math.max(0.35,Math.min(1,p.y/H));                 // fent (messze) kisebb
+    var h=(26+90*pf)*mely, s=0.72+0.38*mely;
+    var cim=el.firstChild, w=(cim.offsetWidth||120)*s, hh=(cim.offsetHeight||30)*s;
+    var r={x0:p.x-w/2,x1:p.x+w/2,y0:p.y-h-hh,y1:p.y-h};
+    var utkozik=lerakott.some(function(q){ return r.x0<q.x1+6&&r.x1>q.x0-6&&r.y0<q.y1+4&&r.y1>q.y0-4; });
+    el.style.display='';
+    el.classList.toggle('rejtett',utkozik && x.o!==lebegoAktiv);
+    el.classList.toggle('aktiv',x.o===lebegoAktiv);
+    if (!utkozik || x.o===lebegoAktiv) lerakott.push(r);
+    el.style.transform='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px)';
+    el.querySelector('.lb-vonal').style.height=h.toFixed(1)+'px';
+    cim.style.transform='translate(-50%,'+(-h).toFixed(1)+'px) translateY(-100%) scale('+s.toFixed(2)+')';
+    el.style.zIndex=Math.round(p.y);
+    el.style.opacity=(0.55+0.45*mely).toFixed(2);
+  });
+}
+map.on('render',function(){ if (!lebegoKeres){ lebegoKeres=true; requestAnimationFrame(lebegoFrissit); } });
+
 
 /* ---------- Erdőkivágás és hőmérsékleti inverzió témák ---------- */
 var RET=null, VAG=null;
