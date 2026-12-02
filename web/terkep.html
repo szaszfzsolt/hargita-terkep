@@ -93,6 +93,27 @@ h2:first-child{margin-top:4px}
 #temak button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
 #hoPanel{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
 #hoPanel[hidden],#vagPanel[hidden],#invPanel[hidden],#utPanel[hidden]{display:none}
+#nepPanel{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+#nepPanel[hidden],#iNepK[hidden]{display:none}
+.nepmut{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:8px}
+.nepmut button{font:inherit;font-size:13.5px;line-height:1.2;min-height:42px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:3px 6px;text-align:left}
+.nepmut button[aria-pressed=true]{border:2px solid var(--acc);color:var(--acc);font-weight:700}
+#nepAl{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+#nepAl button{flex:1 1 auto;font:inherit;font-size:13px;min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:2px 6px}
+#nepAl button[aria-pressed=true]{border:2px solid var(--acc);color:var(--acc);font-weight:700}
+#nepAl:empty{display:none}
+.nepkat{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;margin:4px 0}
+.nepkat i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.nepsav{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;font-size:13px;align-items:center;margin-top:6px}
+.nepsav .s{height:12px;border-radius:3px;min-width:2px}
+.nepsav .s.neg{background:#d6604d}.nepsav .s.poz{background:#4393c3}
+#iNepK{margin:4px 0 10px;padding:8px 10px;border-radius:8px;background:light-dark(#f3eefa,#28203a);font-size:14px}
+#iNepK h4{margin:8px 0 3px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+#iNepK h4:first-child{margin-top:0}
+#iNepK .szamok{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+#iNepK .szamok b{display:block;font-size:17px;color:var(--ink)}
+#iNepK .sor{display:grid;grid-template-columns:118px 1fr 44px;gap:6px;align-items:center;font-size:13px;margin:2px 0}
+#iNepK .sor i{display:block;height:10px;border-radius:3px}
 #utPanel{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
 .utevek{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px}
 .utevek button{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:2px}
@@ -286,6 +307,7 @@ h2:first-child{margin-top:4px}
         <p class="figy" id="iFigy" hidden></p>
         <div id="iHo" hidden></div>
         <div id="iVag" hidden></div>
+        <div id="iNepK" hidden></div>
         <div style="font-size:14px;color:var(--mut);margin-bottom:6px" id="iFalvakCim"></div>
         <div class="falvak" id="iFalvak"></div>
         <button id="bNyomtat">🖨 Nyomtatható községlap (A4)</button>
@@ -299,6 +321,7 @@ h2:first-child{margin-top:4px}
         <button data-tema="vag" aria-pressed="false">🌲 Erdőkivágás</button>
         <button data-tema="inv" aria-pressed="false">🌡 Hőkép, inverzió</button>
         <button data-tema="ut" aria-pressed="false">🚦 Közlekedés</button>
+        <button data-tema="nep" aria-pressed="false">👥 Népesség</button>
       </div>
       <div id="hoPanel" hidden>
         <div class="szeg" role="group" aria-label="Mit mutasson">
@@ -330,6 +353,24 @@ h2:first-child{margin-top:4px}
         <label class="kapcs" id="kKozosSor" style="font-size:14px;min-height:38px"><input type="checkbox" id="kKozos"> Közös skála a téli, ill. a nyári napokra</label>
         <p class="hint" id="invSzoveg"></p>
         <p class="hint">Kattints a térképre: ott hány fok volt. Mérj egy vonalat egy medencén át: a metszeten a hőmérséklet is látszik.</p>
+      </div>
+
+      <div id="nepPanel" hidden>
+        <div class="nepmut" id="nepMut" role="group" aria-label="Mit mutasson">
+          <button data-nm="valt" aria-pressed="true">🏘 Falvak 2011 → 2021</button>
+          <button data-nm="rejt" aria-pressed="false">✈ Láthatatlan elvándorlás</button>
+          <button data-nm="ures" aria-pressed="false">🏚 Üres lakások</button>
+          <button data-nm="agazat" aria-pressed="false">🔧 Miből élnek?</button>
+          <button data-nm="vallas" aria-pressed="false">⛪ Felekezetek</button>
+          <button data-nm="mashol" aria-pressed="false">🧳 Honnan jöttek?</button>
+          <button data-nm="lakter" aria-pressed="false">🏠 Lakásméret</button>
+          <button data-nm="kozl" aria-pressed="false">🛣 Elérhetőség és fogyás</button>
+        </div>
+        <div id="nepAl" role="group" aria-label="Részletek"></div>
+        <div id="nepJm"></div>
+        <p class="hint" id="nepSzoveg" style="color:var(--ink);font-size:14px"></p>
+        <div id="nepExtra"></div>
+        <p class="hint">Kattints egy községre: a kártyán minden mutató. Források: INS, 2011-es és 2021-es népszámlálás; az állandó lakcímes népesség: INS TEMPO (POP107D, 2022. jan. 1.).</p>
       </div>
 
       <div id="utPanel" hidden>
@@ -610,6 +651,7 @@ function valaszt(nev, repul, faluNev){
   $('#info').classList.add('lat');
   if (typeof hoInfo==='function') hoInfo();
   if (typeof vagInfo==='function') vagInfo();
+  if (typeof nepInfo==='function') nepInfo();
   try { history.replaceState(null,'','#'+encodeURIComponent(nev)); } catch(e){}
   if (repul!==false) map.fitBounds(bbox(f.geometry),{padding:panelPadding(),maxZoom:13,pitch:allapot.d3?55:0,duration:1400});
   if (faluNev) { var x=fl.filter(function(z){ return z.properties.n===faluNev; })[0]; if (x) setTimeout(function(){ faluMutat(x); },1500); }
@@ -620,6 +662,7 @@ function megyeVissza(){
   map.getSource('maszk').setData(maszk(D.megye.geometry));
   map.setFilter('nevek-valasztott',['==',['get','n'],'—']);
   $('#info').classList.remove('lat');
+  if (typeof nepInfo==='function') nepInfo();
   try { history.replaceState(null,'',location.pathname+location.search); } catch(e){}
   map.fitBounds(MEGYE_BB,{padding:panelPadding(),pitch:allapot.d3?45:0,duration:1200});
 }
@@ -774,12 +817,14 @@ map.on('click',function(e){
   utPopup.remove();
   var pad=8, box=[[e.point.x-pad,e.point.y-pad],[e.point.x+pad,e.point.y+pad]];
   if (utPontKattint(box)) return;
+  if (allapot.tema==='nep' && NEP && nepFaluKattint(box)) return;
   var f=map.queryRenderedFeatures(box,{layers:['falu-pont','nevek-falu','nevek-valasztott','nevek-kiemelt']});
   if (f.length){ faluPopup({geometry:f[0].geometry,properties:f[0].properties}); return; }
   if (fnBe && map.getLayer('fn-hely')) {
     var g=map.queryRenderedFeatures(box,{layers:['fn-hely','fn-csucs-fo','fn-csucs','fn-to-nev','fn-folyo-nev','fn-folyo']});
     if (g.length){ var fp=fnPopup(g[0]); popup.setLngLat(fp.ll||e.lngLat).setHTML(fp.html).addTo(map); return; }
   }
+  if (allapot.tema==='nep' && NEP && nepKattint(box)) return;
   if (allapot.tema==='ut' && UT && utKattint(e)) return;
   if ((allapot.tema==='vag'||allapot.tema==='inv') && RET) { temaKattint(e.lngLat); return; }
   var k=map.queryRenderedFeatures(e.point,{layers:['kozseg-kitolt']});
@@ -1492,11 +1537,136 @@ $('#utLejatszas').addEventListener('click',function(){
 });
 ['#kUtszam','#kKozut','#kVasut','#kRepter'].forEach(function(id){ $(id).addEventListener('change',function(){ utPopup.remove(); if (allapot.tema==='ut' && UT) utFrissit(); }); });
 
+/* ---------- Népesség téma (2011-es és 2021-es népszámlálás) ---------- */
+var NEP=null, nepAll={m:'valt',al:'mezo'};
+var NEP_VALLAS={'római katolikus':'#e0a526','református':'#3a6fb0','unitárius':'#8e5bb5','ortodox':'#c0392b','görögkatolikus':'#2e9e8f','neoprotestáns, más':'#7f8c8d','nincs vallása':'#bdc3c7'};
+var NEP_SKALA={
+  rejt:{st:[-5,'#d1e5f0',0,'#fff5eb',6,'#fdd0a2',12,'#fd8d3c',18,'#d94801',26,'#7f2704'],e:'%',c:'Láthatatlan elvándorlás',
+        sz:function(m){ return 'Akiknek itt van az állandó lakcímük, de a népszámláláskor nem itt éltek (külföldön vagy más megyében dolgoznak, tanulnak): a lakcímes népesség hány százaléka. Megyei szinten '+szam(m.dom22-m.n21)+' fő, a lakcímesek '+szam(Math.round((m.dom22-m.n21)/m.dom22*1000)/10)+'%-a.'; }},
+  ures:{st:[15,'#f2f0f7',25,'#cbc9e2',35,'#9e9ac8',45,'#756bb1',56,'#54278f'],e:'%',c:'Üres lakások',
+        sz:function(){ return 'A lakások hány százalékában nem lakott senki 2021-ben (nyaraló, örökölt ház, külföldön élők lakása). A megyében a 150 589 lakásból 42 476 üres (28%).'; }},
+  mezo:{st:[0,'#f7fcf5',8,'#c7e9c0',16,'#74c476',24,'#31a354',30,'#006d2c'],e:'%',c:'Mezőgazdaság, erdészet',sz:function(){ return 'A foglalkoztatottak hány százaléka dolgozik a mezőgazdaságban, erdészetben. Megyei átlag: 11%.'; }},
+  ipar:{st:[24,'#f7fbff',32,'#c6dbef',40,'#6baed6',48,'#2171b5',55,'#08306b'],e:'%',c:'Ipar és építőipar',sz:function(){ return 'A foglalkoztatottak hány százaléka dolgozik az iparban (feldolgozóipar, bányászat, energia, víz) és az építőiparban. Megyei átlag: 39%.'; }},
+  szolg:{st:[29,'#fff7f3',40,'#fcc5c0',50,'#f768a1',60,'#ae017e',71,'#49006a'],e:'%',c:'Szolgáltatások',sz:function(){ return 'Kereskedelem, közlekedés, vendéglátás, közigazgatás, oktatás, egészségügy és más szolgáltatások: a foglalkoztatottak hány százaléka. Megyei átlag: 50%.'; }},
+  fogl:{st:[22,'#fff7ec',30,'#fdd49e',38,'#fc8d59',45,'#d7301f',51,'#7f0000'],e:'%',c:'Foglalkoztatottak',sz:function(){ return 'A teljes lakosság (gyerekeket, nyugdíjasokat is beleértve) hány százaléka dolgozik. Ahol kevés, ott sok az idős és a munkanélküli. Megyei átlag: 40%.'; }},
+  mashol:{st:[2,'#fff7fb',6,'#d0d1e6',12,'#74a9cf',18,'#0570b0',26,'#023858'],e:'%',c:'Máshol születtek',sz:function(){ return 'A lakosok hány százaléka született más megyében vagy külföldön. Megyei átlag: 11%.'; }},
+  lakter:{st:[17,'#ffffe5',22,'#fee391',27,'#fe9929',32,'#cc4c02',40,'#662506'],e:' m²',c:'Lakószoba-terület egy lakosra',sz:function(){ return 'A lakószobák összterülete osztva a lakosok számával (konyha, fürdő nélkül). Ahol sokan elköltöztek, ott a megmaradtakra több hely jut. Megyei átlag: 27 m².'; }},
+  valt:{st:[-30,'#b2182b',-15,'#ef8a62',-5,'#fddbc7',0,'#f7f7f7',5,'#d1e5f0',15,'#67a9cf',30,'#2166ac'],e:'%',c:'Népességváltozás 2011 → 2021'}
+};
+function nepBetolt(kesz){ scriptBetolt('adat/nepesseg.js','HARGITA_NEP',function(){ NEP=window.HARGITA_NEP; kesz(); }); }
+function nepMutato(){ return nepAll.m==='agazat'?nepAll.al:nepAll.m; }
+function nepReteg(){
+  if (map.getLayer('nep-kozseg')) return;
+  map.addLayer({id:'nep-kozseg',type:'fill',source:'kozsegek',layout:{visibility:'none'},paint:{'fill-color':'#fff','fill-opacity':0.8}},'maszk');
+  map.addSource('nep-falvak',{type:'geojson',data:NEP.falvak,attribution:'Népesség: INS, 2011-es és 2021-es népszámlálás'});
+  map.addLayer({id:'nep-falu',type:'circle',source:'nep-falvak',filter:['has','c'],layout:{visibility:'none','circle-sort-key':['-',['get','b']]},paint:{
+    'circle-radius':['interpolate',['linear'],['zoom'],8,['interpolate',['linear'],['sqrt',['get','b']],5,2.5,60,9,190,20],12,['interpolate',['linear'],['sqrt',['get','b']],5,6,60,20,190,40]],
+    'circle-color':['interpolate',['linear'],['get','c']].concat(NEP_SKALA.valt.st),
+    'circle-stroke-color':['case',['==',['get','gy'],1],'#ffd400','#1b1b1b'],'circle-stroke-width':['case',['==',['get','gy'],1],3,1],'circle-opacity':0.92}},'falu-pont');
+  kozsegek.forEach(function(f){ var k=NEP.kozseg[f.properties.nev_hu]; if (!k) return;
+    var st={}; ['rejt','ures','mezo','ipar','szolg','fogl','mashol','lakter','valt','vszaz'].forEach(function(x){ if (k.m[x]!=null) st['nep_'+x]=k.m[x]; });
+    st.nep_vfo=k.m.vfo; map.setFeatureState({source:'kozsegek',id:f.properties.id},st); });
+}
+function nepUtReteg(){
+  if (map.getSource('nep-utak')) return;
+  map.addSource('nep-utak',{type:'geojson',data:UT.utak}); map.addSource('nep-vasut',{type:'geojson',data:UT.vasut}); map.addSource('nep-allomas',{type:'geojson',data:UT.allomasok});
+  map.addLayer({id:'nep-ut',type:'line',source:'nep-utak',layout:{visibility:'none','line-join':'round'},paint:{'line-color':['match',['get','k'],'DN','#ff6b5a','#ffe08a'],'line-width':['match',['get','k'],'DN',2.4,1.2],'line-opacity':0.9}},'nep-falu');
+  map.addLayer({id:'nep-vas',type:'line',source:'nep-vasut',filter:['==',['get','k'],'uz'],layout:{visibility:'none'},paint:{'line-color':'#1b1b1b','line-width':2.4}},'nep-falu');
+  map.addLayer({id:'nep-allo',type:'circle',source:'nep-allomas',layout:{visibility:'none'},paint:{'circle-radius':3.5,'circle-color':'#fff','circle-stroke-color':'#1b1b1b','circle-stroke-width':1.5}},'nep-falu');
+}
+function nepJelmagy(sk,cim){
+  var st=sk.st, stops=[]; for (var i=0;i<st.length;i+=2) stops.push(st[i+1]+' '+Math.round((st[i]-st[0])/(st[st.length-2]-st[0])*100)+'%');
+  return '<div style="font-size:13px;font-weight:600;margin:2px 0">'+cim+'</div><div class="hojm"><div class="sav" style="background:linear-gradient(90deg,'+stops.join(',')+')"></div><div class="sk"><span>'+st[0]+sk.e+'</span><span>'+st[Math.floor(st.length/4)*2]+sk.e+'</span><span>'+st[st.length-2]+sk.e+'</span></div></div>';
+}
+function nepSav(sorok,cim){
+  var mx=Math.max.apply(null,sorok.map(function(x){ return Math.abs(x.valt); }))||1;
+  return '<div style="font-size:13px;font-weight:600;margin-top:8px">'+cim+'</div><div class="nepsav">'+sorok.map(function(x){
+    return '<span>'+x.c+' <small style="color:var(--mut)">('+x.db+' falu)</small></span><span class="s '+(x.valt<0?'neg':'poz')+'" style="width:'+Math.max(2,Math.abs(x.valt)/mx*100)+'%"></span><b>'+(x.valt>0?'+':x.valt<0?'−':'')+szam(Math.abs(x.valt))+'%</b>';
+  }).join('')+'</div>';
+}
+function nepFrissit(){
+  var be=allapot.tema==='nep' && NEP;
+  if (!map.getLayer('nep-kozseg')) { nepInfo(); return; }
+  var m=nepAll.m, mut=nepMutato(), falu=(m==='valt'||m==='kozl');
+  map.setLayoutProperty('nep-kozseg','visibility',be&&!falu?'visible':'none');
+  map.setLayoutProperty('nep-falu','visibility',be&&falu?'visible':'none');
+  ['nep-ut','nep-vas','nep-allo'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&m==='kozl'?'visible':'none'); });
+  document.querySelectorAll('[data-nm]').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.nm===m); });
+  var al=$('#nepAl'); al.innerHTML='';
+  if (m==='agazat') [['mezo','Mezőgazdaság'],['ipar','Ipar, építőipar'],['szolg','Szolgáltatás'],['fogl','Hányan dolgoznak?']].forEach(function(x){
+    var b=document.createElement('button'); b.type='button'; b.textContent=x[1]; b.setAttribute('aria-pressed',nepAll.al===x[0]);
+    b.addEventListener('click',function(){ nepAll.al=x[0]; nepFrissit(); }); al.appendChild(b); });
+  if (!be) { nepInfo(); return; }
+  var M=NEP.megye, jm='', sz='', ex='';
+  if (m==='vallas') {
+    map.setPaintProperty('nep-kozseg','fill-color',['match',['coalesce',['feature-state','nep_vfo'],''],'római katolikus',NEP_VALLAS['római katolikus'],'református',NEP_VALLAS['református'],'unitárius',NEP_VALLAS['unitárius'],'ortodox',NEP_VALLAS['ortodox'],'#999']);
+    map.setPaintProperty('nep-kozseg','fill-opacity',['interpolate',['linear'],['coalesce',['feature-state','nep_vszaz'],50],40,0.45,95,0.92]);
+    jm='<div class="nepkat">'+['római katolikus','református','unitárius','ortodox'].map(function(v){ return '<span><i style="background:'+NEP_VALLAS[v]+'"></i>'+v+'</span>'; }).join('')+'</div>';
+    sz='A község legnagyobb felekezete 2021-ben; minél erősebb a szín, annál nagyobb a többsége. Csík, Gyergyó és Udvarhely környéke római katolikus, a Nagy-Küküllő mente (Székelykeresztúr, Bögöz vidéke) református, a Homoród mente unitárius, Maroshévíz, Bélbor és Balánbánya vidéke ortodox. A kártyán a 2011-es arányokkal együtt.';
+  } else if (!falu) {
+    var sk=NEP_SKALA[mut];
+    map.setPaintProperty('nep-kozseg','fill-color',['interpolate',['linear'],['coalesce',['feature-state','nep_'+mut],sk.st[0]]].concat(sk.st));
+    map.setPaintProperty('nep-kozseg','fill-opacity',0.8);
+    jm=nepJelmagy(sk,sk.c+' községenként'); sz=sk.sz(M);
+  } else {
+    jm=nepJelmagy(NEP_SKALA.valt,'Lakónépesség változása 2011 és 2021 között, falvanként')+'<div class="nepkat"><span><i style="background:#fff;border:3px solid #ffd400;width:8px;height:8px"></i>nagy változás: lehet közigazgatási átsorolás is</span><span>kör mérete = lakosság 2021-ben</span></div>';
+    var ff=NEP.falvak.features.filter(function(f){ return f.properties.c!=null && f.properties.a>=50; });
+    var nott=ff.filter(function(f){ return f.properties.c>0; }).length;
+    sz= m==='valt' ? 'A megye 2011-ben '+szam(M.n11)+', 2021-ben '+szam(M.n21)+' lakos (−'+szam(Math.abs(Math.round((M.n21-M.n11)/M.n11*1000)/10))+'%). Az 50 főnél népesebb falvak közül '+nott+' nőtt, '+(ff.length-nott)+' fogyott. A városok közelében fekvő, új lakóházas falvak nőnek, a félreesők fogynak; de a kép vegyes, nézd meg a saját környéked!'
+      : 'Számít-e, milyen messze van a falu a várostól, a főúttól vagy a vasúttól? Az alábbi sávok a falvak együttes népességváltozását mutatják 2011 és 2021 között (városok, 50 fő alatti falvak és a gyanúsan nagy változások nélkül, '+NEP.osszefugges.minta+' falu).';
+    if (m==='kozl') {
+      var O=NEP.osszefugges;
+      ex=nepSav(O.varos,'Távolság a legközelebbi várostól')+nepSav(O.dn,'Távolság a legközelebbi országos úttól (DN)')+nepSav(O.allomas,'Távolság a legközelebbi vasúti megállótól')+
+        '<p class="hint" style="color:var(--ink)">Meglepő: nincs egyértelmű összefüggés. A legtöbb sávban 3–5% a fogyás, a várostól 20 km-nél messzebb fekvő falvak (kevés, 21 falu) pedig épp nem fogytak. A fogyást inkább a korszerkezet (sok idős, kevés születés) és a külföldi munka okozza. A városközeli falvak közt vannak a leggyorsabban növők és a fogyók is: az átlag elfedi a különbségeket, ezért érdemes a térképen falunként is megnézni.</p>';
+      if (!map.getSource('nep-utak')) { utBetolt(function(){ nepUtReteg(); nepFrissit(); }); }
+    }
+  }
+  $('#nepJm').innerHTML=jm; $('#nepSzoveg').textContent=sz; $('#nepExtra').innerHTML=ex;
+  nepInfo();
+}
+function nepSzazSor(c,v,szin,mx){ return '<div class="sor"><span>'+c+'</span><i style="width:'+Math.max(1,v/(mx||100)*100)+'%;background:'+szin+'"></i><b>'+szam(v)+'%</b></div>'; }
+function nepInfo(){
+  var el=$('#iNepK');
+  if (allapot.tema!=='nep' || !NEP || !allapot.kozseg || !NEP.kozseg[allapot.kozseg]) { el.hidden=true; return; }
+  var k=NEP.kozseg[allapot.kozseg], m=k.m, o='';
+  var kerek=function(x){ return Math.round(x*10)/10; };
+  o+='<h4>👥 Népesség (népszámlálás)</h4><div class="szamok"><div>2011<b>'+szam(k.n11)+'</b></div><div>2021<b>'+szam(k.n21)+'</b></div><div>változás<b style="color:'+(m.valt<0?'#b4581c':'#2166ac')+'">'+(m.valt>0?'+':'−')+szam(Math.abs(m.valt))+'%</b></div></div>';
+  if (k.dom22) o+='<div style="margin-top:4px">Állandó lakcíme '+szam(k.dom22)+' főnek van itt (2022), ebből <b>'+szam(Math.max(0,k.dom22-k.n21))+' fő</b> ('+szam(m.rejt)+'%) nem itt él.</div>';
+  if (k.lakas) o+='<h4>🏠 Lakások</h4><div>'+szam(k.lakas.ossz)+' lakás, ebből <b>'+szam(k.lakas.ossz-k.lakas.lakott)+' üres</b> ('+szam(m.ures)+'%). Lakószoba-terület egy lakosra: <b>'+szam(m.lakter)+' m²</b>.</div>';
+  if (k.agazat) { var A=k.agazat, f=A.fogl;
+    o+='<h4>🔧 Miből élnek? ('+szam(f)+' foglalkoztatott, a lakosság '+szam(m.fogl)+'%-a)</h4>'+
+      nepSzazSor('Mezőgazdaság',kerek(A.mezo/f*100),'#31a354')+nepSzazSor('Ipar',kerek(A.ipar/f*100),'#2171b5')+nepSzazSor('Építőipar',kerek(A.epito/f*100),'#6baed6')+
+      nepSzazSor('Kereskedelem, szállítás, vendéglátás',kerek(A.kereskedelem/f*100),'#f768a1')+nepSzazSor('Közigazgatás, oktatás, egészségügy',kerek(A.kozszolg/f*100),'#ae017e')+nepSzazSor('Egyéb szolgáltatás',kerek(A.egyeb_szolg/f*100),'#fcc5c0'); }
+  if (k.szul) { var S=k.szul, n=k.n21;
+    o+='<h4>🧳 Hol születtek a lakosok?</h4>'+nepSzazSor('Ugyanitt',kerek(S.helyben/n*100),'#9e9ac8')+nepSzazSor('Máshol a megyében',kerek(S.megye/n*100),'#74a9cf')+nepSzazSor('Más megyében',kerek(S.mas_megye/n*100),'#0570b0')+nepSzazSor('Külföldön',kerek(S.kulfold/n*100),'#023858'); }
+  if (k.vallas) { var V=k.vallas, vo=0; Object.keys(V).forEach(function(x){ vo+=V[x]; });
+    var V11=k.vallas11||{};
+    o+='<h4>⛪ Felekezetek 2021-ben <span style="text-transform:none;font-weight:400">(zárójelben 2011)</span></h4>'+Object.keys(V).filter(function(x){ return V[x]/vo>=0.01; }).sort(function(a,b){ return V[b]-V[a]; }).map(function(x){
+      var v=kerek(V[x]/vo*100), r11=V11[x]!=null&&V11['össz']?' <small style="color:var(--mut)">('+szam(kerek(V11[x]/V11['össz']*100))+'%)</small>':'';
+      return '<div class="sor"><span>'+x+r11+'</span><i style="width:'+Math.max(1,v)+'%;background:'+(NEP_VALLAS[x]||'#bbb')+'"></i><b>'+szam(v)+'%</b></div>'; }).join(''); }
+  el.innerHTML=o; el.hidden=false;
+}
+function nepFaluHtml(q){
+  var c=q.c!=null?(q.c>0?'+':'−')+szam(Math.abs(q.c))+'%':'–';
+  return '<div class="utp"><b class="c">'+esc(q.n)+'</b><div class="meta">'+esc(q.r)+' · '+esc(q.k)+(q.v===2?'':' község')+'</div>'+
+    '<div class="szamok" style="display:flex;gap:14px;font-size:13px"><div>2011<br><b style="font-size:16px">'+(q.a!=null?szam(q.a):'–')+'</b></div><div>2021<br><b style="font-size:16px">'+(q.b!=null?szam(q.b):'–')+'</b></div><div>változás<br><b style="font-size:16px;color:'+(q.c<0?'#b4581c':'#2166ac')+'">'+c+'</b></div></div>'+
+    (q.gy?'<div class="meta" style="color:#8a6d00">⚠ Ekkora változás mögött közigazgatási átsorolás is lehet (falurészt máshová számoltak).</div>':'')+
+    '<div class="meta" style="margin-top:4px">Legközelebbi város: '+esc(q.vn)+' ('+szam(q.dv)+' km) · országos út: '+szam(q.dn)+' km · vasúti megálló: '+szam(q.da)+' km (légvonalban)</div></div>';
+}
+function nepFaluKattint(box){
+  if (!map.getLayer('nep-falu') || map.getLayoutProperty('nep-falu','visibility')!=='visible') return false;
+  var f=map.queryRenderedFeatures(box,{layers:['nep-falu']}); if (!f.length) return false;
+  popup.remove(); utPopup.setLngLat(f[0].geometry.coordinates).setHTML(nepFaluHtml(f[0].properties)).addTo(map); return true;
+}
+function nepKattint(box){ return false; }
+document.querySelectorAll('[data-nm]').forEach(function(b){ b.addEventListener('click',function(){ nepAll.m=b.dataset.nm; utPopup.remove(); nepFrissit(); }); });
+
 function tema(t){
   allapot.tema=t; popup.remove();
   document.querySelectorAll('[data-tema]').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.tema===t); });
   $('#hoPanel').hidden = t!=='ho'; $('#vagPanel').hidden = t!=='vag'; $('#invPanel').hidden = t!=='inv';
-  $('#utPanel').hidden = t!=='ut';
+  $('#utPanel').hidden = t!=='ut'; $('#nepPanel').hidden = t!=='nep';
+  if (t==='nep') nepBetolt(function(){ nepReteg(); nepFrissit(); }); else nepFrissit();
   if (t==='ut') utBetolt(function(){ utReteg(); utFrissit(); }); else utFrissit();
   if (t==='ho') hoBetolt(function(){ hoReteg(); hoFrissit(); }); else hoFrissit();
   if ((t==='vag'||t==='inv') && location.protocol==='file:') { jelez('Ez a téma csak a weboldalon működik (szaszfzsolt.github.io/hargita-terkep), pendrive-ról nem.',6000); vagFrissit(); invFrissit(); return; }

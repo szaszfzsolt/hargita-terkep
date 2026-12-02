@@ -64,6 +64,20 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - Adat: `python3 szkriptek/web/kozlekedes_adat.py <muhely>` → `web/adat/kozlekedes.js` (306 KB; a korábbi `utak_adat.py` / `utak.js` helyett).
 - Ellenőrzés: html-ellenőrző 4 méretben, minden gomb: 0 JS-hiba; célzott próba (repülőtér, állomás, pályamunka, kapcsolók, évek) asztali és telefonos méretben: 0 hiba.
 
+## Népesség téma (v1.8, 2026-12-02 éjjel)
+- Panel → **Téma: 👥 Népesség**, nyolc nézet:
+  1. **Falvak 2011 → 2021:** falupontok (méret = lakosság 2021-ben, szín = változás %). Sárga keret: ±50% feletti változás, ami közigazgatási átsorolás is lehet (Zsögödfürdő −90%, Moglán +188%, Lunkány, Eszenyő, Csíkszentlélek +78%). 251 falu párosítva; Hosszúaszó, Csengellér, Kisbükk, Martonka, Szászveres külön nem szerepel a népszámlálási táblában.
+  2. **Láthatatlan elvándorlás:** (állandó lakcímes népesség 2022. jan. 1., TEMPO POP107D − lakónépesség 2021) / lakcímesek. Megye: 326 866 − 291 950 ≈ 35 ezer fő (10,7%).
+  3. **Üres lakások** (7.12): a megyében 28%.
+  4. **Miből élnek?** (5.29, 5.30): mezőgazdaság / ipar és építőipar / szolgáltatás aránya a foglalkoztatottak közt, és a foglalkoztatottak aránya a teljes népességben.
+  5. **Felekezetek** (2.4.2, 2011: Tab13): a legnagyobb felekezet, a szín erőssége = többség; a kártyán 2011-es összevetés.
+  6. **Honnan jöttek?** (1.6.2): más megyében vagy külföldön születettek aránya.
+  7. **Lakásméret:** lakószoba-terület / lakos (m²).
+  8. **Elérhetőség és fogyás:** falupontok az utakkal és a vasúttal, és sávdiagram: a falvak együttes változása a várostól, a DN-úttól és a vasúti megállótól mért légvonalbeli távolság szerint (214 falu: városok, 50 fő alattiak és a sárga keretesek nélkül). **Eredmény: nincs egyértelmű összefüggés** (3–5% fogyás szinte minden sávban; a 20 km-nél távolabbi 21 falu épp nem fogyott). Ezt a panel így is írja: jó vitatéma.
+- Községre kattintva a kártyán minden mutató egyben; falupontra kattintva 2011, 2021, változás és a távolságok.
+- Adat: `python3 szkriptek/web/nepesseg_adat.py <muhely>` → `web/adat/nepesseg.js` (118 KB). A `*` (titkosított kis szám) 0-nak számít. A szkript a `kozlekedes.js`-t is olvassa (távolságokhoz), ezért előbb az fusson.
+- Ellenőrzés: összegek: 2021: 291 950, 2011: 310 867 (= megyei végösszeg); html-ellenőrző 4 méretben, 0 hiba; célzott próba mind a 8 nézettel, falu- és községkattintással, témaváltással: 0 hiba.
+
 ## Következő lépések (javaslat)
 1. Élő ellenőrzés okostáblán és telefonon (Zsolt).
 2. Témarétegek beköltöztetése: T04 havas napok (községenként színezve), T02 vágások (EE-exportból PMTiles/PNG), T03 inverzió (MODIS éjszakai átlag).
