@@ -1,0 +1,35 @@
+# iNaturalist-projekt (alapból: Bögöz község élővilága) letöltése → adatok/kesz/elovilag/
+name: iNaturalist-projekt letöltése
+on:
+  workflow_dispatch:
+    inputs:
+      projekt:
+        description: 'Projekt slug vagy azonosító (üresen: „Bögöz” névre keres)'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['szkriptek/gbif/inat_projekt.py', '.github/workflows/inat.yml']
+permissions:
+  contents: write
+concurrency:
+  group: inat
+  cancel-in-progress: false
+jobs:
+  letolt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python3 szkriptek/gbif/inat_projekt.py "${{ github.event.inputs.projekt }}"
+      - name: Eredmény feltöltése a repóba
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add adatok/kesz/elovilag
+          git commit -m "iNaturalist-projekt frissítve ($(date +%F))" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
