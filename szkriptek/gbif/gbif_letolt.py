@@ -6,7 +6,6 @@ Helyben is futtatható:  python3 szkriptek/gbif/gbif_letolt.py
 Kimenet (adatok/kesz/elovilag/):
   gbif_hargita.csv.gz   – a megyehatáron belüli megfigyelések (egy sor = egy rekord)
   gbif_adatkeszletek.csv – a rekordokat közlő adatkészletek (címmel, licenccel), a forrásmegjelöléshez
-  gbif_fajnevek_hu.csv  – magyar (és román) köznapi nevek fajonként, a GBIF fajlistáiból
   gbif_meta.json        – lekérdezés, dátum, darabszámok
 
 A keresési API legfeljebb 100 000 rekordot lapoz végig egy lekérdezésben, ezért a
@@ -96,6 +95,8 @@ def lapoz(params):
         for r in d['results']:
             yield r
         off += LAP
+        if off % (LAP * 30) == 0:
+            print(f'    lapozás {params}: {off}/{d.get("count")}', flush=True)
         if d.get('endOfRecords') or off >= 100000:
             break
 
@@ -108,6 +109,8 @@ def kep(r):
 
 
 def main():
+    global T0
+    T0 = time.time()
     os.makedirs(KI, exist_ok=True)
     g = json.load(open(MEGYE, encoding='utf-8'))
     geom = shape(g['features'][0]['geometry'] if 'features' in g else g['geometry'])
@@ -146,7 +149,7 @@ def main():
                         fajok[r['speciesKey']] = r.get('species', '')
                         fajdb[r['speciesKey']] = fajdb.get(r['speciesKey'], 0) + 1
                     adatk[r['datasetKey']] = adatk.get(r['datasetKey'], 0) + 1
-                print(f'  {p}: +{bent - n0} (összesen {bent}, megyén kívül {kint})', flush=True)
+                print(f'  {p}: +{bent - n0} (összesen {bent}, megyén kívül {kint}, {time.time() - T0:.0f} s)', flush=True)
 
     # Adatkészletek (cím, licenc, kiadó) a forrásmegjelöléshez
     with open(os.path.join(KI, 'gbif_adatkeszletek.csv'), 'w', encoding='utf-8', newline='') as f:
@@ -156,26 +159,8 @@ def main():
             d = get(f'{API}/dataset/{k}', {})
             w.writerow([k, n, d.get('title', ''), d.get('license', ''), d.get('doi', '')])
 
-    # Magyar és román köznapi nevek fajonként
-    with open(os.path.join(KI, 'gbif_fajnevek_hu.csv'), 'w', encoding='utf-8', newline='') as f:
-        w = csv.writer(f)
-        w.writerow(['speciesKey', 'species', 'hu', 'ro'])
-        kezd = time.time()
-        def nev(kv):
-            k, n = kv
-            if time.time() - kezd > NEV_IDOKORLAT:
-                return k, n, '', ''
-            d = get(f'{API}/species/{k}/vernacularNames', {'limit': 200})
-            hu = [v['vernacularName'] for v in d.get('results', []) if v.get('language') == 'hun']
-            ro = [v['vernacularName'] for v in d.get('results', []) if v.get('language') == 'ron']
-            return k, n, hu[0] if hu else '', ro[0] if ro else ''
-        # a gyakoribb fajok előbb, hogy időkorlát esetén azok neve meglegyen
-        sorrend = sorted(fajok.items(), key=lambda kv: -fajdb.get(kv[0], 0))
-        with ThreadPoolExecutor(SZALAK) as ex:
-            for i, sor in enumerate(ex.map(nev, sorrend)):
-                w.writerow(sor)
-                if i % 1000 == 0:
-                    print(f'  nevek: {i}/{len(fajok)}', flush=True)
+    # A magyar és román fajneveket külön szkript tölti le (gbif_nevek.py), mert fajonként egy kérés, lassú.
+    print(f'Adatkészletek kész ({len(adatk)}).', flush=True)
 
     json.dump({'letoltve': date.today().isoformat(), 'lekerdezes': ALAP, 'szeletek': reszek,
                'rekord_megyeben': bent, 'rekord_megyen_kivul': kint, 'fajok': len(fajok),
