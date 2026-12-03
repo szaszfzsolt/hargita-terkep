@@ -1818,7 +1818,7 @@ function iskReteg(){
   map.addSource('isk',{type:'geojson',data:ISK.egysegek,attribution:'Iskolák: ISJ/CJSU Hargita (2021), BacPlus (Oktatási Minisztérium adatai), © OpenStreetMap'});
   map.addLayer({id:'isk-kozseg',type:'fill',source:'kozsegek',layout:{visibility:'none'},paint:{'fill-color':'#fff','fill-opacity':0.8}},'maszk');
   map.addLayer({id:'isk-pont',type:'circle',source:'isk',layout:{visibility:'none'},paint:{
-    'circle-radius':['interpolate',['linear'],['zoom'],8,['match',['get','sz'],'lic',6,'fel',7,'alt',4.2,3.2],13,['match',['get','sz'],'lic',10,'fel',12,'alt',8,6.5]],
+    'circle-radius':['interpolate',['linear'],['zoom'],8,['case',['>',['coalesce',['get','ln'],0],0],['interpolate',['linear'],['sqrt',['get','ln']],3,2.6,30,8],['match',['get','sz'],'fel',7,3.2]],13,['case',['>',['coalesce',['get','ln'],0],0],['interpolate',['linear'],['sqrt',['get','ln']],3,5,30,18],['match',['get','sz'],'fel',12,6.5]]],
     'circle-color':['match',['get','sz']].concat([].concat.apply([],ISK_SZINT.map(function(x){ return [x[0],x[2]]; }))).concat(['#adb5bd']),
     'circle-stroke-color':['case',['==',['get','h'],0],'#5c6b7a','#ffffff'],'circle-stroke-width':['case',['==',['get','h'],0],1,1.6],
     'circle-opacity':['case',['>=',['coalesce',['get','all'],1],2],0.4,['==',['get','h'],0],0.8,0.95]}},'falu-pont');
@@ -1850,10 +1850,10 @@ function iskFrissit(){
   } else if (m==='halo') {
     map.setFilter('isk-pont',iskSzintSzuro()); map.setFilter('isk-nev',iskSzintSzuro());
     map.setPaintProperty('isk-pont','circle-color',['match',['get','sz']].concat([].concat.apply([],ISK_SZINT.map(function(x){ return [x[0],x[2]]; }))).concat(['#adb5bd']));
-    map.setPaintProperty('isk-pont','circle-radius',['interpolate',['linear'],['zoom'],8,['match',['get','sz'],'lic',6,'fel',7,'alt',4.2,3.2],13,['match',['get','sz'],'lic',10,'fel',12,'alt',8,6.5]]);
+    map.setPaintProperty('isk-pont','circle-radius',['interpolate',['linear'],['zoom'],8,['case',['>',['coalesce',['get','ln'],0],0],['interpolate',['linear'],['sqrt',['get','ln']],3,2.6,30,8],['match',['get','sz'],'fel',7,3.2]],13,['case',['>',['coalesce',['get','ln'],0],0],['interpolate',['linear'],['sqrt',['get','ln']],3,5,30,18],['match',['get','sz'],'fel',12,6.5]]]);
     var db={}; ISK.f.forEach(function(p){ db[p.sz]=(db[p.sz]||0)+1; });
     var pj=ISK.f.filter(function(p){ return p.st==='PJ'; }).length, ar=ISK.f.filter(function(p){ return p.st==='AR'; }).length;
-    sz='A megye közoktatási hálózata: '+pj+' önálló intézmény (saját igazgatóval, jogi személy) és hozzájuk tartozó '+ar+' tagintézmény, összesen '+szam(pj+ar)+' egység: '+szam(db.ovo||0)+' óvoda, '+szam(db.ele||0)+' elemi iskola, '+szam(db.alt||0)+' általános iskola, '+szam(db.lic||0)+' líceum és kollégium. Kattints egy pontra! Fehér keretes pont = pontos hely; szürke keretes, halványabb = csak a település ismert.';
+    sz='A megye közoktatási hálózata: '+pj+' önálló intézmény (saját igazgatóval, jogi személy) és hozzájuk tartozó '+ar+' tagintézmény, összesen '+szam(pj+ar)+' egység: '+szam(db.ovo||0)+' óvoda, '+szam(db.ele||0)+' elemi iskola, '+szam(db.alt||0)+' általános iskola, '+szam(db.lic||0)+' líceum és kollégium. Kattints egy pontra! Fehér keretes pont = pontos hely; szürke keretes, halványabb = csak a település ismert. A pont mérete a 2025/26-os tanévben beíratott gyerekek, tanulók száma (SIIIR).';
     ex='<div class="nepkat">'+ISK_SZINT.map(function(x){ return '<span title="'+esc(x[3])+'"><i style="background:'+x[2]+';border-radius:50%"></i>'+x[1]+'</span>'; }).join('')+'</div>';
   } else {
     var k=iskRangKulcs(), evek=ISK.evek[k];
@@ -1878,7 +1878,7 @@ function iskFrissit(){
       return '<li data-i="'+p.i+'"><b class="h">'+(j+1)+'.</b><span>'+esc(p.n)+'<small>'+esc(p.t)+'</small></span><span class="e">'+jobb+'</span></li>'; }).join('')+'</ol>';
   }
   $('#iskValaszt').innerHTML=va; $('#iskSzoveg').textContent=sz; $('#iskExtra').innerHTML=ex;
-  $('#iskForras').innerHTML='Források: az oktatási egységek listája a Hargita Megyei Katasztrófavédelmi Bizottság 19/2021-es határozatának melléklete (a tanfelügyelőség adatai, 423 egység; a 2025-ös összevonások még nincsenek benne); vizsgaeredmények, címek: <a href="https://bacplus.ro/top-licee/harghita" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus</a> (az Oktatási Minisztérium közzétett adataiból); helyek: OpenStreetMap; egyetemek: az intézmények honlapja'+(ISK.kozseg?'; létszámok községenként: INS TEMPO (SCL103D, 1992–'+ISK.megye.evek[ISK.megye.evek.length-1]+')':'')+'.';
+  $('#iskForras').innerHTML='Források: az oktatási egységek listája a Hargita Megyei Katasztrófavédelmi Bizottság 19/2021-es határozatának melléklete (a tanfelügyelőség adatai, 423 egység; a 2025-ös összevonások még nincsenek benne); vizsgaeredmények, címek: <a href="https://bacplus.ro/top-licee/harghita" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus</a> (az Oktatási Minisztérium közzétett adataiból); helyek: OpenStreetMap; egyetemek: az intézmények honlapja'+(ISK.kozseg?'; iskolánkénti létszám 2015–2025: Oktatási Minisztérium, SIIIR („Elevi înmatriculați”, data.gov.ro); létszámok községenként: INS TEMPO (SCL103D, 1992–'+ISK.megye.evek[ISK.megye.evek.length-1]+')':'')+'.';
   var sl=$('#iskLsz'); if (sl) sl.addEventListener('change',function(){ iskAll.lsz=this.value; iskFrissit(); });
   var s0=$('#iskL0'); if (s0) s0.addEventListener('change',function(){ iskAll.l0=+this.value; iskFrissit(); });
   var se=$('#iskEv'); if (se) se.addEventListener('change',function(){ iskAll.ev=+this.value; iskFrissit(); });
@@ -1907,6 +1907,8 @@ function iskHtml(p){
   if (p.st==='PJ') { var tag=ISK.f.filter(function(q){ return q.pj===p.i; }); o+='<div>Önálló intézmény'+(tag.length?', '+tag.length+' tagintézménnyel: '+tag.map(function(q){ return esc(q.n)+' ('+esc(q.t)+')'; }).join(', '):'')+'.</div>'; }
   else if (p.st==='AR' && p.pj!=null) o+='<div>Tagintézmény, anyaiskolája: <b>'+esc(ISK.f[p.pj].n)+'</b> ('+esc(ISK.f[p.pj].t)+').</div>';
   if (p.cim) o+='<div class="meta">📍 '+esc(p.cim)+'</div>';
+  if (p.l) o+='<div style="font-weight:600;margin-top:6px">👧 Beíratott gyerekek, tanulók ebben az épületben (SIIIR)</div>'+iskSor(p.l);
+  if (p.lpj && p.lpj.length) o+='<div class="meta">Az egész intézmény a tagintézményekkel: '+iskSor(p.lpj,true)+'</div>';
   if (p.uj) o+='<div class="meta">A 2021-es hivatalos listában nem szerepelt ezen a néven (új vagy átnevezett intézmény).</div>';
   if (p.megj) o+='<div style="margin:4px 0">'+esc(p.megj)+'</div>';
   if (p.fh) o+='<div>Férőhely: <b>'+p.fh+'</b></div>';
@@ -1917,6 +1919,12 @@ function iskHtml(p){
   if (!p.bac && !p.en && (p.sz==='alt'||p.sz==='lic')) o+='<div class="meta">Vizsgaeredmény nincs a forrásban (a BacPlus csak a jobb eredményű vagy saját oldallal rendelkező iskolákat közli).</div>';
   o+='<div class="meta" style="margin-top:6px">Hely: '+ISK_HELY[p.h]+'.'+(p.bp?' <a href="https://bacplus.ro/i/'+esc(p.bp)+'" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus-oldal →</a>':'')+(p.forras?' <a href="'+esc(p.forras)+'" target="_blank" rel="noopener" style="color:var(--acc)">Forrás →</a>':'')+'</div>';
   return o+'</div>';
+}
+function iskSor(l,rovid){
+  var v=l.map(function(x){ return x[1]; }), mx=Math.max.apply(null,v)||1, w=Math.min(300,l.length*26);
+  var sv='<svg width="'+w+'" height="34" style="display:block;margin:2px 0" aria-hidden="true">'+l.map(function(x,j){ var h=Math.round(x[1]/mx*24); return '<rect x="'+(j*w/l.length+2)+'" y="'+(26-h)+'" width="'+(w/l.length-4)+'" height="'+h+'" fill="#4dabf7"><title>'+x[0]+'/'+String(x[0]+1).slice(2)+': '+x[1]+'</title></rect>'; }).join('')+'<text x="0" y="34" font-size="9" fill="currentColor">'+l[0][0]+'</text><text x="'+(w-24)+'" y="34" font-size="9" fill="currentColor">'+l[l.length-1][0]+'</text></svg>';
+  var a=l[0], b=l[l.length-1];
+  return (rovid?'':sv)+'<span>'+a[0]+'/'+String(a[0]+1).slice(2)+': <b>'+szam(a[1])+'</b> → '+b[0]+'/'+String(b[0]+1).slice(2)+': <b>'+szam(b[1])+'</b>'+(a[1]?' ('+(b[1]>=a[1]?'+':'−')+Math.abs(Math.round((b[1]-a[1])/a[1]*100))+'%)':'')+'</span>';
 }
 function iskKattint(box){
   if (!map.getLayer('isk-pont') || map.getLayoutProperty('isk-pont','visibility')!=='visible') return false;

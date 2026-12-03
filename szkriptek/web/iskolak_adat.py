@@ -451,8 +451,28 @@ def main():
     return egys, osm, bp
 
 
+def siiir_letszam():
+    """data.gov.ro „Elevi înmatriculați” (SIIIR), Hargita, 2015–2025: egység -> {év: tanulók}, PJ -> {év: tanulók}.
+    A 2020-as év csak PJ-szinten van meg."""
+    fn = os.path.join(BE, "datagov", "hargita_elevi_inmatriculati_2015-2025.csv")
+    if not os.path.exists(fn):
+        return {}, {}
+    egyseg, pj = {}, {}
+    for r in csv.DictReader(open(fn, encoding="utf-8-sig")):
+        if "club" in norm(r["nivel"]) or "palat" in norm(r["nivel"]):
+            continue
+        ev, n = int(r["ev_tanev_kezdete"]), int(float(r["elevi"] or 0))
+        pj.setdefault(r["cod_pj"], {}).setdefault(ev, 0)
+        pj[r["cod_pj"]][ev] += n
+        if ev != 2020:
+            e = egyseg.setdefault(r["cod_unitate"], {}).setdefault(ev, {})
+            e[r["nivel"]] = e.get(r["nivel"], 0) + n
+    return egyseg, pj
+
+
 def epit():
     egys, osm, bp = main()
+    sl_egys, sl_pj = siiir_letszam()
     kod2id = {}
     feats = []
     for i, e in enumerate(egys):
@@ -467,6 +487,12 @@ def epit():
         p = {"i": i, "n": nev_hu, "r": e["ro"], "sz": e["sz"], "st": e["statut"], "t": f["nev_hu"], "k": f["kozseg_hu"], "h": h, "m": e["mediu"][:1]}
         if e["pj"] is not None and e["pj"] in kod2id:
             p["pj"] = kod2id[e["pj"]]
+        if e["cod"] in sl_egys:
+            ss = sl_egys[e["cod"]]
+            p["l"] = [[ev, sum(ss[ev].values())] for ev in sorted(ss)]
+            p["ln"] = p["l"][-1][1] if p["l"][-1][0] == max(sl_egys[e["cod"]]) else 0
+        if e["statut"] == "PJ" and e["cod"] in sl_pj:
+            p["lpj"] = [[ev, v] for ev, v in sorted(sl_pj[e["cod"]].items())]
         if b:
             p["bp"] = b["slug"]
             if b.get("cim"):
