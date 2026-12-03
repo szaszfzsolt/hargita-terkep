@@ -37,3 +37,26 @@ Az árvíztémához (T07) nem készült app, csak Earth Engine-szkriptek és jeg
 ## Hol tartunk?
 
 Lásd: [jegyzetek/00 Projektnaplo.md](jegyzetek/00%20Projektnaplo.md)
+
+## Licenc és források
+
+A projekt saját munkája (szkriptek, weboldalak, jegyzetek) **MIT licencű**, lásd: [LICENSE](LICENSE). Szabadon felhasználható, másolható és átalakítható, ha a szerzői megjegyzés megmarad.
+
+Az idegen adatokra, képekre és könyvtárakra **a saját licencük vonatkozik**, nem az MIT:
+
+| Mi | Hol | Forrás és licenc |
+|---|---|---|
+| Község- és megyehatárok | `adatok/kesz/hatarok/`, `web/adat/*.geojson` | geoBoundaries (wmgeolab), CC BY 4.0 |
+| Utak, vasút, vizek, földrajzi nevek, részben iskolák | `web/adat/kozlekedes.js`, `foldrajz.js`, `iskolak.js` | © OpenStreetMap-közreműködők, ODbL 1.0 |
+| Magyar településnevek | `adatok/kesz/telepulesek/` | Varga E. Árpád adatai nyomán |
+| Élővilág-megfigyelések | `adatok/kesz/elovilag/`, `web/adat/elovilag*.js` | GBIF.org, iNaturalist; rekordonként CC0, CC BY vagy CC BY-NC |
+| Védett területek | `web/adat/vedett.js` | UNEP-WCMC és IUCN, Protected Planet (WDPA) |
+| Népesség | `web/adat/nepesseg.js`, `nepmult.js` | INS, 2011-es és 2021-es népszámlálás |
+| Témacsempék (vágás, erdővesztés, hőmérséklet) | `web/retegek/` | saját számítás Copernicus Sentinel-2, Hansen/UMD/Google/USGS/NASA (CC BY 4.0), USGS/NASA Landsat és NASA MODIS adatokból |
+| Látnivalók fotói | `web/kepek/latnivalok/` | Wikimedia Commons; közkincs, CC BY-SA 3.0 vagy 4.0; szerző és licenc képenként a térképen |
+| Betűk | `szkriptek/web/betuk/`, `web/lib/betuk/` | Noto Sans, SIL Open Font License |
+| Könyvtárak | `web/lib/` | MapLibre GL JS, jsPDF, html2canvas-pro, qrcode: saját licencfájljaik szerint |
+
+A térkép háttérrétegeit (EOX Sentinel-2 cloudless, Esri, OpenTopoMap, Mapzen Joerd domborzat) a repó nem tárolja, ezeket a böngésző tölti be közvetlenül a szolgáltatótól. Az EOX-mozaik 2018–2024-es évei CC BY-NC-SA 4.0 licencűek, vagyis kereskedelmi célra nem használhatók.
+
+Minden forrás részletesen, dátummal: [jegyzetek/02 Adatforrasok.md](jegyzetek/02%20Adatforrasok.md).
