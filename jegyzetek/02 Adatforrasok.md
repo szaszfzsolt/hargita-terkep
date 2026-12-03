@@ -44,6 +44,23 @@ Minden használt adat ide kerül: honnan, milyen felbontás, milyen licenc, mely
 | Habsburg katonai felmérések | – | mapire.eu, georeferált |
 | Hungaricana térképtár | – | régi turistatérképek (Hargita-hegység 1:50 000, 1:110 000) |
 
+## Jelöltek (még nem használt, 2026-12-03 felmérés)
+
+Részletek és tennivalók: [[Uj adatforrasok]].
+
+| Adat | Mi | Licenc / elérés |
+|---|---|---|
+| EGMS (Copernicus) | talajmozgás mm/év, Sentinel-1 | ingyenes, EGMS Explorer |
+| GHSL GHS-BUILT-S R2023A | beépített felület 1975–2030, 100 m | nyílt (JRC), EE |
+| ANCPI UAT-határok, LAKI II MNT | hivatalos határok, domborzatmodell | CC BY 4.0 / OGL ROU 1.0, geoportal.ancpi.ro |
+| Copernicus HRL Tree Cover Density, Dominant Leaf Type | erdősűrűség, lombtípus, 10 m, 2018– | szabad (Copernicus) |
+| Kohesio | uniós projektek, CSV/XLSX | nyílt |
+| Világbank: leszakadó vidéki területek atlasza (2016) | falvankénti mutatók | CC BY 3.0 IGO |
+| RGA 2020 | mezőgazdasági összeírás, települési táblák | INS, forrásmegjelöléssel |
+| GBIF, iNaturalist | fajmegfigyelések | rekordonként CC0 / CC BY / CC BY-NC, DOI-val idézendő |
+| ERA5-Land | éghajlat 1950–, ~9 km | Copernicus, EE |
+| Jánosi–Berszán–Péter (2012) | CO₂-gázömlések katasztere | publikáció (Hungaricana), kézi felvitel |
+
 ## Használt adatok naplója
 
 | Dátum | Adat | Pontos azonosító / időszak | Hol használtuk |

@@ -188,3 +188,4 @@
 
 - 2026-12-03: a településnevek forrásmegjelölése javítva: nem Szász Ferenc Zsolt gyűjtése, hanem Varga E. Árpád helységadatai (kia.hu) alapján készült lista (térkép Források panel, községlap lábléce, réteg-attribúció, README, szkriptmegjegyzések).
 - 2026-12-03 este – Ötletgyűjtés a meglévő adatokból (témák összekötése, új megjelenítési formák), első számokkal: népességcsúcs három hulláma (1941 / 1977 / 1992), 36 község kisebb, mint 1910-ben; a hó a 800–950 m-es községekben fogy a leggyorsabban. Lásd [[Otletek a meglevo adatokbol]]. **Zsolt:** válasszon, melyik induljon.
+- 2026-12-03 este – Új adatforrások felmérése („piackutatás”): 12 ingyenes forrás, tennivalólistával és három fő iránnyal (Parajd-esettanulmány, „fogy a nép, nő a falu”, hivatalos alapok). Lásd [[Uj adatforrasok]]. Zsolt döntése: a 8-assal (GBIF fajmegfigyelések) kezdünk.

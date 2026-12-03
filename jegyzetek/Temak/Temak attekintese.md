@@ -14,5 +14,6 @@
 | T09 | Éjszakai fények | VIIRS | ötlet |
 | T10 | Régi térkép vs. mai műholdkép | mapire.eu + Sentinel-2 | ötlet |
 | Ö | [[Otletek a meglevo adatokbol]] – a témák összekötése (népességcsúcs, hó × magasság, hasonló községek stb.) | a meglévő `web/adat` | ötlet |
+| Ú | [[Uj adatforrasok]] – új ingyenes adatok tennivalólistája (EGMS/Parajd, GHSL, ANCPI, HRL, Kohesio, GBIF…) | lásd a jegyzetet | 🔧 a GBIF (8.) folyamatban |
 
 Állapotok: ötlet → 🔧 folyamatban → ✅ kész (közzétett app) · ⏹ lezárva (részeredménnyel, app nélkül)
