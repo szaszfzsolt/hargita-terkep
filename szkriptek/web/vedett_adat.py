@@ -5,6 +5,7 @@ Kimenet: web/adat/vedett.js  (window.HARGITA_VEDETT = {teruletek, megye, kozseg}
 Futtatás a repó gyökeréből:  python3 szkriptek/web/vedett_adat.py ÚTVONAL/W02_vedett_teruletek.geojson
 """
 import sys, json, re, pathlib, unicodedata
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union, transform
 from shapely.validation import make_valid
@@ -68,6 +69,10 @@ N2K = {
     'ROSCI0248': ('Tinovul Mohos Lacul Sf Ana', 'Mohos-tőzegláp és Szent Anna-tó', 'Két egymásba nőtt kráter a Csomádban: az egyikben tó, a másikban tőzegláp.'),
     'ROSCI0252': ('Toplita Scaunul Rotund Borsec', 'Maroshévíz és a borszéki Kerek-szék', 'Erdők, rétek és sziklás élőhelyek Maroshévíz és Borszék környékén.'),
     'ROSCI0279': ('Borzont', 'Borzont', 'Kisebb élőhelyvédelmi terület.'),
+    'ROSCI0327': ('Nemira Lapos', 'Nemere–Lapos', ''),
+    'ROSCI0383': ('Raul Tarnava Mare intre Odorheiu Secuiesc si Vanatori', 'A Nagy-Küküllő Székelyudvarhely és Héjjasfalva között', ''),
+    'ROSCI0439': ('Valea Chiurutilor', 'Valea Chiuruților', ''),
+    'ROSPA0169': ('Tinovul Apa Lina Honcsok', 'Honcsok-tőzegláp (madárvédelmi)', ''),
 }
 # Hazai védett területek: román név (normalizálva) → magyar név. Ami nincs itt, román néven jelenik meg.
 HAZAI_HU = {
@@ -81,8 +86,8 @@ HAZAI_HU = {
     'tinovul de la plaiesii de jos': 'Kászonaltízi tőzegláp', 'popasul pasarilor de la sanpaul': 'Homoródszentpáli madárpihenő',
     'mlastina nyirkert': 'Nyírkert-láp', 'piemontul nyires': 'Nyíres', 'mlastina nadas': 'Nádas-láp', 'mlastina benes': 'Benes-láp',
     'mlastina borsaros sancraieni': 'Borsáros-láp (Csíkszentkirály)', 'mlastina budos santimbru': 'Büdös-láp (Csíkszentimre)',
-    'poiana narciselor de la vlahita': 'Szentegyházi nárciszos rét', 'dealul melcului': 'Csiga-domb (Székelyudvarhely)',
-    'pestera sugau': 'Súgó-barlang', 'piatra soimilor': 'Sólyomkő (Székelyudvarhely)',
+    'poiana narciselor de la vlahita': 'Szentegyházi nárciszos rét', 'dealul melcului': 'Csiga-domb (Korond)',
+    'pestera sugau': 'Súgó-barlang', 'piatra soimilor': 'Sólyomkő (Tusnádfürdő)',
     'vulcanii noroiosi de la filias': 'Fiatfalvi sárvulkánok', 'rezervatia geologica de la sancraieni': 'Csíkszentkirályi földtani rezervátum',
     'rezervatia botanica borsec': 'Borszéki növénytani rezervátum', 'lacul dracului': 'Ördög-tó', 'mlastina dupa lunca': 'Mlaștina după Luncă (láp)',
     # Natura 2000-területek, amelyek nincsenek a kódlistában
@@ -90,6 +95,31 @@ HAZAI_HU = {
     'raul tarnava mare intre odorheiu secuiesc si vanatori': 'A Nagy-Küküllő Székelyudvarhely és Héjjasfalva között',
     'dealurile tarnavei mici biches': 'Kis-Küküllő menti dombok (Bikes)',
 }
+
+import vedett_ertekek as VE
+def ertekek(kod, nev_ro, k):
+    """Mit véd a terület: kiemelések, fajcsoportok, élőhelyek (Natura 2000), ill. típus és leírás (hazai)."""
+    if kod and kod in VE.N2K:
+        taj, eh, fl = VE.N2K[kod]
+        fajok = []
+        for sci in [x for x in fl.split('|') if x]:
+            if sci in VE.MADAR: hu, w = VE.MADAR[sci]; cs = 'mad'
+            elif sci in VE.FAJ: hu, cs, w = VE.FAJ[sci]
+            else: raise SystemExit('Ismeretlen faj: ' + sci)
+            fajok.append((w, hu, cs, sci))
+        kiem, db = [], {}
+        for w, hu, cs, sci in sorted(fajok, key=lambda x: -x[0]):
+            if w < 3 or len(kiem) >= 5: continue
+            if db.get(cs, 0) >= (1 if cs == 'den' else 2 if len({f[2] for f in fajok}) > 1 else 5): continue   # változatosság: csoportonként legfeljebb 2, denevér 1
+            if cs == 'den':
+                n = sum(1 for f in fajok if f[2] == 'den'); hu = f'denevérek ({n} faj)' if n > 1 else hu
+            db[cs] = db.get(cs, 0) + 1; kiem.append([VE.CSOP[cs][0], hu])
+        csop = [[VE.CSOP[c][0], VE.CSOP[c][1], [f'{hu} ({sci})' if hu != sci and not hu.startswith(sci) else hu for w, hu, cs, sci in fajok if cs == c]]
+                for c in VE.CSOP if any(f[2] == c for f in fajok)]
+        return {'taj': taj, 'kiem': kiem, 'csop': csop, 'eh': [e for e in eh.split('|') if e]}
+    t = VE.HAZAI.get(norm(nev_ro))
+    if t: return {'tip': VE.TIPUS[t[0]][1], 'em': VE.TIPUS[t[0]][0], 'taj': t[1]}
+    return None
 
 def n2k_kod(nev, k):
     nn = norm(nev).replace(' sci', '').replace(' spa', '')
@@ -133,7 +163,7 @@ for f in src['features']:
         'ev': int(p['STATUS_YR']) if str(p.get('STATUS_YR') or '').isdigit() and int(p['STATUS_YR']) > 0 else None,
         'km': round(km2(g), 1), 'mkm': round(km2(bent), 1),
         'sz': sz or '', 'ksz': KAT_SZ[k], 'kez': p.get('MANG_AUTH') if p.get('MANG_AUTH') not in (None, 'Not Reported') else '',
-        'bb': [round(v, 4) for v in g.bounds]}})
+        'bb': [round(v, 4) for v in g.bounds], 'mv': ertekek(kod, nev_ro, k)}})
     geomok.append((k, g))
 
 def osszeg(kats, terulet):
@@ -161,4 +191,6 @@ from collections import Counter
 print('Kategóriák:', Counter(t['properties']['k'] for t in teruletek))
 for t in teruletek:
     p = t['properties']; print(f"  {p['k']:4} {p['kod']:10} {p['mkm']:8.1f}/{p['km']:8.1f} km²  {p['n']}  [{p['ro']} · {p['des']}]")
+nincs = [t['properties']['n'] for t in teruletek if not t['properties']['mv']]
+if nincs: print('ℹ „Mit véd” adat nélkül:', nincs)
 if hianyzo: print('⚠ Natura 2000, kód nélkül (nincs a listában):', hianyzo)

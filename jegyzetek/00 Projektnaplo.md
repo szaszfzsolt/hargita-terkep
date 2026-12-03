@@ -182,3 +182,4 @@
 
 ## 2026-12-03
 - Három újabb látnivaló-kép: Nagy-Hagymás (jeffwarder, 2008, CC BY-SA 3.0, Panoramio), Madarasi-Hargita (Albertistvan, 2007, CC BY-SA 4.0), Parajdi sóbánya (Pasztilla aka Attila Terbócs, 2024, CC BY-SA 4.0). 16:9-re vágva; a Nagy-Hagymásnál a hegy kerül középre, kevés éggel (Zsolt Csomád-kéréséhez igazítva). Kép nélkül maradt: Lucs, Maros és Olt forrása, Borszék, Zetevárallya.
+- 2026-12-03 délután – Védett területek: „Mit véd?” a felugró ablakban (kiemelt fajok, teljes faj- és élőhelylista, rezervátumok típusa), forrás a megyei PATJ környezeti fejezete. **Zsolt:** nézze át a magyar fajneveket.
