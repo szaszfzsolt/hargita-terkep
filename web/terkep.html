@@ -1864,7 +1864,7 @@ function iskElokeszit(){
 }
 function iskReteg(){
   if (map.getSource('isk')) return;
-  map.addSource('isk',{type:'geojson',data:ISK.egysegek,attribution:'Iskolák: ISJ/CJSU Hargita (2021), BacPlus (Oktatási Minisztérium adatai), © OpenStreetMap'});
+  map.addSource('isk',{type:'geojson',data:ISK.egysegek,attribution:'Iskolák: ISJ/CJSU Hargita (2021), Oktatási Minisztérium (data.gov.ro), BacPlus, © OpenStreetMap'});
   map.addLayer({id:'isk-kozseg',type:'fill',source:'kozsegek',layout:{visibility:'none'},paint:{'fill-color':'#fff','fill-opacity':0.8}},'maszk');
   map.addLayer({id:'isk-pont',type:'circle',source:'isk',layout:{visibility:'none'},paint:{
     'circle-radius':['interpolate',['linear'],['zoom'],8,['case',['>',['coalesce',['get','ln'],0],0],['interpolate',['linear'],['sqrt',['get','ln']],3,2.6,30,8],['match',['get','sz'],'fel',7,3.2]],13,['case',['>',['coalesce',['get','ln'],0],0],['interpolate',['linear'],['sqrt',['get','ln']],3,5,30,18],['match',['get','sz'],'fel',12,6.5]]],
@@ -1919,21 +1919,25 @@ function iskFrissit(){
     va='<label>Év: <select id="iskEv">'+evek.slice().reverse().map(function(e){ return '<option'+(e===iskAll.ev?' selected':'')+'>'+e+'</option>'; }).join('')+'</select></label>';
     if (k==='bac') va+='<label>Sorrend: <select id="iskSor"><option value="atl"'+(iskAll.sor==='atl'?' selected':'')+'>érettségi átlag</option><option value="prom"'+(iskAll.sor==='prom'?' selected':'')+'>átmenési arány</option></select></label>';
     sz = k==='bac'
-      ? 'A megye líceumai a '+iskAll.ev+'. évi nyári érettségi alapján ('+lista.length+' iskola, legalább 5 vizsgázó). Átlag: a vizsgázók érettségi átlaga; átmenési arány: hány százalékuk tett sikeres érettséget. A pont színe az eredmény, mérete a vizsgázók száma.'
-      : 'A '+iskAll.ev+'. évi képességvizsga (Evaluare Națională, VIII. osztály) iskolai átlaga ('+lista.length+' iskola). A pont mérete a végzős nyolcadikosok száma. Csak a BacPlus által közölt iskolák (megyénként a legjobb 50 évente, és amelyeknek saját oldala van).';
+      ? 'A megye líceumai a '+iskAll.ev+'. évi nyári érettségi alapján ('+lista.length+' iskola, legalább 5 vizsgázó). Átlag: a megjelent vizsgázók érettségi átlaga; átmenési arány: hány százalékuk tett sikeres érettséget. A pont színe az eredmény, mérete a vizsgázók száma.'+iskRangForras('bac')
+      : 'A '+iskAll.ev+'. évi képességvizsga (Evaluare Națională, VIII. osztály) iskolai átlaga ('+lista.length+' iskola, legalább 3 vizsgázó). A pont színe az átlag, mérete a vizsgázók száma.'+iskRangForras('en');
     ex='<div class="hojm"><div class="sav" style="background:linear-gradient(90deg,'+st.filter(function(x,j){ return j%2; }).join(',')+')"></div><div class="sk"><span>'+st[0]+(iskAll.sor==='prom'&&k==='bac'?'%':'')+'</span><span>'+st[4]+(iskAll.sor==='prom'&&k==='bac'?'%':'')+'</span><span>'+st[8]+(iskAll.sor==='prom'&&k==='bac'?'%':'')+'</span></div></div>';
     ex+='<ol class="isklista">'+lista.map(function(x,j){ var p=ISK.f[x[0]];
-      var jobb = k==='bac' ? '<b>'+szamT(x[1])+'</b><small>'+(x[2]!=null?szamT(x[2])+'%':'')+' · '+x[3]+' fő</small>' : '<b>'+szamT(x[1])+'</b><small>'+x[2]+' végzős</small>';
+      var jobb = k==='bac' ? '<b>'+szamT(x[1])+'</b><small>'+(x[2]!=null?szamT(x[2])+'%':'')+' · '+x[3]+' fő</small>' : '<b>'+szamT(x[1])+'</b><small>'+(x[3]!=null?Math.round(x[3])+'% ≥5 · ':'')+x[2]+' fő</small>';
       return '<li data-i="'+p.i+'"><b class="h">'+(j+1)+'.</b><span>'+esc(p.n)+'<small>'+esc(p.t)+'</small></span><span class="e">'+jobb+'</span></li>'; }).join('')+'</ol>';
   }
   $('#iskValaszt').innerHTML=va; $('#iskSzoveg').textContent=sz; $('#iskExtra').innerHTML=ex;
-  $('#iskForras').innerHTML='Források: az oktatási egységek listája a Hargita Megyei Katasztrófavédelmi Bizottság 19/2021-es határozatának melléklete (a tanfelügyelőség adatai, 423 egység; a 2025-ös összevonások még nincsenek benne); vizsgaeredmények, címek: <a href="https://bacplus.ro/top-licee/harghita" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus</a> (az Oktatási Minisztérium közzétett adataiból); helyek: OpenStreetMap; egyetemek: az intézmények honlapja'+(ISK.kozseg?'; iskolánkénti létszám 2015–2025: Oktatási Minisztérium, SIIIR („Elevi înmatriculați”, data.gov.ro); létszámok községenként: INS TEMPO (SCL103D, 1992–'+ISK.megye.evek[ISK.megye.evek.length-1]+')':'')+'.';
+  $('#iskForras').innerHTML='Források: az oktatási egységek listája a Hargita Megyei Katasztrófavédelmi Bizottság 19/2021-es határozatának melléklete (a tanfelügyelőség adatai, 423 egység; a 2025-ös összevonások még nincsenek benne); vizsgaeredmények: Oktatási Minisztérium, jelöltenkénti érettségi (2014–2026) és képességvizsga-eredmények (2015–2026, 2017 nélkül), data.gov.ro, saját összesítés; felvételi átlagok, címek: <a href="https://bacplus.ro/top-licee/harghita" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus</a>; helyek: OpenStreetMap; egyetemek: az intézmények honlapja'+(ISK.kozseg?'; iskolánkénti létszám 2015–2025: Oktatási Minisztérium, SIIIR („Elevi înmatriculați”, data.gov.ro); létszámok községenként: INS TEMPO (SCL103D, 1992–'+ISK.megye.evek[ISK.megye.evek.length-1]+')':'')+'.';
   var sl=$('#iskLsz'); if (sl) sl.addEventListener('change',function(){ iskAll.lsz=this.value; iskFrissit(); });
   var s0=$('#iskL0'); if (s0) s0.addEventListener('change',function(){ iskAll.l0=+this.value; iskFrissit(); });
   var se=$('#iskEv'); if (se) se.addEventListener('change',function(){ iskAll.ev=+this.value; iskFrissit(); });
   var so=$('#iskSor'); if (so) so.addEventListener('change',function(){ iskAll.sor=this.value; iskFrissit(); });
   document.querySelectorAll('.isklista li').forEach(function(li){ li.addEventListener('click',function(){ iskMutat(+li.dataset.i); }); });
   iskInfo();
+}
+function iskRangForras(k){
+  var f=ISK.rang_forras&&ISK.rang_forras[k]&&ISK.rang_forras[k][iskAll.ev];
+  return f==='min' ? ' Saját rangsor az Oktatási Minisztérium jelöltenkénti adataiból (data.gov.ro).' : f==='bp' ? ' Forrás: BacPlus (csak az általa közölt iskolák).' : '';
 }
 function szamT(x){ return x==null?'–':String(x).replace('.',','); }
 function iskMutat(i){
@@ -1942,12 +1946,19 @@ function iskMutat(i){
   setTimeout(function(){ popup.remove(); utPopup.setLngLat(ft.geometry.coordinates).setHTML(iskHtml(ft.properties)).addTo(map); },700);
 }
 function iskTablaBac(p){
-  return '<table class="isktab"><tr><th>Év</th><th>Átlag</th><th>Átment</th><th>Vizsgázó</th><th title="Megyei hely">Hely</th><th title="A felvételi átlaga (az utolsóként felvett diák)">Felvételi</th></tr>'+
-    p.bac.slice().reverse().map(function(r){ var rh=p.rang_bac&&p.rang_bac[r[0]]; return '<tr><td>'+r[0]+'</td><td>'+szamT(r[1])+'</td><td>'+(r[5]!=null?szamT(r[5])+'%':'–')+'</td><td>'+(r[4]!=null?r[4]:'–')+'</td><td>'+(rh?rh+'.':'–')+'</td><td>'+szamT(r[2])+'</td></tr>'; }).join('')+'</table>';
+  // hivatalos (minisztérium, jelöltszintű adatokból): [év, jelölt, vizsgázó, átment, átmenési %, átlag]; felvételi: BacPlus
+  var felv={}; (p.bac||[]).forEach(function(r){ felv[r[0]]=r[2]; });
+  var sorok = p.obac ? p.obac.map(function(r){ return [r[0],r[5],r[4],r[2],felv[r[0]],r[1],r[3]]; })
+                     : p.bac.map(function(r){ return [r[0],r[1],r[5],r[4],r[2],null,null]; });
+  return '<table class="isktab"><tr><th>Év</th><th>Átlag</th><th>Átment</th><th title="Megjelent vizsgázók (zárójelben: átment)">Vizsgázó</th><th title="Megyei hely az átlag szerint">Hely</th><th title="A felvételi átlaga (az utolsóként felvett diák), BacPlus">Felvételi</th></tr>'+
+    sorok.slice().reverse().map(function(r){ var rh=p.rang_bac&&p.rang_bac[r[0]]; return '<tr><td>'+r[0]+'</td><td><b>'+szamT(r[1])+'</b></td><td>'+(r[2]!=null?szamT(r[2])+'%':'–')+'</td><td>'+(r[3]!=null?r[3]+(r[6]!=null?' <small>('+r[6]+')</small>':''):'–')+'</td><td>'+(rh?rh+'.':'–')+'</td><td>'+szamT(r[4])+'</td></tr>'; }).join('')+'</table>';
 }
 function iskTablaEn(p){
-  return '<table class="isktab"><tr><th>Év</th><th>Átlag</th><th>Román</th><th>Matek</th><th>Anyany.</th><th>Végzős</th><th>Hely</th></tr>'+
-    p.en.slice().reverse().map(function(r){ var rh=p.rang_en&&p.rang_en[r[0]]; return '<tr><td>'+r[0]+'</td><td><b>'+szamT(r[1])+'</b></td><td>'+szamT(r[3])+'</td><td>'+szamT(r[4])+'</td><td>'+szamT(r[5])+'</td><td>'+(r[7]!=null?r[7]:'–')+'</td><td>'+(rh?rh+'.':'–')+'</td></tr>'; }).join('')+'</table>';
+  // hivatalos: [év, jelölt, vizsgázó, átlag, 5 fölötti %, román, anyanyelv, matek]
+  var sorok = p.oen ? p.oen.map(function(r){ return [r[0],r[3],r[5],r[7],r[6],r[4],r[2]]; })
+                    : p.en.map(function(r){ return [r[0],r[1],r[3],r[4],r[5],null,r[7]]; });
+  return '<table class="isktab"><tr><th>Év</th><th>Átlag</th><th>Román</th><th>Matek</th><th>Anyany.</th><th title="Hány százalékuk ért el legalább 5-ös átlagot">≥5</th><th>Vizsgázó</th><th title="Megyei hely az átlag szerint">Hely</th></tr>'+
+    sorok.slice().reverse().map(function(r){ var rh=p.rang_en&&p.rang_en[r[0]]; return '<tr><td>'+r[0]+'</td><td><b>'+szamT(r[1])+'</b></td><td>'+szamT(r[2])+'</td><td>'+szamT(r[3])+'</td><td>'+szamT(r[4])+'</td><td>'+(r[5]!=null?szamT(Math.round(r[5]))+'%':'–')+'</td><td>'+(r[6]!=null?r[6]:'–')+'</td><td>'+(rh?rh+'.':'–')+'</td></tr>'; }).join('')+'</table>';
 }
 function iskHtml(p){
   var o='<div class="utp"><b class="c"><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:'+(ISK_SZIN[p.sz]||'#aaa')+';margin-right:5px"></i>'+esc(p.n)+'</b>';
@@ -1962,10 +1973,11 @@ function iskHtml(p){
   if (p.megj) o+='<div style="margin:4px 0">'+esc(p.megj)+'</div>';
   if (p.fh) o+='<div>Férőhely: <b>'+p.fh+'</b></div>';
   if (p.hallg) o+='<div>'+(p.sz==='bol'?'Beíratott gyerekek a községben (INS TEMPO): ':'Hallgatók: ')+p.hallg.map(function(x){ return '<b>'+szam(x[1])+'</b> ('+x[0]+(p.sz==='bol'?'':'/'+String(x[0]+1).slice(2))+')'; }).join(', ')+'</div>';
-  if (p.bac) o+='<div style="font-weight:600;margin-top:6px">🎓 Érettségi és felvételi</div>'+iskTablaBac(p);
+  if (p.obac||p.bac) o+='<div style="font-weight:600;margin-top:6px">🎓 Érettségi (nyári vizsgaidőszak) és felvételi</div>'+iskTablaBac(p);
   if (p.spec) o+='<div class="meta">Felvételi '+(p.bac?p.bac[p.bac.length-1][0]:'')+', szakonként (utolsó felvett átlaga, felvettek): '+p.spec.map(function(x){ return esc(x[0])+': '+szamT(x[1])+' ('+x[2]+')'; }).join('; ')+'</div>';
-  if (p.en) o+='<div style="font-weight:600;margin-top:6px">📝 Képességvizsga (VIII. osztály)</div>'+iskTablaEn(p);
-  if (!p.bac && !p.en && (p.sz==='alt'||p.sz==='lic')) o+='<div class="meta">Vizsgaeredmény nincs a forrásban (a BacPlus csak a jobb eredményű vagy saját oldallal rendelkező iskolákat közli).</div>';
+  if (p.oen||p.en) o+='<div style="font-weight:600;margin-top:6px">📝 Képességvizsga (VIII. osztály)</div>'+iskTablaEn(p);
+  if (p.obac||p.oen) o+='<div class="meta">Vizsgaeredmények: Oktatási Minisztérium, jelöltenkénti adatok (data.gov.ro), saját összesítés; az átlag a megjelent vizsgázóké.</div>';
+  if (!p.obac && !p.bac && !p.oen && !p.en && (p.sz==='alt'||p.sz==='lic')) o+='<div class="meta">Ehhez az egységhez nincs külön vizsgaeredmény (a vizsgázók rendszerint az anyaiskolánál szerepelnek).</div>';
   o+='<div class="meta" style="margin-top:6px">Hely: '+ISK_HELY[p.h]+'.'+(p.bp?' <a href="https://bacplus.ro/i/'+esc(p.bp)+'" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus-oldal →</a>':'')+(p.forras?' <a href="'+esc(p.forras)+'" target="_blank" rel="noopener" style="color:var(--acc)">Forrás →</a>':'')+'</div>';
   return o+'</div>';
 }
@@ -2021,7 +2033,8 @@ function iskInfo(){
   var db={}; l.forEach(function(p){ db[p.sz]=(db[p.sz]||0)+1; });
   var o='<h4>🏫 Oktatási intézmények a községben ('+l.length+')</h4><div class="nepkat">'+ISK_SZINT.filter(function(x){ return db[x[0]]; }).map(function(x){ return '<span><i style="background:'+x[2]+';border-radius:50%"></i>'+x[1]+': <b>'+db[x[0]]+'</b></span>'; }).join('')+'</div>';
   o+='<div class="lst">'+l.slice().sort(function(a,b){ return ['fel','lic','post','alt','ele','spec','ovo','bol'].indexOf(a.sz)-['fel','lic','post','alt','ele','spec','ovo','bol'].indexOf(b.sz); }).map(function(p){
-    var e=p.bac?' · érettségi '+p.bac[p.bac.length-1][0]+': '+szamT(p.bac[p.bac.length-1][1]):p.en?' · képességvizsga '+p.en[p.en.length-1][0]+': '+szamT(p.en[p.en.length-1][1]):'';
+    var ob=p.obac&&p.obac[p.obac.length-1], oe=p.oen&&p.oen[p.oen.length-1];
+    var e=ob?' · érettségi '+ob[0]+': '+szamT(ob[5]):p.bac?' · érettségi '+p.bac[p.bac.length-1][0]+': '+szamT(p.bac[p.bac.length-1][1]):oe?' · képességvizsga '+oe[0]+': '+szamT(oe[3]):p.en?' · képességvizsga '+p.en[p.en.length-1][0]+': '+szamT(p.en[p.en.length-1][1]):'';
     return '<button type="button" data-i="'+p.i+'"><i style="background:'+ISK_SZIN[p.sz]+'"></i>'+esc(p.n)+' <small style="color:var(--mut)">'+esc(p.t)+e+'</small></button>'; }).join('')+'</div>';
   var K=ISK.kozseg&&ISK.kozseg[allapot.kozseg];
   if (K) o+='<h4>📈 Diáklétszám (INS TEMPO)</h4>'+iskIdosor(K);

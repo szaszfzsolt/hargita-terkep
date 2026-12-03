@@ -470,9 +470,49 @@ def siiir_letszam():
     return egyseg, pj
 
 
+# 2017–2019 között a Tamási Áron Gimnázium általános iskolai tagozata külön SIIIR-kódot kapott
+VIZSGA_ALIAS = {"1962105998": "1961100021"}
+
+
+def hivatalos_vizsgak():
+    """Oktatási Minisztérium, data.gov.ro jelöltszintű adataiból összesítve (muhely: vizsga_osszesit.py).
+    kód -> {"bac": {év: [jelölt, vizsgázó, átment, átmenési %, átlag]},
+            "en": {év: [jelölt, vizsgázó, átlag, 5 fölötti %, román, anyanyelv, matek]}}"""
+    fn = os.path.join(BE, "datagov", "hargita_vizsgak_iskolankent.csv")
+    if not os.path.exists(fn):
+        return {}
+    gy = {}
+    for r in csv.DictReader(open(fn, encoding="utf-8")):
+        kod = VIZSGA_ALIAS.get(r["cod_siiir"], r["cod_siiir"])
+        d = gy.setdefault(kod, {}).setdefault(r["vizsga"], {}).setdefault(int(r["ev"]), [])
+        d.append(r)
+    f = lambda x: float(x) if x not in ("", None) else None
+    ki = {}
+    for kod, vv in gy.items():
+        for viz, evek in vv.items():
+            for ev, rr in evek.items():
+                n = sum(int(r["jelolt"]) for r in rr)
+                p = sum(int(r["prezent"]) for r in rr)
+
+                def sulyozott(mezo):
+                    s = [(f(r[mezo]), int(r["prezent"])) for r in rr if f(r[mezo]) is not None]
+                    w = sum(b for _, b in s)
+                    return round(sum(a * b for a, b in s) / w, 2) if w else None
+                if viz == "bac":
+                    pr = sum(int(r["promovat"] or 0) for r in rr)
+                    sor = [n, p, pr, round(100 * pr / p, 1) if p else None, sulyozott("medie")]
+                else:
+                    p5 = sum(int(r["peste5"] or 0) for r in rr)
+                    sor = [n, p, sulyozott("medie"), round(100 * p5 / p, 1) if p else None,
+                           sulyozott("medie_romana"), sulyozott("medie_materna"), sulyozott("medie_matematica")]
+                ki.setdefault(kod, {}).setdefault(viz, {})[ev] = sor
+    return ki
+
+
 def epit():
     egys, osm, bp = main()
     sl_egys, sl_pj = siiir_letszam()
+    hv = hivatalos_vizsgak()
     kod2id = {}
     feats = []
     for i, e in enumerate(egys):
@@ -484,6 +524,8 @@ def epit():
         if b and "lat" in b:
             lon, lat, h = round(b["lon"], 5), round(b["lat"], 5), 1
         nev_hu = e.get("osm_hu") if e.get("osm_hu") and e["h"] == 1 and len(e["osm_hu"]) > 8 else magyar_nev(e["ro"], e["sz"], "")
+        # az OSM-név néha egy épületrészé (pl. „... I-VIII. osztályok”): a líceumnál ezt levágjuk
+        nev_hu = re.sub(r"\s+I-VIII\.? osztályok$", "", nev_hu) if e["sz"] == "lic" else nev_hu
         p = {"i": i, "n": nev_hu, "r": e["ro"], "sz": e["sz"], "st": e["statut"], "t": f["nev_hu"], "k": f["kozseg_hu"], "h": h, "m": e["mediu"][:1]}
         if e["pj"] is not None and e["pj"] in kod2id:
             p["pj"] = kod2id[e["pj"]]
@@ -493,6 +535,12 @@ def epit():
             p["ln"] = p["l"][-1][1] if p["l"][-1][0] == max(sl_egys[e["cod"]]) else 0
         if e["statut"] == "PJ" and e["cod"] in sl_pj:
             p["lpj"] = [[ev, v] for ev, v in sorted(sl_pj[e["cod"]].items())]
+        if str(e["cod"]) in hv:
+            h_ = hv[str(e["cod"])]
+            if "bac" in h_:
+                p["obac"] = [[ev] + v for ev, v in sorted(h_["bac"].items())]
+            if "en" in h_:
+                p["oen"] = [[ev] + v for ev, v in sorted(h_["en"].items())]
         if b:
             p["bp"] = b["slug"]
             if b.get("cim"):
@@ -561,17 +609,30 @@ def epit():
             p["hallg"] = u["hallg"]
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]}, "properties": p})
 
-    # megyei rangsorok évenként
+    # megyei rangsorok évenként, a minisztérium jelöltszintű adataiból (data.gov.ro);
+    # ahol ez nincs meg (pl. EN 2014, 2017), ott a BacPlus adataiból
     rang = {"bac": {}, "en": {}}
     for ft in feats:
         p = ft["properties"]
+        for ev, n, pr, prom, rata, atl in p.get("obac", []):
+            if atl is not None and pr >= 5:
+                rang["bac"].setdefault(ev, []).append([p["i"], atl, rata, pr, None])
+        for ev, n, pr, atl, p5, *_ in p.get("oen", []):
+            if atl is not None and pr >= 3:
+                rang["en"].setdefault(ev, []).append([p["i"], atl, pr, p5])
+    rang_forras = {k: {ev: "min" for ev in rang[k]} for k in rang}
+    hiv = {k: set(rang[k]) for k in rang}
+    for ft in feats:
+        p = ft["properties"]
         for ev, bacm, adm, poz, elevi, prom in p.get("bac", []):
-            if bacm is not None and elevi and elevi >= 5:
+            if ev not in hiv["bac"] and bacm is not None and elevi and elevi >= 5:
                 rang["bac"].setdefault(ev, []).append([p["i"], bacm, prom, elevi, adm])
+                rang_forras["bac"][ev] = "bp"
         for r in p.get("en", []):
             ev, enm, poz = r[0], r[1], r[2]
-            if enm is not None and r[7]:
-                rang["en"].setdefault(ev, []).append([p["i"], enm, r[7], poz])
+            if ev not in hiv["en"] and enm is not None and r[7]:
+                rang["en"].setdefault(ev, []).append([p["i"], enm, r[7], None])
+                rang_forras["en"][ev] = "bp"
     for k in rang:
         for ev in rang[k]:
             rang[k][ev].sort(key=lambda x: -x[1])
@@ -580,13 +641,14 @@ def epit():
                 ft.setdefault("rang_" + k, {})[ev] = j + 1
     for ft in feats:
         p = ft["properties"]
-        if p["sz"] == "lic" and p.get("en"):
+        if p["sz"] == "lic" and (p.get("en") or p.get("oen")):
             p["sz2"] = "alt"
     import collections
     print("szintek:", collections.Counter(f["properties"]["sz"] for f in feats))
     print("hely:", collections.Counter(f["properties"]["h"] for f in feats))
     print("rangsor évek:", {k: {ev: len(v) for ev, v in sorted(rang[k].items())} for k in rang})
-    ki = {"keszult": "2026-12-03", "egysegek": {"type": "FeatureCollection", "features": feats}, "rang": rang}
+    print("rangsor forrás:", rang_forras)
+    ki = {"keszult": "2026-12-03", "egysegek": {"type": "FeatureCollection", "features": feats}, "rang": rang, "rang_forras": rang_forras}
     tempo = tempo_adat()
     if tempo:
         ki["kozseg"], ki["megye"] = tempo

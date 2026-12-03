@@ -13,3 +13,6 @@ jegyzetek/.trash/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Python-gyorsítótár
+__pycache__/
