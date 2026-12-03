@@ -1,0 +1,32 @@
+# GBIF-fajmegfigyelések letöltése Hargita megyére → adatok/kesz/elovilag/
+# Kézzel indítható (Actions → „GBIF letöltés” → Run workflow), és lefut, ha a letöltő szkript változik.
+name: GBIF letöltés
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['szkriptek/gbif/gbif_letolt.py', '.github/workflows/gbif.yml']
+permissions:
+  contents: write
+concurrency:
+  group: gbif
+  cancel-in-progress: false
+jobs:
+  letolt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests shapely
+      - run: python3 szkriptek/gbif/gbif_letolt.py
+      - name: Eredmény feltöltése a repóba
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add adatok/kesz/elovilag
+          git commit -m "GBIF-megfigyelések frissítve ($(date +%F))" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
