@@ -26,6 +26,14 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - A községkártyán „🖨 Nyomtatható községlap (A4)”: egy rejtett, 760×598-as (×2 felbontású) második térkép rajzolja meg a községet, ebből kép lesz; mellé északjel, lépték (és kb. méretarány), jelmagyarázat, adatok, a falvak táblázata (népességgel), forrásmegjelölés és link. Ha a Fogyó hó téma be van kapcsolva, a hó-számok és a grafikon is rákerül; különben „Megfigyelések” sorok a diákoknak.
 - Nyomtatás: a böngésző nyomtatás ablaka (A4, álló, „Háttérgrafika” be) → papír vagy PDF. A környék nyomtatásban világos (kevesebb tinta). 9-nél több falunál sűrűbb táblázat, a térkép rugalmasan kisebb (min. 95 mm), így Siménfalva (14 falu) is elfér egy lapon.
 
+
+## Nyomtatható községlap, 2. változat (2026-12-03)
+- Egy A4-es oldal: térkép (188×108 mm; a rejtett térkép 760×437 px), adatsor (terület, népesség 2021 és változás 2011 óta, népsűrűség), falvak táblázata (2021 és 2011–21 változás, ⚠ átsorolásgyanú), alatta három hasáb:
+  - **A népesség alakulása 1850–2021:** oszlopok a valódi évszámnál; felirat az első évnél, 1910-nél, a csúcsnál, a legkisebbnél és 2021-nél, ha elfér. Adat: `web/adat/nepmult.js` (Varga E. Árpád 1850–2002, a műhely `adatok/demografia/hargita/varga_1850_2002/hretn02.pdf`-jéből; `python3 szkriptek/web/nepmult_adat.py <muhely>`) + 2011, 2021 a `nepesseg.js`-ből. Ahol a mai község = Varga egysége, az „Összesen” sor; a 2002 után kivált 25 községnél a mai falvak összege (csak ha a falvak ≥97%-a szerepel). Hiányzó évek: Balánbánya, Csíkszentlélek 1900–1941; Székelykeresztúr 1956; Tusnádfürdő 1920, 1930.
+  - **Felekezetek 2021** kördiagramon, mellette 1910 (Varga, `hrfel02.pdf`); <2% → „egyéb”, „nem válaszolt” külön szürke.
+  - **Téma-hasáb:** a bekapcsolt téma jelmagyarázata és a község kártyája (a képernyőn lévő elemek klónja, `LAP_TEMA`); ha nem fér ki, előbb a magyarázó szöveg, aztán a lista vége, végül a hátsó részek maradnak le, megjegyzéssel. Téma nélkül: Megfigyelések vonalak. Alul QR-kód a község oldalára (`web/lib/qrcode/`, qrcode-generator, MIT).
+- Javítva: a lap a 2011-es számokat mutatta; a Népesség- és Iskola-téma színezése (feature-state) és a futás közben rajzolt ikonok nem kerültek a nyomtatott térképre.
+
 ## Mérés és domborzati metszet (v1.3, 2026-12-01)
 - Panel → Eszközök → „📏 Mérés és domborzati metszet”: kattintott pontok → törött vonal, élő távolság; Kész (vagy dupla kattintás / Enter) után metszet a vonal mentén.
 - Magasság: ugyanazokból az AWS terrarium-csempékből, a böngészőben dekódolva (z13 4 km alatt, z12 15 km alatt, különben z11), 40–400 mintapont.
