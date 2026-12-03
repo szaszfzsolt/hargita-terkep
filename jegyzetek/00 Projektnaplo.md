@@ -187,3 +187,4 @@
 - 2026-12-03 este – Községlap 2. változat: népesség 1850–2021 (Varga E. Árpád, mind a 67 község), felekezeti kördiagram (2021, 1910), a bekapcsolt téma jelmagyarázata és adatai, QR-kód; a 2021-es számok és a témaszínek a nyomtatott térképen. Részletek: [[Webes terkep]].
 
 - 2026-12-03: a településnevek forrásmegjelölése javítva: nem Szász Ferenc Zsolt gyűjtése, hanem Varga E. Árpád helységadatai (kia.hu) alapján készült lista (térkép Források panel, községlap lábléce, réteg-attribúció, README, szkriptmegjegyzések).
+- 2026-12-03 este – Ötletgyűjtés a meglévő adatokból (témák összekötése, új megjelenítési formák), első számokkal: népességcsúcs három hulláma (1941 / 1977 / 1992), 36 község kisebb, mint 1910-ben; a hó a 800–950 m-es községekben fogy a leggyorsabban. Lásd [[Otletek a meglevo adatokbol]]. **Zsolt:** válasszon, melyik induljon.

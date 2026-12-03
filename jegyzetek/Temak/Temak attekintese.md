@@ -13,5 +13,6 @@
 | T08 | Felszínborítás és községi statisztika | ESA WorldCover | ötlet |
 | T09 | Éjszakai fények | VIIRS | ötlet |
 | T10 | Régi térkép vs. mai műholdkép | mapire.eu + Sentinel-2 | ötlet |
+| Ö | [[Otletek a meglevo adatokbol]] – a témák összekötése (népességcsúcs, hó × magasság, hasonló községek stb.) | a meglévő `web/adat` | ötlet |
 
 Állapotok: ötlet → 🔧 folyamatban → ✅ kész (közzétett app) · ⏹ lezárva (részeredménnyel, app nélkül)
