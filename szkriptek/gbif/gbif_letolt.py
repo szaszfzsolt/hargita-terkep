@@ -31,8 +31,9 @@ ALAP = {
     'hasGeospatialIssue': 'false',
     'occurrenceStatus': 'PRESENT',
 }
-MAX_LAP = 20000   # ennyi alatt egy darabban lapozunk (a mély lapozás a GBIF-nél lassú)
-SZALAK = 6        # párhuzamos lekérdezések
+MAX_LAP = 60000   # szeletméret (a keresési API legfeljebb 100 000-ig lapoz)
+SZALAK = 1        # egy szálon: a GBIF több párhuzamos kérésre 429-cel (túl sok kérés) válaszol
+SZUNET = 0.5      # s két kérés között
 NEV_IDOKORLAT = 75 * 60  # s; a fajnevek lekérése legfeljebb ennyi ideig tart
 LAP = 300
 
@@ -53,8 +54,11 @@ def get(url, params):
         try:
             r = s.get(url, params=params, timeout=60)
             if r.status_code == 200:
+                time.sleep(SZUNET)
                 return r.json()
-            print('  HTTP', r.status_code, r.text[:200], file=sys.stderr)
+            print('  HTTP', r.status_code, r.text[:60], file=sys.stderr, flush=True)
+            if r.status_code == 429:
+                time.sleep(60)
         except requests.RequestException as e:
             print('  hiba:', e, file=sys.stderr)
         time.sleep(5 * (proba + 1))
@@ -126,8 +130,10 @@ def main():
         w.writerow(MEZOK + KEP_MEZOK)
         # Az évszám nélküli rekordokra nincs szűrő: csak akkor kérjük le őket (a teljes téglalapból
         # kiválogatva), ha a teljes szám belefér egy lapozásba; különben kimaradnak (a meta.json jelzi).
+        # Az évszám nélküli rekordok kiválogatásához a teljes téglalapot újra végig kellene lapozni
+        # (a GBIF-nek ez sok kérés, 429-cel lassít), ezért kimaradnak; a meta.json jelzi a számukat.
         osszes = darab({})
-        lekerdezesek = reszek + ([{'year': None}] if ev_nelkul and osszes <= 100000 else [])
+        lekerdezesek = reszek
         def szelet(p):
             if p.get('year') is None:
                 return p, [r for r in lapoz({}) if not r.get('year')]
@@ -165,7 +171,7 @@ def main():
     json.dump({'letoltve': date.today().isoformat(), 'lekerdezes': ALAP, 'szeletek': reszek,
                'rekord_megyeben': bent, 'rekord_megyen_kivul': kint, 'fajok': len(fajok),
                'evszam_nelkuli_a_teglalapban': ev_nelkul,
-               'evszam_nelkuliek_letoltve': bool(ev_nelkul and osszes <= 100000),
+               'evszam_nelkuliek_letoltve': False,
                'adatkeszletek': len(adatk),
                'idezes': f'GBIF.org ({date.today().isoformat()}) GBIF Occurrence Search, '
                          'https://www.gbif.org/occurrence/search (a felhasznált adatkészletek: gbif_adatkeszletek.csv)'},

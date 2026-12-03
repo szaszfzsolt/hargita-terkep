@@ -15,7 +15,7 @@ GYOKER = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 E = os.path.join(GYOKER, 'adatok', 'kesz', 'elovilag')
 KI = os.path.join(E, 'gbif_fajnevek_hu.csv')
 IDOKORLAT = float(sys.argv[1]) * 60 if len(sys.argv) > 1 else 40 * 60
-SZALAK = 8
+SZALAK = 2   # a GBIF több párhuzamos kérésre 429-cel válaszol
 s = requests.Session()
 s.headers['User-Agent'] = 'hargita-terkep (https://github.com/szaszfzsolt/hargita-terkep)'
 
@@ -24,7 +24,12 @@ def nevek(k):
     for proba in range(3):
         try:
             r = s.get(f'{API}/species/{k}/vernacularNames', params={'limit': 200}, timeout=20)
+            if r.status_code == 429:
+                print('  HTTP 429, várok 60 s', file=sys.stderr, flush=True)
+                time.sleep(60)
+                continue
             if r.status_code == 200:
+                time.sleep(0.3)
                 v = r.json().get('results', [])
                 hu = [x['vernacularName'] for x in v if x.get('language') == 'hun']
                 ro = [x['vernacularName'] for x in v if x.get('language') == 'ron']
