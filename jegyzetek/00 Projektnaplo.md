@@ -179,3 +179,6 @@
 - 04:40 – Diáklétszám nézet (INS TEMPO SCL103D, községenként 1992–2025, változás térképen és községkártyán).
 - **Zsolt:** nézze át a magyar iskolaneveket és a közelítő helyű óvodákat; ha van romániai gépe, a `datagov` letöltéssel jöhetnek a hivatalos létszámok.
 - 2026-12-03 – v2.0: új téma, **🌿 Védett területek** (Natura 2000 ROSCI/ROSPA és hazai védettség a WDPA-ból, W02 EE-export). A megye 33,7%-a Natura 2000. Részletek: [[Webes terkep]]. **Zsolt:** nézze át a magyar neveket.
+
+## 2026-12-03
+- Három újabb látnivaló-kép: Nagy-Hagymás (jeffwarder, 2008, CC BY-SA 3.0, Panoramio), Madarasi-Hargita (Albertistvan, 2007, CC BY-SA 4.0), Parajdi sóbánya (Pasztilla aka Attila Terbócs, 2024, CC BY-SA 4.0). 16:9-re vágva; a Nagy-Hagymásnál a hegy kerül középre, kevés éggel (Zsolt Csomád-kéréséhez igazítva). Kép nélkül maradt: Lucs, Maros és Olt forrása, Borszék, Zetevárallya.
