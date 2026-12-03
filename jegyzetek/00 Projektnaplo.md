@@ -95,7 +95,7 @@
 - v2.2: „Csak a kiválasztott község” kapcsoló (Zsolt kérése): bekapcsolva a környék elsötétítve, kikapcsolva a megye teljes képe látszik, a község narancs körvonallal; a számok mindig a községre vonatkoznak.
 - v2.3: kapcsolható **beépített terület / épületek** (távolról ESA WorldCover beépített foltok, 14. nagyítástól VIDA Google–Microsoft épületkörvonalak) és **magyar településnevek** (264 falu, megyei nézetben a községközpontok; gena text csomag). Adat: `adatok/kesz/telepulesek/hargita_falvak.csv` – 48 bizonytalan magyar név ellenőrzésre vár. Ötletlistára: történeti faluhatárok.
 - v2.4: a gena szövegcsomag nem ismeri az ékezetes betűket (hiba: 'ü') → saját vonalas betűkészlet (Hershey futural, közkincs), az ékezeteket a program rajzolja; a nevek a látható területhez igazodnak.
-- Településnevek: Zsolt névlistája (`adatok/kesz/telepulesek/hargita_telepulesek_nevek.csv`) a hiteles forrás; összevonva a pontokkal (264 település, 63 név javult). App: v2.4 a frissített nevekkel.
+- Településnevek: a névlista (Varga E. Árpád gyűjtése alapján; `adatok/kesz/telepulesek/hargita_telepulesek_nevek.csv`) a hiteles forrás; összevonva a pontokkal (264 település, 63 név javult). App: v2.4 a frissített nevekkel.
 - 2026-11-06 15:52: v2.4 (986cfe7) működik: saját magyar nevek helyes ékezetekkel, Google-feliratok nélküli háttér. Apró: Homoródszentlászló és Ábránfalva felirata összeér.
 - 2026-11-06 16:03: **T02 közzétéve:** https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-erdovaltozas (forrás: `erdo_app_v2`, Cloud Project). Inkognitós teszt folyamatban.
 - Közzétett app inkognitóban betölt. Hiba: 14. nagyítás fölött a beépített réteg az egész községet narancsra festette → épületréteg maszkolása javítva (selfMask).
@@ -185,3 +185,5 @@
 - 2026-12-03 délután – Védett területek: „Mit véd?” a felugró ablakban (kiemelt fajok, teljes faj- és élőhelylista, rezervátumok típusa), forrás a megyei PATJ környezeti fejezete. **Zsolt:** nézze át a magyar fajneveket.
 - 2026-12-03 este – Iskolahálózat, hivatalos vizsgaeredmények: érettségi 2014–2026 és képességvizsga 2015–2026 (2017 nélkül) jelöltenként a data.gov.ro-ról (Zsolt Chrome-jából), iskolánként összesítve; a rangsorok most ebből készülnek, minden iskolával (eddig csak a BacPlus által közölt iskolák voltak benne). Az iskolalapon az évenkénti táblák is a hivatalos számokat mutatják; a felvételi átlag marad BacPlus.
 - 2026-12-03 este – Községlap 2. változat: népesség 1850–2021 (Varga E. Árpád, mind a 67 község), felekezeti kördiagram (2021, 1910), a bekapcsolt téma jelmagyarázata és adatai, QR-kód; a 2021-es számok és a témaszínek a nyomtatott térképen. Részletek: [[Webes terkep]].
+
+- 2026-12-03: a településnevek forrásmegjelölése javítva: nem Szász Ferenc Zsolt gyűjtése, hanem Varga E. Árpád helységadatai (kia.hu) alapján készült lista (térkép Források panel, községlap lábléce, réteg-attribúció, README, szkriptmegjegyzések).

@@ -2,7 +2,7 @@
 
 | Fájl | Mi van benne |
 |---|---|
-| `hargita_telepulesek_nevek.csv` | **Névlista** (Szász F. Zsolt gyűjtése, 2026-11-06): román és magyar név, rang (városközpont / községközpont / falu), közigazgatási egység. Ez a hiteles névforrás. |
+| `hargita_telepulesek_nevek.csv` | **Névlista** (2026-11-06; Varga E. Árpád gyűjtése alapján: *Hargita megye településeinek felekezeti adatai 1850–1992*, kia.hu; az 1992 utáni változásokat – új községek, átcsatolások, névváltozatok – Claude egészítette ki Wikipédia- és sajtóforrásokból): román és magyar név, rang (városközpont / községközpont / falu), közigazgatási egység. Ez a hiteles névforrás. |
 | `hargita_falvak.csv` | Összevont tábla a T02 app „Településnevek” rétegéhez: a névlista nevei + koordináták és népesség. 264 település. |
 
 - **Koordináták, népesség:** [baza-de-date-localitati-romania](https://github.com/catalin87/baza-de-date-localitati-romania) (public domain; Google Maps-koordináták). Fenyéd pontját kézzel javítottuk.

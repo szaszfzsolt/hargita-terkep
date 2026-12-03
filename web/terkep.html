@@ -592,7 +592,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
     <li><b>Domborzat:</b> Terrain Tiles, Mapzen Joerd (AWS Open Data; SRTM, Copernicus és más nyílt domborzati modellek).</li>
     <li><b>Turistatérkép:</b> © OpenTopoMap (CC BY-SA), térképadatok © OpenStreetMap közreműködők.</li>
     <li><b>Községhatárok:</b> geoBoundaries (CC BY 4.0), egyszerűsítve.</li>
-    <li><b>Településnevek:</b> Szász Ferenc Zsolt gyűjtése; koordináták és népesség: baza-de-date-localitati-romania (public domain).</li>
+    <li><b>Településnevek:</b> Varga E. Árpád gyűjtése alapján (Hargita megye településeinek felekezeti adatai, 1850–1992; kia.hu), az 1992 utáni közigazgatási változásokkal kiegészítve; koordináták és népesség: baza-de-date-localitati-romania (public domain).</li>
     <li><b>Védett területek:</b> UNEP-WCMC és IUCN, Protected Planet: World Database on Protected Areas (WDPA), <a href="https://www.protectedplanet.net" target="_blank" rel="noopener">protectedplanet.net</a>, az Earth Engine „WCMC/WDPA/current/polygons” adatkészletéből. Nem kereskedelmi célra szabadon használható.</li>
     <li><b>Térképmotor:</b> MapLibre GL JS (BSD), betűk: Noto Sans (OFL).</li>
   </ul>
@@ -661,7 +661,7 @@ var stilus = {
     valasztott:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
     meres:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
     meresJelolo:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
-    falvak:{type:'geojson',data:D.telepulesek,attribution:'Határok: geoBoundaries (CC BY 4.0) · Nevek: Szász F. Zs.'}
+    falvak:{type:'geojson',data:D.telepulesek,attribution:'Határok: geoBoundaries (CC BY 4.0) · Nevek: Varga E. Árpád nyomán'}
   },
   layers:[
     {id:'hatter',type:'background',paint:{'background-color':'#e9e4de'}},
@@ -1333,7 +1333,7 @@ function lapRajz(nev,p,tk){
   o+='<div class="tema">'+lapTema(nev,hoBe)+lapQR(nev)+'</div></div>';
   var tf={vag:tAll.vforr==='s2'?'Vágások: Copernicus Sentinel-2, saját számítás':'Erdővesztés: Hansen et al., UMD (CC BY 4.0)',inv:'Hőmérséklet: USGS/NASA Landsat 8–9, NASA MODIS',ho:'Hó: NASA MODIS MOD10A1/MYD10A1',
     nep:'Népesség: INS, 2011 és 2021',isk:'Iskolák: Edu.ro (SIIIR) és vizsgaeredmények',ved:'Védett területek: WDPA (UNEP-WCMC, IUCN), Natura 2000 Románia',ut:'Közlekedés: OpenStreetMap, TED-közbeszerzések'};
-  o+='<div class="lab" style="margin-top:2mm">Források: '+esc(ALAP_FORRAS[allapot.alap]())+' · Községhatárok: geoBoundaries (CC BY 4.0) · Településnevek: Szász Ferenc Zsolt gyűjtése · Népesség: INS (2011, 2021)'+(M?', Varga E. Árpád: Erdély etnikai és felekezeti statisztikája':'')+(tf[allapot.tema]&&allapot.tema!=='nep'?' · '+tf[allapot.tema]:'')+'<br>Készült a Hargita megye térképe oldalon: szaszfzsolt.github.io/hargita-terkep/terkep.html#'+esc(nev)+(GYANUS[nev]?' · (?) A határ forrásadata ennél a városnál bizonytalan.':'')+'</div>';
+  o+='<div class="lab" style="margin-top:2mm">Források: '+esc(ALAP_FORRAS[allapot.alap]())+' · Községhatárok: geoBoundaries (CC BY 4.0) · Településnevek: Varga E. Árpád gyűjtése alapján · Népesség: INS (2011, 2021)'+(M?', Varga E. Árpád: Erdély etnikai és felekezeti statisztikája':'')+(tf[allapot.tema]&&allapot.tema!=='nep'?' · '+tf[allapot.tema]:'')+'<br>Készült a Hargita megye térképe oldalon: szaszfzsolt.github.io/hargita-terkep/terkep.html#'+esc(nev)+(GYANUS[nev]?' · (?) A határ forrásadata ennél a városnál bizonytalan.':'')+'</div>';
   $('#lap').innerHTML=o;
   requestAnimationFrame(function(){ requestAnimationFrame(lapTemaIgazit); }); // a végleges elrendezés után mérjünk
   $('#lapAll').textContent='A lap elkészült. Nyomtatáskor válaszd: A4, álló, „Háttérgrafika” bekapcsolva.';

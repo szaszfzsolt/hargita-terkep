@@ -53,7 +53,7 @@ var magSav = dem.divide(100).floor().multiply(100).rename('mag');   // 100 m-es 
 // Települések: pontok és nevek (a T02 appból átvéve)
 // ---------------------------------------------------------------------
 // Falvak: [magyar név, szél., hossz., szint (2 = város, 1 = községközpont, 0 = falu), község]
-// Forrás: baza-de-date-localitati-romania (koordináták, public domain); magyar nevek: Szász F. Zsolt névlistája
+// Forrás: baza-de-date-localitati-romania (koordináták, public domain); magyar nevek: Varga E. Árpád gyűjtése alapján (kia.hu), frissítve
 // (adatok/kesz/telepulesek/hargita_telepulesek_nevek.csv) → összevonva: hargita_falvak.csv
 var FALVAK_ADAT = [
   ["Balánbánya", 46.65858, 25.80767, 2, "Balánbánya"],
