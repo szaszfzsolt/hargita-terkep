@@ -1787,7 +1787,7 @@ document.querySelectorAll('[data-nm]').forEach(function(b){ b.addEventListener('
 // ===== Iskolahálózat téma =====
 var ISK=null, iskAll={lsz:'Összesen',l0:2005,m:'halo',szint:{bol:1,ovo:1,ele:1,alt:1,lic:1,post:1,spec:1,fel:1},ev:null,sor:'atl'};
 var ISK_SZINT=[
-  ['bol','Bölcsőde','#f783ac','creșă, 0–3 év'],
+  ['bol','Bölcsőde','#f783ac','creșă, 0–3 év; halvány pont = új, még nem működő vagy épülő bölcsőde'],
   ['ovo','Óvoda','#ffa94d','grădiniță, 3–6 év'],
   ['ele','Elemi iskola','#8ce99a','școală primară, előkészítő–IV. osztály'],
   ['alt','Általános iskola','#2f9e44','școală gimnazială, előkészítő–VIII. osztály'],
@@ -1821,7 +1821,7 @@ function iskReteg(){
     'circle-radius':['interpolate',['linear'],['zoom'],8,['match',['get','sz'],'lic',6,'fel',7,'alt',4.2,3.2],13,['match',['get','sz'],'lic',10,'fel',12,'alt',8,6.5]],
     'circle-color':['match',['get','sz']].concat([].concat.apply([],ISK_SZINT.map(function(x){ return [x[0],x[2]]; }))).concat(['#adb5bd']),
     'circle-stroke-color':['case',['==',['get','h'],0],'#5c6b7a','#ffffff'],'circle-stroke-width':['case',['==',['get','h'],0],1,1.6],
-    'circle-opacity':['case',['==',['get','h'],0],0.8,0.95]}},'falu-pont');
+    'circle-opacity':['case',['>=',['coalesce',['get','all'],1],2],0.4,['==',['get','h'],0],0.8,0.95]}},'falu-pont');
   map.addLayer({id:'isk-nev',type:'symbol',source:'isk',minzoom:12.5,layout:{visibility:'none','text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':12,'text-offset':[0,1],'text-anchor':'top','text-max-width':12,'text-optional':true,'symbol-sort-key':['match',['get','sz'],'fel',0,'lic',1,'alt',2,3]},
     paint:{'text-color':'#fff','text-halo-color':'#0d1824','text-halo-width':1.4}});
 }
@@ -1909,7 +1909,8 @@ function iskHtml(p){
   if (p.cim) o+='<div class="meta">📍 '+esc(p.cim)+'</div>';
   if (p.uj) o+='<div class="meta">A 2021-es hivatalos listában nem szerepelt ezen a néven (új vagy átnevezett intézmény).</div>';
   if (p.megj) o+='<div style="margin:4px 0">'+esc(p.megj)+'</div>';
-  if (p.hallg) o+='<div>Hallgatók: '+p.hallg.map(function(x){ return '<b>'+szam(x[1])+'</b> ('+x[0]+'/'+String(x[0]+1).slice(2)+')'; }).join(', ')+'</div>';
+  if (p.fh) o+='<div>Férőhely: <b>'+p.fh+'</b></div>';
+  if (p.hallg) o+='<div>'+(p.sz==='bol'?'Beíratott gyerekek a községben (INS TEMPO): ':'Hallgatók: ')+p.hallg.map(function(x){ return '<b>'+szam(x[1])+'</b> ('+x[0]+(p.sz==='bol'?'':'/'+String(x[0]+1).slice(2))+')'; }).join(', ')+'</div>';
   if (p.bac) o+='<div style="font-weight:600;margin-top:6px">🎓 Érettségi és felvételi</div>'+iskTablaBac(p);
   if (p.spec) o+='<div class="meta">Felvételi '+(p.bac?p.bac[p.bac.length-1][0]:'')+', szakonként (utolsó felvett átlaga, felvettek): '+p.spec.map(function(x){ return esc(x[0])+': '+szamT(x[1])+' ('+x[2]+')'; }).join('; ')+'</div>';
   if (p.en) o+='<div style="font-weight:600;margin-top:6px">📝 Képességvizsga (VIII. osztály)</div>'+iskTablaEn(p);

@@ -386,6 +386,47 @@ for _f in FALVAK:
     _f["kozseg_hu"] = KOZSEG_JAV.get(_f["kozseg_hu"], _f["kozseg_hu"])
 
 
+# ---------------------------------------------------------------- kézi lista: bölcsődék (2026. december)
+# all: 1 = működik, 2 = átadva, de még nem fogad gyereket, 3 = épül
+# gy: beíratott gyerekek az INS TEMPO SCL103D szerint (a községben, évenként) – a builder tölti ki
+BOLCSODE = [
+    {"t": "Csíkszereda", "n": "Csíkszeredai Városi Bölcsőde", "r": "Creșe Miercurea-Ciuc", "all": 1,
+     "cim": "Vár tér 1. / Mihail Sadoveanu u. 1.", "megj": "Önálló, az önkormányzathoz tartozó intézmény (a Micimackó Napközi Otthonhoz csatolását a minisztérium nem hagyta jóvá); 2026-ban május végén volt a beiratkozás.",
+     "forras": "https://hargitanepe.ro/cimke/bolcsode"},
+    {"t": "Gyergyószentmiklós", "n": "Gyergyószentmiklósi bölcsőde", "r": "Creșa Gheorgheni", "all": 1,
+     "megj": "Működő bölcsőde a városban (INS TEMPO szerint 2014 óta folyamatosan 40–53 gyerek).", "forras": ""},
+    {"t": "Székelyudvarhely", "n": "Székelyudvarhelyi bölcsőde", "r": "Creșa Odorheiu Secuiesc", "all": 1,
+     "megj": "Működő bölcsőde a városban (INS TEMPO szerint 58–81 gyerek évente). A városnak a „Sfânta Ana” programban egy új bölcsődét is jóváhagytak.",
+     "forras": "https://economedia.ro/?p=130628"},
+    {"t": "Székelykeresztúr", "n": "Székelykeresztúri bölcsőde", "r": "Creșa Cristuru Secuiesc", "all": 1,
+     "megj": "Működő bölcsőde (INS TEMPO szerint 56–85 gyerek évente). Mellette épül egy új, 40 férőhelyes bölcsőde is.", "forras": ""},
+    {"t": "Székelykeresztúr", "n": "Székelykeresztúr, új bölcsőde (épül)", "r": "Creșă nouă Cristuru Secuiesc", "all": 3, "fh": 40,
+     "megj": "2026 őszén a belső munkák kezdődtek; a polgármester szerint 2027 elején adhatják át.", "forras": "https://hargitanepe.ro/cimke/bolcsode"},
+    {"t": "Gyergyóremete", "n": "Gyergyóremetei bölcsőde", "r": "Creșa Remetea", "all": 1,
+     "megj": "2022 óta működik (20–27 gyerek).", "forras": ""},
+    {"t": "Madéfalva", "n": "Madéfalvi bölcsőde", "r": "Creșa Siculeni", "all": 1,
+     "megj": "2022 óta működik (kb. 20 gyerek).", "forras": ""},
+    {"t": "Balánbánya", "n": "Balánbányai magyar óvoda és bölcsőde", "r": "", "all": 1,
+     "megj": "2019-ben adták át, magyar állami támogatással; a bölcsőde és a kétcsoportos óvoda együtt 36 gyereket lát el.",
+     "forras": "https://www.origo.hu/nagyvilag/2019/11/magyar-allami-tamogatassal-epult-ovodakat-adtak-at-vasarnap-szekelyfoldon"},
+    {"t": "Korond", "n": "Korondi bölcsőde (új)", "r": "Creșa Corund", "all": 2, "fh": 40,
+     "megj": "Új bölcsőde az országos bölcsődeépítési programból, 2026 márciusában adták át.", "forras": "https://hargitanepe.ro/cimke/bolcsode"},
+    {"t": "Csíkbánkfalva", "n": "Csíkbánkfalvi bölcsőde (új)", "r": "Creșa Bancu, comuna Ciucsângeorgiu", "all": 1, "fh": 40,
+     "megj": "PNRR-ből épült, 2026. július 23-án adták át; a tanfelügyelőség tartalék állásaival elindult.", "forras": "https://hargitanepe.ro/hirek/hargita-megye/bolcsodeket-avattak-csikbankfalvan-es-simenfalvan-2026-07-24"},
+    {"t": "Siménfalva", "n": "Siménfalvi bölcsőde (új)", "r": "Creșa Șimonești", "all": 2, "fh": 40,
+     "megj": "2026. július 23-án adták át, de 2026 szeptemberében üres volt: a kormány nem hagyta jóvá a működéshez szükséges állásokat.", "forras": "https://hargitanepe.ro/cimke/bolcsode"},
+    {"t": "Parajd", "n": "Parajdi bölcsőde (új)", "r": "Creșa Praid", "all": 2, "fh": 40,
+     "megj": "2026. július végén adták át a Bányakertben (konyhával, mosodával, 18 munkahellyel), de 2026 szeptemberében még nem indult: hiányoztak a jóváhagyott állások.", "forras": "https://www.hargitanepe.ro/hirek/kiemelt/beerett-hat-ev-munkaja"},
+    {"t": "Szentlélek", "n": "Székelyszentléleki bölcsőde (új)", "r": "Creșa Bisericani, comuna Lupeni", "all": 2, "fh": 70,
+     "megj": "Hétcsoportos, 70 férőhelyes; 2025 novemberében avatták, Hargita megyében az első a CNI-programból. 2026 szeptemberében indulásra készen állt.", "forras": "https://szekelyhon.ro/aktualis/hetcsoportos-bolcsodet-avattak-szekelyszentleleken"},
+    {"t": "Csíkszentsimon", "n": "Csíkszentsimoni bölcsőde (épül)", "r": "Creșa Sânsimion", "all": 3,
+     "megj": "2026 augusztusában 95%-ban kész volt; az önkormányzat 120 napot kapott a befejezésre.", "forras": "https://hargitanepe.ro/cimke/bolcsode"},
+    {"t": "Kápolnásfalu", "n": "Kápolnásfalusi bölcsőde (épül)", "r": "Creșa Căpâlnița", "all": 3,
+     "megj": "2026 novemberében került tető alá.", "forras": "https://hargitanepe.ro/cimke/bolcsode"},
+]
+BOL_ALL = {1: "működik", 2: "átadva, de még nem fogad gyereket", 3: "épül"}
+
+
 def legkozelebbi_falu(lon, lat):
     return min(FALVAK, key=lambda f: tav_km(lon, lat, float(f["lon"]), float(f["lat"])))
 
@@ -453,7 +494,27 @@ def epit():
         if b.get("en"):
             p["en"] = [[ev] + [kerekit(x) for x in v] for ev, v in sorted(b["en"].items())]
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(b["lon"], 5), round(b["lat"], 5)]}, "properties": p})
-    # bölcsődék: OSM (a CJSU-lista nem tartalmazza őket)
+    # bölcsődék: kézi lista (hírek, önkormányzati oldalak, INS TEMPO) + OSM
+    falu_nev = {f["nev_hu"]: f for f in FALVAK}
+    tempo_bol = tempo_bolcsode()
+    db_falu = {}
+    for b in BOLCSODE:
+        f = falu_nev[b["t"]]
+        j = db_falu.get(b["t"], 0)
+        db_falu[b["t"]] = j + 1
+        lon = round(float(f["lon"]) - 0.0018 + 0.0012 * j, 5)
+        lat = round(float(f["lat"]) - 0.0012 - 0.0008 * j, 5)
+        p = {"i": len(feats), "n": b["n"], "r": b["r"], "sz": "bol", "st": "", "t": b["t"], "k": f["kozseg_hu"], "h": 0,
+             "all": b["all"], "megj": BOL_ALL[b["all"]][:1].upper() + BOL_ALL[b["all"]][1:] + ". " + b["megj"]}
+        if b.get("cim"):
+            p["cim"] = b["cim"]
+        if b.get("fh"):
+            p["fh"] = b["fh"]
+        if b.get("forras"):
+            p["forras"] = b["forras"]
+        if b["all"] == 1 and f["kozseg_hu"] in tempo_bol and "(új)" not in b["n"]:
+            p["hallg"] = tempo_bol[f["kozseg_hu"]]
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]}, "properties": p})
     for o in osm:
         if o["tip"] == "bol":
             f = legkozelebbi_falu(o["lon"], o["lat"])
@@ -530,6 +591,23 @@ def tempo_szint(x):
         if re.search(m, n):
             return h, e
     return None, 9
+
+
+def tempo_bolcsode():
+    """község -> [[év, beíratott bölcsődések]] (INS TEMPO SCL103D, 'Copii inscrisi in crese')."""
+    fn = glob.glob(os.path.join(BE, "tempo", "SCL103D_*.csv"))
+    if not fn:
+        return {}
+    uat = {norm(f["kozseg_ro"]): f["kozseg_hu"] for f in FALVAK}
+    ki = {}
+    for r in list(csv.reader(open(fn[0], encoding="utf-8-sig")))[1:]:
+        if len(r) < 6 or "crese" not in norm(r[0]):
+            continue
+        loc = re.sub(r"^(municipiul|orasul|oras|comuna) ", "", norm(re.sub(r"^\s*\d+\s*", "", r[2])))
+        k = uat.get(loc)
+        if k:
+            ki.setdefault(k, []).append([int(re.sub(r"\D", "", r[3])), int(float(r[5]))])
+    return {k: sorted(v) for k, v in ki.items()}
 
 
 def tempo_adat():
