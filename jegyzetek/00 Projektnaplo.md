@@ -176,4 +176,5 @@
 ## 2026-12-03 éjjel – Iskolahálózat téma (v1.9)
 - Új téma: **🏫 Iskolahálózat**: a megye 423 oktatási egysége szintenként, megyei érettségi- (2018–2026) és képességvizsga-rangsor (2021–2026), iskolánkénti idősorok, egyetemek. Részletek: [[Webes terkep]].
 - Adatgyűjtés a műhelyben (`eszkozok/iskolak/letolt_iskolak.py`, két GitHub Actions-sor). Tanulság: a data.gov.ro és a *.edu.ro oldalak a GitHub-gépről nem érhetők el; a BacPlus, az OSM és a megyei/önkormányzati oldalak igen.
+- 04:40 – Diáklétszám nézet (INS TEMPO SCL103D, községenként 1992–2025, változás térképen és községkártyán).
 - **Zsolt:** nézze át a magyar iskolaneveket és a közelítő helyű óvodákat; ha van romániai gépe, a `datagov` letöltéssel jöhetnek a hivatalos létszámok.

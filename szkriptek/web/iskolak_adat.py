@@ -379,6 +379,13 @@ FELSO = [
 ]
 
 
+# a falulista néhány községnevét a térkép községhatár-fájlja másképp írja (lásd Webes terkep.md)
+KOZSEG_JAV = {"Oklánd": "Homoródoklánd", "Tusnád": "Csíktusnád", "Karcfalva": "Csíkkarcfalva",
+              "Galambfalva / Nagygalambfalva": "Galambfalva"}
+for _f in FALVAK:
+    _f["kozseg_hu"] = KOZSEG_JAV.get(_f["kozseg_hu"], _f["kozseg_hu"])
+
+
 def legkozelebbi_falu(lon, lat):
     return min(FALVAK, key=lambda f: tav_km(lon, lat, float(f["lon"]), float(f["lat"])))
 
@@ -501,8 +508,82 @@ def epit():
     print("kész:", KI, os.path.getsize(KI) // 1024, "KB")
 
 
+TEMPO_SZINT = [  # (minta a normalizált címkére, magyar név, elsőbbség: kisebb = jobb)
+    (r"^total$", "Összesen", 0),
+    (r"crese", "Bölcsőde", 0),
+    (r"gradinite", "Óvoda", 0),
+    (r"primar inclusiv", "Elemi (I–IV.)", 0), (r"invatamantul primar$", "Elemi (I–IV.)", 1),
+    (r"gimnazial inclusiv", "Általános (V–VIII.)", 0), (r"invatamantul gimnazial$", "Általános (V–VIII.)", 1),
+    (r"liceal$", "Líceum", 0),
+    (r"profesional$", "Szakiskola", 0),
+    (r"postliceal", "Posztliceális", 0),
+    (r"cursanti inscrisi in invatamantul universitar licenta", "Egyetem", 0),
+]
+TEMPO_SORREND = ["Összesen", "Bölcsőde", "Óvoda", "Elemi (I–IV.)", "Általános (V–VIII.)", "Líceum", "Szakiskola", "Posztliceális", "Egyetem"]
+
+
+def tempo_szint(x):
+    n = norm(x)
+    if "special primar" in n or "special gimnazial" in n or "primar si gimnazial" in n:
+        return None, 9
+    for m, h, e in TEMPO_SZINT:
+        if re.search(m, n):
+            return h, e
+    return None, 9
+
+
 def tempo_adat():
-    return None
+    """INS TEMPO SCL103D: tanulólétszám szintenként, községenként (UAT), évenként."""
+    fn = glob.glob(os.path.join(BE, "tempo", "SCL103D_*.csv"))
+    if not fn:
+        return None
+    rows = list(csv.reader(open(fn[0], encoding="utf-8-sig")))
+    if len(rows) < 2:
+        return None
+    fej = [norm(x) for x in rows[0]]
+    iszint = next(i for i, x in enumerate(fej) if x.startswith("niveluri"))
+    iloc = next(i for i, x in enumerate(fej) if x.startswith("localitati"))
+    iev = next(i for i, x in enumerate(fej) if x.startswith("ani"))
+    uat = {}
+    for f in FALVAK:
+        uat[norm(f["kozseg_ro"])] = f["kozseg_hu"]
+    adat, evek = {}, set()
+    for r in rows[1:]:
+        if len(r) <= max(iszint, iloc, iev):
+            continue
+        h, elso = tempo_szint(r[iszint])
+        if not h:
+            continue
+        loc = norm(re.sub(r"^\s*\d+\s*", "", r[iloc]))
+        loc = re.sub(r"^(municipiul|orasul|oras|comuna) ", "", loc)
+        k = uat.get(loc) or next((v for kk, v in uat.items() if kk.replace(" ", "") == loc.replace(" ", "")), None)
+        if not k:
+            continue
+        ev = int(re.sub(r"\D", "", r[iev]))
+        try:
+            v = int(float(r[-1]))
+        except ValueError:
+            continue
+        evek.add(ev)
+        d = adat.setdefault(k, {}).setdefault(h, {})
+        if ev not in d or elso < d[ev][1]:
+            d[ev] = (v, elso)
+    if not adat:
+        return None
+    evek = sorted(evek)
+    sorrend = TEMPO_SORREND
+    kozseg, megye = {}, {}
+    for k, d in adat.items():
+        szint = {h: [d[h][e][0] if e in d[h] else None for e in evek] for h in sorrend if h in d and any(x[0] for x in d[h].values())}
+        kozseg[k] = {"evek": evek, "szint": szint}
+        for h, l in szint.items():
+            m = megye.setdefault(h, [None] * len(evek))
+            for j, v in enumerate(l):
+                if v is not None:
+                    m[j] = (m[j] or 0) + v
+    print("TEMPO: ", len(kozseg), "község,", evek[0], "–", evek[-1])
+    megye = {h: megye[h] for h in TEMPO_SORREND if h in megye}
+    return kozseg, {"evek": evek, "szint": megye}
 
 
 if __name__ == "__main__":
