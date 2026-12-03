@@ -107,6 +107,31 @@ h2:first-child{margin-top:4px}
 .nepsav{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;font-size:13px;align-items:center;margin-top:6px}
 .nepsav .s{height:12px;border-radius:3px;min-width:2px}
 .nepsav .s.neg{background:#d6604d}.nepsav .s.poz{background:#4393c3}
+#iskPanel[hidden],#iIsk[hidden]{display:none}
+.iskszint{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.iskszint[hidden]{display:none}
+.iskszint button{font:inherit;font-size:13px;min-height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:17px;cursor:pointer;padding:2px 10px 2px 6px;opacity:.55}
+.iskszint button[aria-pressed=true]{opacity:1;border-color:var(--ink);font-weight:600}
+.iskszint i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px #0004}
+.iskvalaszt{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;margin:4px 0 8px;font-size:14px}
+.iskvalaszt:empty{display:none}
+.iskvalaszt select{font:inherit;font-size:14px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:2px 6px}
+.isklista{list-style:none;margin:4px 0 8px;padding:0;max-height:42vh;overflow:auto;border-top:1px solid var(--line)}
+.isklista li{display:grid;grid-template-columns:28px 1fr auto;gap:6px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px;line-height:1.25}
+.isklista li:hover{background:light-dark(#eef4fb,#1d2b3a)}
+.isklista li b.h{font-size:15px;text-align:right}
+.isklista li small{color:var(--mut);display:block}
+.isklista li .e{text-align:right;white-space:nowrap}
+.isktab{border-collapse:collapse;font-size:12.5px;margin:4px 0;width:100%}
+.isktab th,.isktab td{padding:2px 4px;text-align:right;border-bottom:1px solid var(--line)}
+.isktab th:first-child,.isktab td:first-child{text-align:left}
+.isktab th{color:var(--mut);font-weight:600}
+#iIsk{margin:4px 0 10px;padding:8px 10px;border-radius:8px;background:light-dark(#eef7f0,#1d2e24);font-size:14px}
+#iIsk h4{margin:8px 0 3px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+#iIsk h4:first-child{margin-top:0}
+#iIsk .lst{max-height:38vh;overflow:auto}
+#iIsk .lst button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:4px 2px;cursor:pointer}
+#iIsk .lst button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 #iNepK{margin:4px 0 10px;padding:8px 10px;border-radius:8px;background:light-dark(#f3eefa,#28203a);font-size:14px}
 #iNepK h4{margin:8px 0 3px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 #iNepK h4:first-child{margin-top:0}
@@ -326,6 +351,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
         <div id="iHo" hidden></div>
         <div id="iVag" hidden></div>
         <div id="iNepK" hidden></div>
+        <div id="iIsk" hidden></div>
         <div style="font-size:14px;color:var(--mut);margin-bottom:6px" id="iFalvakCim"></div>
         <div class="falvak" id="iFalvak"></div>
         <button id="bNyomtat">🖨 Nyomtatható községlap (A4)</button>
@@ -340,6 +366,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
         <button data-tema="inv" aria-pressed="false">🌡 Hőkép, inverzió</button>
         <button data-tema="ut" aria-pressed="false">🚦 Közlekedés</button>
         <button data-tema="nep" aria-pressed="false">👥 Népesség</button>
+        <button data-tema="isk" aria-pressed="false">🏫 Iskolahálózat</button>
       </div>
       <div id="hoPanel" hidden>
         <div class="szeg" role="group" aria-label="Mit mutasson">
@@ -402,6 +429,20 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
         <p class="hint" id="utSzoveg"></p>
         <div id="utLista"></div>
         <p class="hint">Kattints egy útra, vasútvonalra, állomásra, repülőtérre vagy kiemelt szakaszra: mikor mi történt rajta, forrásokkal. Útjavítások: csak a nagyobb, nyilvánosan meghirdetett munkák (TED-közbeszerzések és a megyei tanács hírei, 2020–2026), a kátyúzás nem. Pályamunkák: a CFR hálózati dokumentuma (2024–2027), benne a tervezettek is. Utak, vasút: © OpenStreetMap-közreműködők; repülőterek: OurAirports.</p>
+      </div>
+
+      <div id="iskPanel" hidden>
+        <div class="nepmut" role="group" aria-label="Mit mutasson">
+          <button data-im="halo" aria-pressed="true">🏫 Intézmények</button>
+          <button data-im="bac" aria-pressed="false">🏆 Rangsor: érettségi</button>
+          <button data-im="en" aria-pressed="false">📝 Rangsor: képességvizsga</button>
+          <button data-im="letsz" aria-pressed="false" id="iskLetszGomb" hidden>📈 Diáklétszám</button>
+        </div>
+        <div class="iskszint" id="iskSzint" role="group" aria-label="Szintek"></div>
+        <div class="iskvalaszt" id="iskValaszt"></div>
+        <p class="hint" id="iskSzoveg" style="color:var(--ink);font-size:14px"></p>
+        <div id="iskExtra"></div>
+        <p class="hint" id="iskForras"></p>
       </div>
 
       <h2>Alaptérkép</h2>
@@ -670,6 +711,7 @@ function valaszt(nev, repul, faluNev){
   if (typeof hoInfo==='function') hoInfo();
   if (typeof vagInfo==='function') vagInfo();
   if (typeof nepInfo==='function') nepInfo();
+  if (typeof iskInfo==='function') iskInfo();
   try { history.replaceState(null,'','#'+encodeURIComponent(nev)); } catch(e){}
   if (repul!==false) map.fitBounds(bbox(f.geometry),{padding:panelPadding(),maxZoom:13,pitch:allapot.d3?55:0,duration:1400});
   if (faluNev) { var x=fl.filter(function(z){ return z.properties.n===faluNev; })[0]; if (x) setTimeout(function(){ faluMutat(x); },1500); }
@@ -681,6 +723,7 @@ function megyeVissza(){
   map.setFilter('nevek-valasztott',['==',['get','n'],'—']);
   $('#info').classList.remove('lat');
   if (typeof nepInfo==='function') nepInfo();
+  if (typeof iskInfo==='function') iskInfo();
   try { history.replaceState(null,'',location.pathname+location.search); } catch(e){}
   map.fitBounds(MEGYE_BB,{padding:panelPadding(),pitch:allapot.d3?45:0,duration:1200});
 }
@@ -836,6 +879,7 @@ map.on('click',function(e){
   var pad=8, box=[[e.point.x-pad,e.point.y-pad],[e.point.x+pad,e.point.y+pad]];
   if (utPontKattint(box)) return;
   if (allapot.tema==='nep' && NEP && nepFaluKattint(box)) return;
+  if (allapot.tema==='isk' && ISK && iskKattint(box)) return;
   var f=map.queryRenderedFeatures(box,{layers:['falu-pont','nevek-falu','nevek-valasztott','nevek-kiemelt']});
   if (f.length){ faluPopup({geometry:f[0].geometry,properties:f[0].properties}); return; }
   if (fnBe && map.getLayer('fn-hely')) {
@@ -1740,11 +1784,173 @@ function nepFaluKattint(box){
 function nepKattint(box){ return false; }
 document.querySelectorAll('[data-nm]').forEach(function(b){ b.addEventListener('click',function(){ nepAll.m=b.dataset.nm; utPopup.remove(); nepFrissit(); }); });
 
+// ===== Iskolahálózat téma =====
+var ISK=null, iskAll={m:'halo',szint:{bol:1,ovo:1,ele:1,alt:1,lic:1,post:1,spec:1,fel:1},ev:null,sor:'atl'};
+var ISK_SZINT=[
+  ['bol','Bölcsőde','#f783ac','creșă, 0–3 év'],
+  ['ovo','Óvoda','#ffa94d','grădiniță, 3–6 év'],
+  ['ele','Elemi iskola','#8ce99a','școală primară, előkészítő–IV. osztály'],
+  ['alt','Általános iskola','#2f9e44','școală gimnazială, előkészítő–VIII. osztály'],
+  ['lic','Líceum, kollégium','#339af0','liceu / colegiu, IX–XII. osztály; a szakközépiskolák (liceu tehnologic) szakiskolai (profesional) osztályokat is indítanak'],
+  ['post','Posztliceális iskola','#845ef7','școală postliceală, érettségi utáni szakképzés'],
+  ['spec','Speciális nevelés','#fcc419','centru școlar pentru educație incluzivă'],
+  ['fel','Egyetem, kihelyezett kar','#e8590c','felsőoktatás']
+];
+var ISK_SZIN={}, ISK_NEV={}; ISK_SZINT.forEach(function(x){ ISK_SZIN[x[0]]=x[2]; ISK_NEV[x[0]]=x[1]; });
+var ISK_HELY=['közelítő hely (a település pontja mellett)','pontos hely','valószínű hely (a település egyetlen ilyen épülete az OpenStreetMapen)'];
+function iskBetolt(kesz){ scriptBetolt('adat/iskolak.js','HARGITA_ISK',function(){ ISK=window.HARGITA_ISK; iskElokeszit(); kesz(); }); }
+function iskElokeszit(){
+  if (ISK._kesz) return; ISK._kesz=true;
+  ISK.f=ISK.egysegek.features.map(function(f){ return f.properties; });
+  ISK.evek={bac:Object.keys(ISK.rang.bac).map(Number).sort(),en:Object.keys(ISK.rang.en).map(Number).sort()};
+  if (ISK.kozseg) $('#iskLetszGomb').hidden=false;
+  var c=$('#iskSzint'); c.innerHTML='';
+  ISK_SZINT.forEach(function(x){
+    var db=ISK.f.filter(function(p){ return p.sz===x[0]; }).length; if (!db) return;
+    var b=document.createElement('button'); b.type='button'; b.dataset.isz=x[0]; b.title=x[3];
+    b.innerHTML='<i style="background:'+x[2]+'"></i>'+x[1]+' <small>('+db+')</small>';
+    b.addEventListener('click',function(){ iskAll.szint[x[0]]=!iskAll.szint[x[0]]; iskFrissit(); });
+    c.appendChild(b);
+  });
+}
+function iskReteg(){
+  if (map.getSource('isk')) return;
+  map.addSource('isk',{type:'geojson',data:ISK.egysegek,attribution:'Iskolák: ISJ/CJSU Hargita (2021), BacPlus (Oktatási Minisztérium adatai), © OpenStreetMap'});
+  map.addLayer({id:'isk-pont',type:'circle',source:'isk',layout:{visibility:'none'},paint:{
+    'circle-radius':['interpolate',['linear'],['zoom'],8,['match',['get','sz'],'lic',4.5,'fel',6,'alt',3.2,2.4],13,['match',['get','sz'],'lic',10,'fel',12,'alt',8,6.5]],
+    'circle-color':['match',['get','sz']].concat([].concat.apply([],ISK_SZINT.map(function(x){ return [x[0],x[2]]; }))).concat(['#adb5bd']),
+    'circle-stroke-color':['case',['==',['get','h'],0],'#5c6b7a','#ffffff'],'circle-stroke-width':['case',['==',['get','h'],0],1,1.6],
+    'circle-opacity':['case',['==',['get','h'],0],0.8,0.95]}},'falu-pont');
+  map.addLayer({id:'isk-nev',type:'symbol',source:'isk',minzoom:12.5,layout:{visibility:'none','text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':12,'text-offset':[0,1],'text-anchor':'top','text-max-width':12,'text-optional':true,'symbol-sort-key':['match',['get','sz'],'fel',0,'lic',1,'alt',2,3]},
+    paint:{'text-color':'#fff','text-halo-color':'#0d1824','text-halo-width':1.4}});
+}
+function iskSzintSzuro(){
+  var be=Object.keys(iskAll.szint).filter(function(k){ return iskAll.szint[k]; });
+  return ['any',['in',['get','sz'],['literal',be]],['in',['coalesce',['get','sz2'],'–'],['literal',be]]];
+}
+function iskRangKulcs(){ return iskAll.m==='bac'?'bac':'en'; }
+function iskRangLista(){
+  var k=iskRangKulcs(), ev=iskAll.ev, l=(ISK.rang[k][ev]||[]).slice();
+  if (k==='bac' && iskAll.sor==='prom') l.sort(function(a,b){ return (b[2]||0)-(a[2]||0) || b[1]-a[1]; });
+  return l;
+}
+function iskFrissit(){
+  var be=allapot.tema==='isk' && ISK;
+  if (!map.getLayer('isk-pont')) { iskInfo(); return; }
+  ['isk-pont','isk-nev'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be?'visible':'none'); });
+  document.querySelectorAll('[data-im]').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.im===iskAll.m); });
+  document.querySelectorAll('[data-isz]').forEach(function(b){ b.setAttribute('aria-pressed',!!iskAll.szint[b.dataset.isz]); });
+  if (!be) { iskInfo(); return; }
+  var m=iskAll.m, sz='', ex='', va='';
+  $('#iskSzint').hidden = (m==='bac'||m==='en');
+  if (m==='halo' || m==='letsz') {
+    map.setFilter('isk-pont',iskSzintSzuro()); map.setFilter('isk-nev',iskSzintSzuro());
+    map.setPaintProperty('isk-pont','circle-color',['match',['get','sz']].concat([].concat.apply([],ISK_SZINT.map(function(x){ return [x[0],x[2]]; }))).concat(['#adb5bd']));
+    map.setPaintProperty('isk-pont','circle-radius',['interpolate',['linear'],['zoom'],8,['match',['get','sz'],'lic',4.5,'fel',6,'alt',3.2,2.4],13,['match',['get','sz'],'lic',10,'fel',12,'alt',8,6.5]]);
+    var db={}; ISK.f.forEach(function(p){ db[p.sz]=(db[p.sz]||0)+1; });
+    var pj=ISK.f.filter(function(p){ return p.st==='PJ'; }).length, ar=ISK.f.filter(function(p){ return p.st==='AR'; }).length;
+    sz='A megye közoktatási hálózata: '+pj+' önálló intézmény (saját igazgatóval, jogi személy) és hozzájuk tartozó '+ar+' tagintézmény, összesen '+szam(pj+ar)+' egység: '+szam(db.ovo||0)+' óvoda, '+szam(db.ele||0)+' elemi iskola, '+szam(db.alt||0)+' általános iskola, '+szam(db.lic||0)+' líceum és kollégium. Kattints egy pontra! Fehér keretes pont = pontos hely; szürke keretes, halványabb = csak a település ismert.';
+    ex='<div class="nepkat">'+ISK_SZINT.map(function(x){ return '<span title="'+esc(x[3])+'"><i style="background:'+x[2]+';border-radius:50%"></i>'+x[1]+'</span>'; }).join('')+'</div>';
+    if (m==='letsz') ex+=iskLetszMegye();
+  } else {
+    var k=iskRangKulcs(), evek=ISK.evek[k];
+    if (!iskAll.ev || evek.indexOf(iskAll.ev)<0) iskAll.ev=evek[evek.length-1];
+    var lista=iskRangLista(), rangOf={}; lista.forEach(function(x,j){ rangOf[x[0]]=j+1; });
+    var ids=lista.map(function(x){ return x[0]; });
+    map.setFilter('isk-pont',['in',['get','i'],['literal',ids]]); map.setFilter('isk-nev',['in',['get','i'],['literal',ids]]);
+    var ertek={}; lista.forEach(function(x){ ertek[x[0]]= (k==='bac'&&iskAll.sor==='prom')?x[2]:x[1]; });
+    var st= (k==='bac'&&iskAll.sor==='prom') ? [0,'#c92a2a',50,'#f08c00',75,'#fcc419',90,'#69db7c',100,'#2b8a3e'] : [4.5,'#c92a2a',5.5,'#f08c00',6.5,'#fcc419',7.5,'#69db7c',8.5,'#2b8a3e'];
+    var expr=['match',['get','i']]; lista.forEach(function(x){ expr.push(x[0],ertek[x[0]]==null?0:ertek[x[0]]); }); expr.push(0);
+    map.setPaintProperty('isk-pont','circle-color',['interpolate',['linear'],expr].concat(st));
+    var rexpr=['match',['get','i']]; lista.forEach(function(x){ rexpr.push(x[0],x[k==='bac'?3:2]||10); }); rexpr.push(10);
+    map.setPaintProperty('isk-pont','circle-radius',['interpolate',['linear'],['zoom'],8,['interpolate',['linear'],['sqrt',rexpr],2,3,14,9],13,['interpolate',['linear'],['sqrt',rexpr],2,8,14,22]]);
+    va='<label>Év: <select id="iskEv">'+evek.slice().reverse().map(function(e){ return '<option'+(e===iskAll.ev?' selected':'')+'>'+e+'</option>'; }).join('')+'</select></label>';
+    if (k==='bac') va+='<label>Sorrend: <select id="iskSor"><option value="atl"'+(iskAll.sor==='atl'?' selected':'')+'>érettségi átlag</option><option value="prom"'+(iskAll.sor==='prom'?' selected':'')+'>átmenési arány</option></select></label>';
+    sz = k==='bac'
+      ? 'A megye líceumai a '+iskAll.ev+'. évi nyári érettségi alapján ('+lista.length+' iskola, legalább 5 vizsgázó). Átlag: a vizsgázók érettségi átlaga; átmenési arány: hány százalékuk tett sikeres érettséget. A pont színe az eredmény, mérete a vizsgázók száma.'
+      : 'A '+iskAll.ev+'. évi képességvizsga (Evaluare Națională, VIII. osztály) iskolai átlaga ('+lista.length+' iskola). A pont mérete a végzős nyolcadikosok száma. Csak a BacPlus által közölt iskolák (megyénként a legjobb 50 évente, és amelyeknek saját oldala van).';
+    ex='<div class="hojm"><div class="sav" style="background:linear-gradient(90deg,'+st.filter(function(x,j){ return j%2; }).join(',')+')"></div><div class="sk"><span>'+st[0]+(iskAll.sor==='prom'&&k==='bac'?'%':'')+'</span><span>'+st[4]+(iskAll.sor==='prom'&&k==='bac'?'%':'')+'</span><span>'+st[8]+(iskAll.sor==='prom'&&k==='bac'?'%':'')+'</span></div></div>';
+    ex+='<ol class="isklista">'+lista.map(function(x,j){ var p=ISK.f[x[0]];
+      var jobb = k==='bac' ? '<b>'+szamT(x[1])+'</b><small>'+(x[2]!=null?szamT(x[2])+'%':'')+' · '+x[3]+' fő</small>' : '<b>'+szamT(x[1])+'</b><small>'+x[2]+' végzős</small>';
+      return '<li data-i="'+p.i+'"><b class="h">'+(j+1)+'.</b><span>'+esc(p.n)+'<small>'+esc(p.t)+'</small></span><span class="e">'+jobb+'</span></li>'; }).join('')+'</ol>';
+  }
+  $('#iskValaszt').innerHTML=va; $('#iskSzoveg').textContent=sz; $('#iskExtra').innerHTML=ex;
+  $('#iskForras').innerHTML='Források: az oktatási egységek listája a Hargita Megyei Katasztrófavédelmi Bizottság 19/2021-es határozatának melléklete (a tanfelügyelőség adatai, 423 egység; a 2025-ös összevonások még nincsenek benne); vizsgaeredmények, címek: <a href="https://bacplus.ro/top-licee/harghita" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus</a> (az Oktatási Minisztérium közzétett adataiból); helyek: OpenStreetMap; egyetemek: az intézmények honlapja'+(ISK.kozseg?'; létszámok: INS TEMPO':'')+'.';
+  var se=$('#iskEv'); if (se) se.addEventListener('change',function(){ iskAll.ev=+this.value; iskFrissit(); });
+  var so=$('#iskSor'); if (so) so.addEventListener('change',function(){ iskAll.sor=this.value; iskFrissit(); });
+  document.querySelectorAll('.isklista li').forEach(function(li){ li.addEventListener('click',function(){ iskMutat(+li.dataset.i); }); });
+  iskInfo();
+}
+function szamT(x){ return x==null?'–':String(x).replace('.',','); }
+function iskMutat(i){
+  var ft=ISK.egysegek.features[i];
+  map.flyTo({center:ft.geometry.coordinates,zoom:Math.max(map.getZoom(),13.5),duration:1200});
+  setTimeout(function(){ popup.remove(); utPopup.setLngLat(ft.geometry.coordinates).setHTML(iskHtml(ft.properties)).addTo(map); },700);
+}
+function iskTablaBac(p){
+  return '<table class="isktab"><tr><th>Év</th><th>Átlag</th><th>Átment</th><th>Vizsgázó</th><th title="Megyei hely">Hely</th><th title="A felvételi átlaga (az utolsóként felvett diák)">Felvételi</th></tr>'+
+    p.bac.slice().reverse().map(function(r){ var rh=p.rang_bac&&p.rang_bac[r[0]]; return '<tr><td>'+r[0]+'</td><td>'+szamT(r[1])+'</td><td>'+(r[5]!=null?szamT(r[5])+'%':'–')+'</td><td>'+(r[4]!=null?r[4]:'–')+'</td><td>'+(rh?rh+'.':'–')+'</td><td>'+szamT(r[2])+'</td></tr>'; }).join('')+'</table>';
+}
+function iskTablaEn(p){
+  return '<table class="isktab"><tr><th>Év</th><th>Átlag</th><th>Román</th><th>Matek</th><th>Anyany.</th><th>Végzős</th><th>Hely</th></tr>'+
+    p.en.slice().reverse().map(function(r){ var rh=p.rang_en&&p.rang_en[r[0]]; return '<tr><td>'+r[0]+'</td><td><b>'+szamT(r[1])+'</b></td><td>'+szamT(r[3])+'</td><td>'+szamT(r[4])+'</td><td>'+szamT(r[5])+'</td><td>'+(r[7]!=null?r[7]:'–')+'</td><td>'+(rh?rh+'.':'–')+'</td></tr>'; }).join('')+'</table>';
+}
+function iskHtml(p){
+  var o='<div class="utp"><b class="c"><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:'+(ISK_SZIN[p.sz]||'#aaa')+';margin-right:5px"></i>'+esc(p.n)+'</b>';
+  if (p.r) o+='<div class="meta">'+esc(p.r)+'</div>';
+  o+='<div class="meta">'+esc(ISK_NEV[p.sz]||'')+(p.sz2==='alt'?' (általános iskolai osztályokkal)':'')+' · '+esc(p.t)+(p.k&&p.k!==p.t?', '+esc(p.k)+' község':'')+'</div>';
+  if (p.st==='PJ') { var tag=ISK.f.filter(function(q){ return q.pj===p.i; }); o+='<div>Önálló intézmény'+(tag.length?', '+tag.length+' tagintézménnyel: '+tag.map(function(q){ return esc(q.n)+' ('+esc(q.t)+')'; }).join(', '):'')+'.</div>'; }
+  else if (p.st==='AR' && p.pj!=null) o+='<div>Tagintézmény, anyaiskolája: <b>'+esc(ISK.f[p.pj].n)+'</b> ('+esc(ISK.f[p.pj].t)+').</div>';
+  if (p.cim) o+='<div class="meta">📍 '+esc(p.cim)+'</div>';
+  if (p.uj) o+='<div class="meta">A 2021-es hivatalos listában nem szerepelt ezen a néven (új vagy átnevezett intézmény).</div>';
+  if (p.megj) o+='<div style="margin:4px 0">'+esc(p.megj)+'</div>';
+  if (p.hallg) o+='<div>Hallgatók: '+p.hallg.map(function(x){ return '<b>'+szam(x[1])+'</b> ('+x[0]+'/'+String(x[0]+1).slice(2)+')'; }).join(', ')+'</div>';
+  if (p.bac) o+='<div style="font-weight:600;margin-top:6px">🎓 Érettségi és felvételi</div>'+iskTablaBac(p);
+  if (p.spec) o+='<div class="meta">Felvételi '+(p.bac?p.bac[p.bac.length-1][0]:'')+', szakonként (utolsó felvett átlaga, felvettek): '+p.spec.map(function(x){ return esc(x[0])+': '+szamT(x[1])+' ('+x[2]+')'; }).join('; ')+'</div>';
+  if (p.en) o+='<div style="font-weight:600;margin-top:6px">📝 Képességvizsga (VIII. osztály)</div>'+iskTablaEn(p);
+  if (!p.bac && !p.en && (p.sz==='alt'||p.sz==='lic')) o+='<div class="meta">Vizsgaeredmény nincs a forrásban (a BacPlus csak a jobb eredményű vagy saját oldallal rendelkező iskolákat közli).</div>';
+  o+='<div class="meta" style="margin-top:6px">Hely: '+ISK_HELY[p.h]+'.'+(p.bp?' <a href="https://bacplus.ro/i/'+esc(p.bp)+'" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus-oldal →</a>':'')+(p.forras?' <a href="'+esc(p.forras)+'" target="_blank" rel="noopener" style="color:var(--acc)">Forrás →</a>':'')+'</div>';
+  return o+'</div>';
+}
+function iskKattint(box){
+  if (!map.getLayer('isk-pont') || map.getLayoutProperty('isk-pont','visibility')!=='visible') return false;
+  var f=map.queryRenderedFeatures(box,{layers:['isk-pont']}); if (!f.length) return false;
+  var p=ISK.f[f[0].properties.i];
+  popup.remove(); utPopup.setLngLat(ISK.egysegek.features[p.i].geometry.coordinates).setHTML(iskHtml(p)).addTo(map); return true;
+}
+function iskLetszMegye(){
+  var M=ISK.megye; if (!M) return '';
+  return '<div style="font-size:13px;font-weight:600;margin-top:8px">A megye diáklétszáma szintenként (INS TEMPO)</div>'+iskIdosor(M);
+}
+function iskIdosor(S){
+  // S: {evek:[...], szint:{nev:[...]}}
+  var o='<table class="isktab"><tr><th>Év</th>'+Object.keys(S.szint).map(function(k){ return '<th>'+esc(k)+'</th>'; }).join('')+'</tr>';
+  S.evek.forEach(function(ev,j){ if (j%3!==0 && j!==S.evek.length-1) return;
+    o+='<tr><td>'+ev+'</td>'+Object.keys(S.szint).map(function(k){ var v=S.szint[k][j]; return '<td>'+(v==null?'–':szam(v))+'</td>'; }).join('')+'</tr>'; });
+  return o+'</table>';
+}
+function iskInfo(){
+  var el=$('#iIsk');
+  if (allapot.tema!=='isk' || !ISK || !allapot.kozseg) { el.hidden=true; return; }
+  var l=ISK.f.filter(function(p){ return p.k===allapot.kozseg; });
+  var db={}; l.forEach(function(p){ db[p.sz]=(db[p.sz]||0)+1; });
+  var o='<h4>🏫 Oktatási intézmények a községben ('+l.length+')</h4><div class="nepkat">'+ISK_SZINT.filter(function(x){ return db[x[0]]; }).map(function(x){ return '<span><i style="background:'+x[2]+';border-radius:50%"></i>'+x[1]+': <b>'+db[x[0]]+'</b></span>'; }).join('')+'</div>';
+  o+='<div class="lst">'+l.slice().sort(function(a,b){ return ['fel','lic','post','alt','ele','spec','ovo','bol'].indexOf(a.sz)-['fel','lic','post','alt','ele','spec','ovo','bol'].indexOf(b.sz); }).map(function(p){
+    var e=p.bac?' · érettségi '+p.bac[p.bac.length-1][0]+': '+szamT(p.bac[p.bac.length-1][1]):p.en?' · képességvizsga '+p.en[p.en.length-1][0]+': '+szamT(p.en[p.en.length-1][1]):'';
+    return '<button type="button" data-i="'+p.i+'"><i style="background:'+ISK_SZIN[p.sz]+'"></i>'+esc(p.n)+' <small style="color:var(--mut)">'+esc(p.t)+e+'</small></button>'; }).join('')+'</div>';
+  var K=ISK.kozseg&&ISK.kozseg[allapot.kozseg];
+  if (K) o+='<h4>📈 Diáklétszám (INS TEMPO)</h4>'+iskIdosor(K);
+  el.innerHTML=o; el.hidden=false;
+  el.querySelectorAll('.lst button').forEach(function(b){ b.addEventListener('click',function(){ iskMutat(+b.dataset.i); }); });
+}
+document.querySelectorAll('[data-im]').forEach(function(b){ b.addEventListener('click',function(){ iskAll.m=b.dataset.im; utPopup.remove(); iskFrissit(); }); });
+
 function tema(t){
   allapot.tema=t; popup.remove();
   document.querySelectorAll('[data-tema]').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.tema===t); });
   $('#hoPanel').hidden = t!=='ho'; $('#vagPanel').hidden = t!=='vag'; $('#invPanel').hidden = t!=='inv';
-  $('#utPanel').hidden = t!=='ut'; $('#nepPanel').hidden = t!=='nep';
+  $('#utPanel').hidden = t!=='ut'; $('#nepPanel').hidden = t!=='nep'; $('#iskPanel').hidden = t!=='isk';
+  if (t==='isk') iskBetolt(function(){ iskReteg(); iskFrissit(); }); else iskFrissit();
   if (t==='nep') nepBetolt(function(){ nepReteg(); nepFrissit(); }); else nepFrissit();
   if (t==='ut') utBetolt(function(){ utReteg(); utFrissit(); }); else utFrissit();
   if (t==='ho') hoBetolt(function(){ hoReteg(); hoFrissit(); }); else hoFrissit();

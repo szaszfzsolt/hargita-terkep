@@ -172,3 +172,8 @@
 - v1.6: lebegő látnivaló-feliratok vonallal (3D), képhely a felugró ablakban és az idegenvezetőn. Az első kép (Szent Anna-tó) Zsolt letöltésére vár. html-ellenőrző: 0 hiba.
 - 22:55 – Első látnivaló-kép: Szent Anna-tó (Commons, Csanády, 2006, public domain), 1000 px-re kicsinyítve, a fehér ég felső 12%-a levágva: `web/kepek/latnivalok/szent-anna-to.jpg`.
 - 23:40 – Még hat látnivaló-kép (Zsolt választotta a Commonsból): Mohos-tőzegláp (Csanády, PD), Csomád (Szabi237, CC BY-SA 3.0), Tusnádi-szoros (Emilia Țuțuianu, CC BY-SA 4.0), Gyilkos-tó (Kelemen Ferenc, PD), Békási-szoros (Pear Blossom, CC BY-SA 3.0), Egyes-kő (nyári kép, Csanády, PD). CC BY-SA-nál a felirat licenclinket és „kivágva” megjegyzést kap. Képek: `web/kepek/latnivalok/`, adatok: `KEPEK` a terkep.html-ben.
+
+## 2026-12-03 éjjel – Iskolahálózat téma (v1.9)
+- Új téma: **🏫 Iskolahálózat**: a megye 423 oktatási egysége szintenként, megyei érettségi- (2018–2026) és képességvizsga-rangsor (2021–2026), iskolánkénti idősorok, egyetemek. Részletek: [[Webes terkep]].
+- Adatgyűjtés a műhelyben (`eszkozok/iskolak/letolt_iskolak.py`, két GitHub Actions-sor). Tanulság: a data.gov.ro és a *.edu.ro oldalak a GitHub-gépről nem érhetők el; a BacPlus, az OSM és a megyei/önkormányzati oldalak igen.
+- **Zsolt:** nézze át a magyar iskolaneveket és a közelítő helyű óvodákat; ha van romániai gépe, a `datagov` letöltéssel jöhetnek a hivatalos létszámok.

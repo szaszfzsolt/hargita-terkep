@@ -1,0 +1,509 @@
+#!/usr/bin/env python3
+"""Iskolahálózat téma adatai: web/adat/iskolak.js
+
+Használat:  python3 szkriptek/web/iskolak_adat.py <muhely-mappa>
+
+Bemenet (a műhely adatok/iskolak/hargita/ mappájából, GitHub Actions tölti le):
+  cjsu/anexa-hotararea-19-2021-...  a megye mind a 423 oktatási egysége (SIIIR-kód, település,
+                                    hivatalos név, PJ = önálló jogi személy / AR = hozzá tartozó egység)
+  osm/hargita_oktatasi_intezmenyek.geojson   OpenStreetMap-pontok (pontos hely, magyar név)
+  bacplus/                           BacPlus-oldalak: érettségi, felvételi, képességvizsga évenként
+  tempo/                             INS TEMPO SCL*: létszámok településenként, évenként
+A bölcsődék és a felsőoktatás kézi listából (lent), mert a CJSU-lista nem tartalmazza őket.
+"""
+import csv
+import glob
+import html
+import json
+import math
+import os
+import re
+import sys
+import unicodedata
+
+from rapidfuzz import fuzz
+from shapely.geometry import Point, shape
+
+GYOKER = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MUHELY = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(GYOKER), "muhely")
+BE = os.path.join(MUHELY, "adatok", "iskolak", "hargita")
+KI = os.path.join(GYOKER, "web", "adat", "iskolak.js")
+
+
+def ekezetlen(s):
+    s = (s or "").replace("ş", "ș").replace("ţ", "ț").replace("Ş", "Ș").replace("Ţ", "Ț")
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def norm(s):
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", ekezetlen(s).lower()).split())
+
+
+# ---------------------------------------------------------------- települések
+FALVAK = list(csv.DictReader(open(os.path.join(GYOKER, "adatok", "kesz", "telepulesek", "hargita_falvak.csv"), encoding="utf-8")))
+TELEP = {}
+for f in FALVAK:
+    TELEP[norm(f["nev_ro"])] = f
+TELEP_ALIAS = {"misentea leliceni": "misentea"}
+
+
+def telepules(ro):
+    n = norm(ro)
+    n = TELEP_ALIAS.get(n, n)
+    if n in TELEP:
+        return TELEP[n]
+    for k, f in TELEP.items():  # pl. "SÂNCRĂIENI" ↔ "Sâncrăieni"
+        if k.replace(" ", "") == n.replace(" ", ""):
+            return f
+    best = max(TELEP, key=lambda k: fuzz.ratio(k, n))
+    if fuzz.ratio(best, n) >= 85:
+        return TELEP[best]
+    return None
+
+
+# ---------------------------------------------------------------- CJSU-lista
+def cjsu_lista():
+    fn = glob.glob(os.path.join(BE, "cjsu", "*19-2021*_tabla.csv"))[0]
+    rows = list(csv.reader(open(fn, encoding="utf-8-sig")))
+    units, cur = [], None
+    for r in rows:
+        r = (r + [""] * 7)[:7]
+        if re.match(r"^\d+\.$", r[0].strip()):
+            if cur:
+                units.append(cur)
+            cur = {"mediu": r[1], "loc": [r[2]], "cod": [r[3]], "nev": [r[4]], "statut": [r[5]]}
+        elif cur:
+            for k, i in (("loc", 2), ("cod", 3), ("nev", 4), ("statut", 5)):
+                if r[i].strip():
+                    cur[k].append(r[i])
+    units.append(cur)
+    out, pj = [], None
+    for u in units:
+        d = {"mediu": u["mediu"], "loc": " ".join(x for x in u["loc"] if x).strip(),
+             "cod": "".join(u["cod"]).strip(), "ro": re.sub(r"\s+", " ", " ".join(x for x in u["nev"] if x)).strip(),
+             "statut": "".join(u["statut"]).strip()}
+        d["ro"] = d["ro"].replace('""', '"')
+        if d["statut"] == "PJ":
+            pj = d["cod"]
+            d["pj"] = None
+        else:
+            d["pj"] = pj
+        out.append(d)
+    return out
+
+
+# szint: kulcs, minta a hivatalos (román) névben, magyar típusnév
+SZINTEK = [
+    ("spec", r"SPECIAL|EDUCA[TȚŢ]IE INCLUZIV", "Speciális nevelési központ"),
+    ("post", r"POSTLICEAL", "Posztliceális iskola"),
+    ("lic", r"LICEU|COLEGIU|SEMINAR", None),
+    ("szak", r"PROFESIONAL", "Szakiskola"),
+    ("bol", r"CRE[SȘŞ]", "Bölcsőde"),
+    ("ovo", r"GR[ĂA]DINI", "Óvoda"),
+    ("alt", r"GIMNAZIAL", "Általános Iskola"),
+    ("ele", r"PRIMAR", "Elemi Iskola"),
+]
+LIC_TIPUS = [(r"COLEGIUL NA[TȚŢ]IONAL", "Nemzeti Kollégium"), (r"COLEGIUL TEHNIC", "Műszaki Kollégium"),
+             (r"COLEGIUL REFORMAT", "Református Kollégium"), (r"LICEUL TEORETIC", "Elméleti Líceum"),
+             (r"LICEUL TEHNOLOGIC", "Szakközépiskola (technológiai líceum)"), (r"LICEUL PEDAGOGIC", "Pedagógiai Líceum"),
+             (r"LICEUL DE ART", "Művészeti Líceum"), (r"TEOLOGIC ROMANO", "Római Katolikus Teológiai Líceum"),
+             (r"TEOLOGIC UNITARIAN", "Unitárius Teológiai Líceum"), (r"TEOLOGIC REFORMAT", "Református Teológiai Líceum"),
+             (r"SEMINAR", "Teológiai szeminárium"), (r"SPORTIV", "Sportlíceum"), (r"LICEUL", "Líceum")]
+
+
+def szint(ro):
+    u = ekezetlen(ro).upper()
+    for k, p, _ in SZINTEK:
+        if re.search(ekezetlen(p), u):
+            return k
+    return "egyeb"
+
+
+def tipus_hu(ro, sz):
+    if sz == "lic":
+        u = ekezetlen(ro).upper()
+        for p, t in LIC_TIPUS:
+            if re.search(ekezetlen(p), u):
+                return t
+    for k, _, t in SZINTEK:
+        if k == sz and t:
+            return t
+    return "Oktatási egység"
+
+
+def sajatnev(ro):
+    m = re.search(r'["„“”]([^"„“”]+)["”“]', ro)
+    if not m:
+        return ""
+    s = m.group(1).strip()
+    # nagybetűs → szavanként nagy kezdőbetű (Jósika Miklós)
+    kis = {"DE", "DIN", "SI", "ȘI", "ŞI", "LA", "CU"}
+    ki = []
+    for i, w in enumerate(s.split()):
+        if w.upper() in kis and i:
+            ki.append(w.lower())
+        elif w.isupper():
+            ki.append(".".join(x[:1] + x[1:].lower() for x in w.split(".")))
+        else:
+            ki.append(w)
+    return " ".join(ki)
+
+
+def magyar_nev(ro, sz, telep_hu):
+    sn = sajatnev(ro)
+    t = tipus_hu(ro, sz)
+    return (f"{sn} {t}" if sn else t[:1].upper() + t[1:]) + (f", {telep_hu}" if telep_hu else "")
+
+
+# ---------------------------------------------------------------- OSM
+def osm_pontok():
+    megye = shape(json.load(open(os.path.join(GYOKER, "adatok", "kesz", "hatarok", "hargita_megye.geojson")))["features"][0]["geometry"])
+    g = json.load(open(os.path.join(BE, "osm", "hargita_oktatasi_intezmenyek.geojson"), encoding="utf-8"))
+    out = []
+    for f in g["features"]:
+        p = f["properties"]
+        lon, lat = f["geometry"]["coordinates"]
+        if not megye.buffer(0.002).contains(Point(lon, lat)):
+            continue
+        nevek = [p.get(k, "") for k in ("name", "name:hu", "name:ro", "official_name", "alt_name", "old_name") if p.get(k)]
+        a = p.get("amenity") or ""
+        b = p.get("building") or ""
+        tip = "ovo" if ("kindergarten" in (a, b) or a == "childcare") else "egy" if (a in ("university", "college") or b in ("university", "college")) else "isk"
+        if a == "childcare" or re.search(r"b[öo]lcs|cre[sș]", norm(" ".join(nevek))):
+            tip = "bol" if re.search(r"bolcs|cres", norm(" ".join(nevek))) else tip
+        out.append({"lon": lon, "lat": lat, "nevek": nevek, "nn": [norm(x) for x in nevek], "tip": tip,
+                    "hu": p.get("name:hu") or (p.get("name") if re.search(r"[őűáé]|iskola|óvoda|líceum|gimnázium", p.get("name", ""), re.I) else ""),
+                    "id": p["osm_id"], "addr": p.get("addr:city", ""), "foglalt": False, "amenity": a})
+    return out
+
+
+def tav_km(a, b, c, d):
+    return math.hypot((a - c) * 111.3 * math.cos(math.radians(46.5)), (b - d) * 111.3)
+
+
+def illeszt(egys, osm):
+    """Minden egységhez a legjobb OSM-pont: azonos jelleg (óvoda/iskola), 4 km-en belül a falutól,
+    névegyezés a saját névre vagy a típusra."""
+    stat = {"nev": 0, "egyetlen": 0, "falu": 0}
+    for e in egys:
+        f = e["_falu"]
+        if not f:
+            e["h"] = 0
+            continue
+        flon, flat = float(f["lon"]), float(f["lat"])
+        kell = "ovo" if e["sz"] in ("ovo", "bol") else "isk"
+        jel = [o for o in osm if not o["foglalt"] and tav_km(o["lon"], o["lat"], flon, flat) < (6 if f["rang"] == "városközpont" else 3)]
+        sn = norm(sajatnev(e["ro"]))
+        best, bp = None, 0
+        for o in jel:
+            pont = 0
+            if sn and len(sn) > 3:
+                pont = max(fuzz.partial_ratio(sn, n) for n in o["nn"]) if o["nn"] else 0
+            elif o["nn"]:
+                pont = max(fuzz.token_set_ratio(norm(e["ro"]), n) for n in o["nn"])
+            if o["tip"] != kell and not (kell == "isk" and o["tip"] == "egy"):
+                pont -= 40
+            if pont > bp:
+                best, bp = o, pont
+        if best and bp >= 85:
+            stat["nev"] += 1
+        else:
+            best = None
+            # névtelen falusi egység: ha a faluban egyetlen azonos jellegű, még szabad pont van
+            if not sn or f["rang"] != "városközpont":
+                azon = [o for o in jel if o["tip"] == kell and tav_km(o["lon"], o["lat"], flon, flat) < 1.5]
+                testver = [x for x in egys if x["_falu"] is f and (("ovo" if x["sz"] in ("ovo", "bol") else "isk") == kell)]
+                if len(azon) == 1 and len(testver) == 1:
+                    best = azon[0]
+                    stat["egyetlen"] += 1
+        if best:
+            best["foglalt"] = True
+            e["lon"], e["lat"], e["h"] = round(best["lon"], 5), round(best["lat"], 5), 1
+            e["osm"] = best["id"]
+            if best["hu"]:
+                e["osm_hu"] = best["hu"]
+        else:
+            # közelítő hely: a falu pontja körül, jelleg szerint kicsit eltolva, hogy ne fedjék egymást
+            stat["falu"] += 1
+            e["h"] = 0
+    # 2. kör: falun belül a legközelebbi szabad, azonos jellegű OSM-pont (névtelen párosítás, h=2)
+    for e in egys:
+        f = e["_falu"]
+        if e.get("h") != 0 or not f:
+            continue
+        flon, flat = float(f["lon"]), float(f["lat"])
+        kell = "ovo" if e["sz"] in ("ovo", "bol") else "isk"
+        hat = 1.2 if f["rang"] != "városközpont" else 0
+        jel = sorted((tav_km(o["lon"], o["lat"], flon, flat), i) for i, o in enumerate(osm)
+                     if not o["foglalt"] and o["tip"] == kell and tav_km(o["lon"], o["lat"], flon, flat) < hat)
+        if jel:
+            o = osm[jel[0][1]]
+            o["foglalt"] = True
+            e["lon"], e["lat"], e["h"] = round(o["lon"], 5), round(o["lat"], 5), 2
+            e["osm"] = o["id"]
+            stat["falu"] -= 1
+            stat["kozeli"] = stat.get("kozeli", 0) + 1
+    # a közelítő pontok szétrakása a falu körül
+    csop = {}
+    for e in egys:
+        if e.get("h") == 0 and e["_falu"]:
+            csop.setdefault(e["_falu"]["nev_ro"], []).append(e)
+    for falu, ee in csop.items():
+        f = ee[0]["_falu"]
+        for i, e in enumerate(ee):
+            sz = 2 * math.pi * i / max(1, len(ee)) + 0.6
+            r = 0.0025 if len(ee) > 1 else 0.0012
+            e["lon"] = round(float(f["lon"]) + r * math.cos(sz) / math.cos(math.radians(46.5)), 5)
+            e["lat"] = round(float(f["lat"]) + r * math.sin(sz), 5)
+    return stat
+
+
+
+# ---------------------------------------------------------------- BacPlus
+def bp_szam(x):
+    x = (x or "").replace("\xa0", " ").replace("%", "").replace(".", "").replace(",", ".").strip()
+    try:
+        return float(x)
+    except ValueError:
+        return None
+
+
+def bp_tablak(h):
+    out = []
+    for t in re.findall(r"<table.*?</table>", h, re.S):
+        ths = [re.sub("<[^>]+>", "", x).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
+        rows = []
+        for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S)[1:]:
+            rows.append([html.unescape(re.sub("<[^>]+>", " ", x)).replace("\xa0", " ").strip()
+                         for x in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)])
+        out.append((ths, rows))
+    return out
+
+
+def bacplus():
+    """slug -> {nev, cim, lat, lon, bac: {év: [bac, felvételi, országos hely, jelöltek, átmenési %]}, en: {év: [...]}, spec}"""
+    d = os.path.join(BE, "bacplus", "iskolak")
+    isk = {}
+    if not os.path.isdir(d):
+        return isk
+    for fn in sorted(os.listdir(d)):
+        h = open(os.path.join(d, fn), encoding="utf-8").read()
+        gimn = fn.endswith("-gimnaziu.html")
+        slug = fn[2:-5].replace("-gimnaziu", "") if fn.startswith("i-") else fn[:-5]
+        e = isk.setdefault(slug, {"slug": slug})
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+        if m:
+            e["nev"] = html.unescape(re.sub("<[^>]+>", "", m.group(1))).replace("\xa0", " ").strip()
+        m = re.search(r"harta\?lat=([\d.]+)&amp;long=([\d.]+)", h)
+        if m:
+            e["lat"], e["lon"] = float(m.group(1)), float(m.group(2))
+        m = re.search(r"(Str\.|Strada|Piața|Piata|Calea|Bulevardul|B-dul|Aleea|Sat |Nr\.)[^<]{3,90}", h)
+        if m and "cim" not in e:
+            e["cim"] = html.unescape(m.group(0)).strip()
+        for ths, rows in bp_tablak(h):
+            if "Medie Bac" in ths and "Rată de promovare" in ths:
+                ix = {k: (ths.index(k) if k in ths else None) for k in ("Medie Bac", "Medie Admitere", "Poziție Națională Bac", "Elevi Bac", "Rată de promovare")}
+                g = lambda r, k: bp_szam(r[ix[k]]) if ix[k] is not None and ix[k] < len(r) else None
+                e["bac"] = {int(r[0]): [g(r, "Medie Bac"), g(r, "Medie Admitere"), g(r, "Poziție Națională Bac"),
+                                        g(r, "Elevi Bac"), g(r, "Rată de promovare")] for r in rows if r and r[0].isdigit()}
+            elif "Medie Evaluare" in ths:
+                # év, EN-átlag, országos hely, román, matek, anyanyelv, általános iskolai átlag, végzősök
+                # oszlopok: EN-átlag, országos hely, román, matek, [anyanyelv], általános iskolai átlag, végzősök
+                mi = [j for j, t in enumerate(ths) if t == "Medie Matematică"]
+                kol = [ths.index("Medie Evaluare"), ths.index("Poziție națională") if "Poziție națională" in ths else None,
+                       ths.index("Medie Română") if "Medie Română" in ths else None, mi[0] if mi else None,
+                       mi[1] if len(mi) > 1 else None, ths.index("Medie Absolvire") if "Medie Absolvire" in ths else None,
+                       ths.index("Absolvenți") if "Absolvenți" in ths else None]
+                e["en"] = {int(r[0]): [bp_szam(r[j]) if j is not None and j < len(r) else None for j in kol]
+                           for r in rows if r and r[0].isdigit()}
+            elif ths[:2] == ["Specializare", "Ultima medie"] and not gimn:
+                e["spec"] = [[r[0], bp_szam(r[1]), bp_szam(r[2])] for r in rows if len(r) >= 3]
+    return isk
+
+
+def bp_illeszt(egys, bp):
+    """BacPlus-iskola ↔ CJSU-egység: a BacPlus-pont 5 km-en belül van az egység falujától, és a név hasonló.
+    Globális párosítás: a legjobb párok előbb."""
+    parok = []
+    for slug, b in bp.items():
+        if "nev" not in b or "lat" not in b:
+            continue
+        nb = norm(b["nev"].split(",")[0])
+        sajat = norm(re.search(r"„([^”]+)”", b["nev"]).group(1)) if "„" in b["nev"] else ""
+        for i, e in enumerate(egys):
+            if e["sz"] not in ("lic", "alt", "ele", "spec", "post", "szak") or not e["_falu"]:
+                continue
+            d = tav_km(b["lon"], b["lat"], float(e["_falu"]["lon"]), float(e["_falu"]["lat"]))
+            if d > 10:
+                continue
+            p = fuzz.token_set_ratio(nb, norm(e["ro"])) - d * 1.5
+            se = norm(sajatnev(e["ro"]))
+            if sajat and se and fuzz.ratio(sajat, se) < 70:
+                continue
+            if not sajat and se and norm(e["_falu"]["nev_ro"]) not in nb:
+                continue
+            if sajat and sajat in norm(e["ro"]):
+                p += 15
+            if e["statut"] == "PJ":
+                p += 3
+            parok.append((p, slug, i))
+    parok.sort(reverse=True)
+    kesz_b, kesz_e, db = set(), set(), 0
+    for p, slug, i in parok:
+        if p < 72 or slug in kesz_b or i in kesz_e:
+            continue
+        egys[i]["bp"] = slug
+        kesz_b.add(slug)
+        kesz_e.add(i)
+        db += 1
+    for slug, b in bp.items():
+        if slug not in kesz_b:
+            b["uj"] = True
+    return db
+
+
+# ---------------------------------------------------------------- kézi lista: felsőoktatás
+FELSO = [
+    {"n": "Sapientia Erdélyi Magyar Tudományegyetem, Csíkszeredai Kar", "r": "Universitatea Sapientia, Facultatea de Științe Economice, Socio-Umane și Inginerie, Miercurea Ciuc",
+     "t": "Csíkszereda", "cim": "Szabadság tér 1. (Piața Libertății nr. 1)", "osm": "sapientia", "lat": 46.36183, "lon": 25.80140,
+     "hallg": [[2025, 676]], "megj": "14 alapképzési (BSc) és 5 mesterképzési szak; 2025/26-ban 676 hallgató, ebből 189 mesterképzésen.",
+     "forras": "https://csik.sapientia.ro/en/facult/about-us/the-university-in-numbers"},
+    {"n": "Babeș–Bolyai Tudományegyetem, Gyergyószentmiklósi Kihelyezett Tagozat", "r": "Universitatea Babeș-Bolyai, Extensia Gheorgheni",
+     "t": "Gyergyószentmiklós", "cim": "Csiky-kert (Grădina Csiky)", "osm": "babes", "lat": 46.72480, "lon": 25.59720,
+     "megj": "Földrajz Kar: turizmusföldrajz (magyar és román nyelven, 3 év), ökoturizmus és fenntartható fejlesztés mesterképzés.",
+     "forras": "https://www.ubbcluj.ro/en/structura/unitati/extensii"},
+    {"n": "Babeș–Bolyai Tudományegyetem, Székelyudvarhelyi Kihelyezett Tagozat", "r": "Universitatea Babeș-Bolyai, Extensia Odorheiu Secuiesc",
+     "t": "Székelyudvarhely", "cim": "Budvár utca 2. (Str. Budvár nr. 2)", "osm": None, "lat": 46.30420, "lon": 25.29230,
+     "megj": "Pszichológia és Neveléstudományok Kar: óvodai és elemi oktatás pedagógiája (magyarul, nappali és távoktatás).",
+     "forras": "https://www.ubbcluj.ro/en/structura/unitati/extensii"},
+]
+
+
+def legkozelebbi_falu(lon, lat):
+    return min(FALVAK, key=lambda f: tav_km(lon, lat, float(f["lon"]), float(f["lat"])))
+
+
+def kerekit(x, n=2):
+    return None if x is None else (int(x) if float(x).is_integer() else round(x, n))
+
+
+def main():
+    egys = cjsu_lista()
+    for e in egys:
+        e["sz"] = szint(e["ro"])
+        e["_falu"] = telepules(e["loc"])
+    hiany = sorted({e["loc"] for e in egys if not e["_falu"]})
+    if hiany:
+        print("nem talált település:", hiany)
+    osm = osm_pontok()
+    print("OSM-pont a megyében:", len(osm))
+    print("OSM-illesztés:", illeszt(egys, osm))
+    bp = bacplus()
+    print("BacPlus-iskola:", len(bp), "párosítva:", bp_illeszt(egys, bp))
+    return egys, osm, bp
+
+
+def epit():
+    egys, osm, bp = main()
+    kod2id = {}
+    feats = []
+    for i, e in enumerate(egys):
+        kod2id[e["cod"]] = i
+    for i, e in enumerate(egys):
+        f = e["_falu"]
+        b = bp.get(e.get("bp")) if e.get("bp") else None
+        lon, lat, h = e["lon"], e["lat"], e["h"]
+        if b and "lat" in b:
+            lon, lat, h = round(b["lon"], 5), round(b["lat"], 5), 1
+        nev_hu = e.get("osm_hu") if e.get("osm_hu") and e["h"] == 1 and len(e["osm_hu"]) > 8 else magyar_nev(e["ro"], e["sz"], "")
+        p = {"i": i, "n": nev_hu, "r": e["ro"], "sz": e["sz"], "st": e["statut"], "t": f["nev_hu"], "k": f["kozseg_hu"], "h": h, "m": e["mediu"][:1]}
+        if e["pj"] is not None and e["pj"] in kod2id:
+            p["pj"] = kod2id[e["pj"]]
+        if b:
+            p["bp"] = b["slug"]
+            if b.get("cim"):
+                p["cim"] = b["cim"]
+            if b.get("bac"):
+                p["bac"] = [[ev] + [kerekit(x) for x in v] for ev, v in sorted(b["bac"].items())]
+            if b.get("en"):
+                p["en"] = [[ev] + [kerekit(x) for x in v] for ev, v in sorted(b["en"].items())]
+            if b.get("spec"):
+                p["spec"] = [[x[0], kerekit(x[1]), kerekit(x[2])] for x in b["spec"]]
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]}, "properties": p})
+    # csak a BacPlusban szereplő (a 2021-es listában még nem volt, vagy nem párosult)
+    for slug, b in sorted(bp.items()):
+        if not b.get("uj") or "lat" not in b:
+            continue
+        f = legkozelebbi_falu(b["lon"], b["lat"])
+        nev = b["nev"].split(",")[0]
+        sz = szint(nev)
+        p = {"i": len(feats), "n": magyar_nev(nev, sz, ""), "r": b["nev"], "sz": sz, "st": "", "t": f["nev_hu"], "k": f["kozseg_hu"], "h": 1,
+             "bp": slug, "uj": 1}
+        if b.get("cim"):
+            p["cim"] = b["cim"]
+        if b.get("bac"):
+            p["bac"] = [[ev] + [kerekit(x) for x in v] for ev, v in sorted(b["bac"].items())]
+        if b.get("en"):
+            p["en"] = [[ev] + [kerekit(x) for x in v] for ev, v in sorted(b["en"].items())]
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(b["lon"], 5), round(b["lat"], 5)]}, "properties": p})
+    # bölcsődék: OSM (a CJSU-lista nem tartalmazza őket)
+    for o in osm:
+        if o["tip"] == "bol":
+            f = legkozelebbi_falu(o["lon"], o["lat"])
+            feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(o["lon"], 5), round(o["lat"], 5)]},
+                          "properties": {"i": len(feats), "n": o["hu"] or o["nevek"][0], "r": "", "sz": "bol", "st": "", "t": f["nev_hu"],
+                                         "k": f["kozseg_hu"], "h": 1, "osm": o["id"]}})
+    # felsőoktatás
+    for u in FELSO:
+        lon, lat = u["lon"], u["lat"]
+        if u["osm"]:
+            jo = [o for o in osm if o["tip"] == "egy" and any(u["osm"] in n for n in o["nn"])]
+            if jo:
+                lon, lat = round(jo[0]["lon"], 5), round(jo[0]["lat"], 5)
+        f = legkozelebbi_falu(lon, lat)
+        p = {"i": len(feats), "n": u["n"], "r": u["r"], "sz": "fel", "st": "", "t": u["t"], "k": f["kozseg_hu"], "h": 1,
+             "cim": u["cim"], "megj": u["megj"], "forras": u["forras"]}
+        if u.get("hallg"):
+            p["hallg"] = u["hallg"]
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]}, "properties": p})
+
+    # megyei rangsorok évenként
+    rang = {"bac": {}, "en": {}}
+    for ft in feats:
+        p = ft["properties"]
+        for ev, bacm, adm, poz, elevi, prom in p.get("bac", []):
+            if bacm is not None and elevi and elevi >= 5:
+                rang["bac"].setdefault(ev, []).append([p["i"], bacm, prom, elevi, adm])
+        for r in p.get("en", []):
+            ev, enm, poz = r[0], r[1], r[2]
+            if enm is not None and r[7]:
+                rang["en"].setdefault(ev, []).append([p["i"], enm, r[7], poz])
+    for k in rang:
+        for ev in rang[k]:
+            rang[k][ev].sort(key=lambda x: -x[1])
+            for j, x in enumerate(rang[k][ev]):
+                ft = feats[x[0]]["properties"]
+                ft.setdefault("rang_" + k, {})[ev] = j + 1
+    for ft in feats:
+        p = ft["properties"]
+        if p["sz"] == "lic" and p.get("en"):
+            p["sz2"] = "alt"
+    import collections
+    print("szintek:", collections.Counter(f["properties"]["sz"] for f in feats))
+    print("hely:", collections.Counter(f["properties"]["h"] for f in feats))
+    print("rangsor évek:", {k: {ev: len(v) for ev, v in sorted(rang[k].items())} for k in rang})
+    ki = {"keszult": "2026-12-03", "egysegek": {"type": "FeatureCollection", "features": feats}, "rang": rang}
+    tempo = tempo_adat()
+    if tempo:
+        ki["kozseg"], ki["megye"] = tempo
+    with open(KI, "w", encoding="utf-8") as f:
+        f.write("window.HARGITA_ISK=" + json.dumps(ki, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print("kész:", KI, os.path.getsize(KI) // 1024, "KB")
+
+
+def tempo_adat():
+    return None
+
+
+if __name__ == "__main__":
+    epit()

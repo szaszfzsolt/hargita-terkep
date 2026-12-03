@@ -82,6 +82,19 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - Ha a térkép meg van döntve (több mint 22°), a látnivalók neve a levegőben lebeg, egy vonal mutatja a pontos helyet. A távolabbiak (fent) kisebbek, rövidebb vonallal. Ütközéskor a kiemelt, a képes, majd a közelebbi marad. A körrepülés éppen megnevezett helye sárgán kiemelve. 2D-ben a régi csillagos felirat látszik.
 - Kép: a `KEPEK` szótár a terkep.html-ben (src, szerző, licenc, Commons-link) + a fájl a `web/kepek/latnivalok/` mappában. A kép a felugró ablakban, a lebegő feliratban (kis kerek) és az idegenvezető kártyáján is megjelenik. Próba: egyetlen kép (Szent Anna-tó), Zsolt dönti el, megéri-e.
 
+## Iskolahálózat (v1.9, 2026-12-03 éjjel)
+- Panel → **Téma: 🏫 Iskolahálózat**, nézetek: **Intézmények** (szintenként ki-be kapcsolható: bölcsőde, óvoda, elemi, általános iskola, líceum/kollégium, posztliceális, speciális, egyetem), **Rangsor: érettségi** (2018–2026, sorrend átlag vagy átmenési arány szerint, évválasztó), **Rangsor: képességvizsga** (2021–2026). A rangsorlistára kattintva odarepül, és megnyílik az iskola lapja.
+- Iskolára kattintva: magyar és hivatalos román név, szint, önálló intézmény vagy tagintézmény (és melyiké), cím, évenkénti érettségi (átlag, átmenési arány, vizsgázók, megyei hely, felvételi átlag), felvételi szakonként, évenkénti képességvizsga (átlag, román, matek, anyanyelv, végzősök száma, megyei hely), BacPlus-link. Községkártyán: az intézmények szintenként és listában.
+- **Adatok** (`python3 szkriptek/web/iskolak_adat.py <muhely>` → `web/adat/iskolak.js`, 185 KB, csak a téma választásakor töltődik be):
+  - Az egységek listája: a Hargita Megyei Katasztrófavédelmi Bizottság 19/2021-es határozatának melléklete (a tanfelügyelőség adatai): 423 egység, 130 önálló + 293 tagintézmény, SIIIR-kóddal. **2021-es állapot**, a 2025-ös összevonások nincsenek benne.
+  - Vizsgaeredmények, cím, pontos hely: BacPlus (110 hargitai iskola; 106 párosítva a listához, 4 új vagy átnevezett külön pontként).
+  - Hely: BacPlus vagy OpenStreetMap (névegyezés, ill. a falu egyetlen azonos jellegű épülete) → 200 egység pontos vagy valószínű helyen; a többi (főleg óvodák, elemi iskolák) **közelítő**: a falu pontja köré rakva, szürke kerettel.
+  - Bölcsőde: csak az OSM-ben jelölt (1). Egyetemek kézzel: Sapientia Csíkszereda (676 hallgató, 2025/26), BBTE Gyergyószentmiklós és Székelyudvarhely (létszám nincs).
+  - Magyar nevek: OSM `name:hu`, ahol van; különben a román névből képezve („Jósika Miklós Általános Iskola”) – Zsolt nézze át a fontosabbakat.
+- **Ami hiányzik és miért:** iskolánkénti hivatalos tanulólétszám (SIIIR) és a data.gov.ro évenkénti hálózati listái: a román állami oktatási oldalak a GitHub-gépről nem érhetők el. Létszám helyett az iskolák mellett a vizsgázók és a végzős nyolcadikosok száma látszik évenként. Romániai gépről pótolható: a műhelyben `python eszkozok/iskolak/letolt_iskolak.py datagov`.
+- Településsoros diáklétszám (INS TEMPO SCL*) letöltése folyamatban; ha megjön, a „📈 Diáklétszám” nézet és a községkártya idősora magától bekapcsol (a builder `tempo_adat()` része még írandó).
+- Ellenőrzés: html-ellenőrző 2 méretben (csak a tesztkörnyezetben elérhetetlen csempék hibája); célzott próba asztali és telefonos méretben (téma be, szintszűrő, érettségi- és képességvizsga-rangsor, évváltás, sorrendváltás, listakattintás, témaváltás): 0 JS-hiba.
+
 ## Következő lépések (javaslat)
 1. Élő ellenőrzés okostáblán és telefonon (Zsolt).
 2. Témarétegek beköltöztetése: T04 havas napok (községenként színezve), T02 vágások (EE-exportból PMTiles/PNG), T03 inverzió (MODIS éjszakai átlag).
