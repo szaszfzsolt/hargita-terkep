@@ -13,6 +13,7 @@ A keresési API legfeljebb 100 000 rekordot lapoz végig egy lekérdezésben, ez
 lekérdezést években (szükség esetén hónapokban) daraboljuk.
 """
 import csv, gzip, json, os, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 import requests
 from shapely.geometry import shape, Point
@@ -31,7 +32,9 @@ ALAP = {
     'hasGeospatialIssue': 'false',
     'occurrenceStatus': 'PRESENT',
 }
-MAX_LAP = 95000   # ennyi alatt egy darabban lapozunk
+MAX_LAP = 20000   # ennyi alatt egy darabban lapozunk (a mély lapozás a GBIF-nél lassú)
+SZALAK = 6        # párhuzamos lekérdezések
+NEV_IDOKORLAT = 75 * 60  # s; a fajnevek lekérése legfeljebb ennyi ideig tart
 LAP = 300
 
 MEZOK = ['key', 'datasetKey', 'basisOfRecord', 'kingdom', 'phylum', 'class', 'order', 'family',
@@ -113,7 +116,7 @@ def main():
     reszek, ev_nelkul = szeletek()
     print('Szeletek:', reszek)
     latott, bent, kint = set(), 0, 0
-    fajok, adatk = {}, {}
+    fajok, adatk, fajdb = {}, {}, {}
     ut = os.path.join(KI, 'gbif_hargita.csv.gz')
     with gzip.open(ut, 'wt', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
@@ -122,26 +125,28 @@ def main():
         # kiválogatva), ha a teljes szám belefér egy lapozásba; különben kimaradnak (a meta.json jelzi).
         osszes = darab({})
         lekerdezesek = reszek + ([{'year': None}] if ev_nelkul and osszes <= 100000 else [])
-        for p in lekerdezesek:
+        def szelet(p):
             if p.get('year') is None:
-                forras = (r for r in lapoz({}) if not r.get('year'))
-            else:
-                forras = lapoz(p)
-            n0 = bent
-            for r in forras:
-                k = r.get('key')
-                if k in latott:
-                    continue
-                latott.add(k)
-                if not megye.contains(Point(r['decimalLongitude'], r['decimalLatitude'])):
-                    kint += 1
-                    continue
-                bent += 1
-                w.writerow([r.get(m, '') for m in MEZOK] + kep(r))
-                if r.get('speciesKey'):
-                    fajok[r['speciesKey']] = r.get('species', '')
-                adatk[r['datasetKey']] = adatk.get(r['datasetKey'], 0) + 1
-            print(f'  {p}: +{bent - n0} (összesen {bent}, megyén kívül {kint})', flush=True)
+                return p, [r for r in lapoz({}) if not r.get('year')]
+            return p, list(lapoz(p))
+        with ThreadPoolExecutor(SZALAK) as ex:
+            for p, rekordok in ex.map(szelet, lekerdezesek):
+                n0 = bent
+                for r in rekordok:
+                    k = r.get('key')
+                    if k in latott:
+                        continue
+                    latott.add(k)
+                    if not megye.contains(Point(r['decimalLongitude'], r['decimalLatitude'])):
+                        kint += 1
+                        continue
+                    bent += 1
+                    w.writerow([r.get(m, '') for m in MEZOK] + kep(r))
+                    if r.get('speciesKey'):
+                        fajok[r['speciesKey']] = r.get('species', '')
+                        fajdb[r['speciesKey']] = fajdb.get(r['speciesKey'], 0) + 1
+                    adatk[r['datasetKey']] = adatk.get(r['datasetKey'], 0) + 1
+                print(f'  {p}: +{bent - n0} (összesen {bent}, megyén kívül {kint})', flush=True)
 
     # Adatkészletek (cím, licenc, kiadó) a forrásmegjelöléshez
     with open(os.path.join(KI, 'gbif_adatkeszletek.csv'), 'w', encoding='utf-8', newline='') as f:
@@ -155,13 +160,22 @@ def main():
     with open(os.path.join(KI, 'gbif_fajnevek_hu.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
         w.writerow(['speciesKey', 'species', 'hu', 'ro'])
-        for i, (k, nev) in enumerate(sorted(fajok.items())):
+        kezd = time.time()
+        def nev(kv):
+            k, n = kv
+            if time.time() - kezd > NEV_IDOKORLAT:
+                return k, n, '', ''
             d = get(f'{API}/species/{k}/vernacularNames', {'limit': 200})
             hu = [v['vernacularName'] for v in d.get('results', []) if v.get('language') == 'hun']
             ro = [v['vernacularName'] for v in d.get('results', []) if v.get('language') == 'ron']
-            w.writerow([k, nev, hu[0] if hu else '', ro[0] if ro else ''])
-            if i % 500 == 0:
-                print(f'  nevek: {i}/{len(fajok)}', flush=True)
+            return k, n, hu[0] if hu else '', ro[0] if ro else ''
+        # a gyakoribb fajok előbb, hogy időkorlát esetén azok neve meglegyen
+        sorrend = sorted(fajok.items(), key=lambda kv: -fajdb.get(kv[0], 0))
+        with ThreadPoolExecutor(SZALAK) as ex:
+            for i, sor in enumerate(ex.map(nev, sorrend)):
+                w.writerow(sor)
+                if i % 1000 == 0:
+                    print(f'  nevek: {i}/{len(fajok)}', flush=True)
 
     json.dump({'letoltve': date.today().isoformat(), 'lekerdezes': ALAP, 'szeletek': reszek,
                'rekord_megyeben': bent, 'rekord_megyen_kivul': kint, 'fajok': len(fajok),
