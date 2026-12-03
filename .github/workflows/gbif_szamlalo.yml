@@ -1,0 +1,18 @@
+# Gyors ellenőrzés: hány GBIF-rekord esik a megye befoglaló téglalapjába (évenként, adatkészletenként)
+name: GBIF számláló
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gbif_szamlalo.yml']
+jobs:
+  szamol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          U='https://api.gbif.org/v1/occurrence/search?decimalLatitude=46.09,47.20&decimalLongitude=24.84,26.31&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&limit=0'
+          curl -s "$U&facet=year&facetLimit=200" | python3 -c "import json,sys; d=json.load(sys.stdin); print('ÖSSZES', d['count']); print(sorted((int(c['name']),c['count']) for c in d['facets'][0]['counts']))"
+          curl -s "$U&facet=datasetKey&facetLimit=15" | python3 -c "import json,sys; d=json.load(sys.stdin); print([(c['name'],c['count']) for c in d['facets'][0]['counts']])"
+          curl -s "$U&facet=speciesKey&facetLimit=1&facetMultiselect=true" -o /dev/null
+          time curl -s "$U&limit=300&offset=90000" -o /dev/null
