@@ -27,3 +27,6 @@ Milyen, még nem használt ingyenes adatokhoz férünk hozzá, és mit lehetne k
 
 ## 8. GBIF fajmegfigyelések – munkanapló
 - Letöltés: `szkriptek/gbif/gbif_letolt.py`, GitHub Actions-szel (`.github/workflows/gbif.yml`), mert innen az API nem érhető el. Részletek: [[Webes terkep]].
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[02 Adatforrasok|Adatforrások]] · [[Webes terkep|Webes térkép]] · [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]]

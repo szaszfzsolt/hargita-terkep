@@ -31,3 +31,6 @@ Mit kell tudnia a kész térképnek. Ha új igény jön, ide kerül.
 - Teljes megye a 13. zoomszintig, kiemelt helyek a 14–15.-ig
 - Rétegformátum: PMTiles vagy COG
 - Vetület a weben: Web Mercator (EPSG:3857); forrásadatok gyakran Stereo70 (EPSG:3844) vagy UTM 35N
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[Webes terkep|Webes térkép]] · [[Temak attekintese|Témák áttekintése]]

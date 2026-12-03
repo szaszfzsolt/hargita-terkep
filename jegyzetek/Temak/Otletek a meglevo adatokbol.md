@@ -52,3 +52,6 @@ Három hullám:
 3. Hasonló községek (6.)
 
 Mindhárom a meglévő `.js` adatokból néhány óra alatt elkészülhet. **Zsolt dönti el**, melyik induljon.
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[Temak attekintese|Témák áttekintése]] · [[Webes terkep|Webes térkép]] · [[Uj adatforrasok|Új adatforrások]]

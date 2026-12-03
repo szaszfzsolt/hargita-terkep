@@ -35,3 +35,6 @@ Az `Export.image.toAsset` assetjei alapból privátak. A közzétett app csak ak
 - Az exportált assetet (**Assets** fül → az asset → **SHARE**) nyilvánossá kell tenni (*Anyone can read*), különben a közzétett app nem látja.
 - A szkriptek a projekt azonosítóját (`tidal-velocity-494919-e2`) használják. Saját fiókból futtatva cseréld a `PROJEKT` sort a saját projektedre, és az assetek (határok, mozaikok) feltöltését előbb pótolni kell – lásd a témajegyzeteket.
 - Hiba esetén másold ki a Console piros hibaüzenetét, és keress rá a [[03 Buktatok es tanulsagok]] jegyzetben.
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[U01 Regisztraciok es telepites|U01 Telepítés]] · [[03 Buktatok es tanulsagok|Buktatók és tanulságok]]

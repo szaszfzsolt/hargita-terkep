@@ -3,18 +3,25 @@
 > Minden munkamenet végén ide kerül: mit csináltunk, mi lett az eredmény, mi a következő lépés.
 > Új beszélgetésben Claude-nak elég ezt a fájlt megmutatni, és onnan folytatja.
 
-## Jelenlegi állapot (2026-11-30)
+## Jegyzetek
 
-- **Kész, közzétett appok:** T01 alaptérkép (v3), T02 erdőváltozás (v2.5), T03 hőmérsékleti inverzió (v1) – linkek a [README](../README.md)-ben.
-- **Saját weboldal (GitHub Pages, `web/`):** kezdőlap https://szaszfzsolt.github.io/hargita-terkep/ és T04 fogyó hó ([[T04 Hoboritottsag]]).
-- **Lezárva app nélkül:** T07 árvíz (részeredmények: [[T07 Arviz]]).
+- **Alap:** [[01 Kovetelmenyek|Követelmények]] · [[02 Adatforrasok|Adatforrások]] · [[03 Buktatok es tanulsagok|Buktatók és tanulságok]]
+- **Webes térkép:** [[Webes terkep|Webes térkép]] · [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] · [[Uj adatforrasok|Új adatforrások]]
+- **Témák:** [[Temak attekintese|Témák áttekintése]] → [[T01 Felhomentes mozaik|T01]] alaptérkép · [[T02 Erdovaltozas|T02]] erdőváltozás · [[T03 Homersekleti inverzio|T03]] hőmérsékleti inverzió · [[T04 Hoboritottsag|T04]] fogyó hó · [[T07 Arviz|T07]] árvíz
+- **Útmutatók:** [[U01 Regisztraciok es telepites|U01 Telepítés]] · [[U02 Earth Engine szkript futtatasa|U02 EE-szkript]]
+
+## Jelenlegi állapot (2026-12-03)
+
+- **Kész, közzétett Earth Engine-appok:** T01 alaptérkép (v3), T02 erdőváltozás (v2.5), T03 hőmérsékleti inverzió (v1, 2026-11-07) – linkek a [README](../README.md)-ben.
+- **Saját webes térkép (GitHub Pages, `web/terkep.html`): v2.0.** Témák: fogyó hó, erdőkivágás, hőkép/inverzió, földrajzi nevek és látnivalók, közlekedés, népesség, iskolahálózat, védett területek; 3D, mérés, metszet, nyomtatható községlap (v2). Részletek: [[Webes terkep|Webes térkép]].
+- **Önálló weboldal:** T04 fogyó hó ([[T04 Hoboritottsag|T04]]), kezdőlap https://szaszfzsolt.github.io/hargita-terkep/
+- **Lezárva app nélkül:** T07 árvíz ([[T07 Arviz|T07]]).
 - **Earth Engine:** projekt `tidal-velocity-494919-e2`, felhasználó `szaszfzsolt`.
-- **Projektmappa a gépen:** `C:\Users\Zsolt\hargita-terkep` (GitHub: szaszfzsolt/hargita-terkep)
+- **Projektmappa a gépen:** `C:\Users\Zsolt\hargita-terkep` (GitHub: szaszfzsolt/hargita-terkep). Munka előtt mindig: GitHub Desktop → Fetch origin → Pull origin.
 
-### ▶ Innen folytathatjuk (választani kell)
-1. **Saját webes térkép bővítése (GitHub Pages, `web/` mappa; a T04 az első darabja)** – a projekt eredeti fő célja ([[01 Kovetelmenyek]]): egy oldal rétegváltóval és községválasztóval, okostáblán és telefonon; a három app közös felülete.
-2. **T06 Vulkáni formák 3D-ben** (Csomád, Szent Anna-tó, Mohos) – gyors, látványos új téma.
-3. **T07 kis app** a két használható eredményből (2010 Olt, 2005 Nyikó-magyarázó).
+### ▶ Innen folytatjuk
+1. **Fajmegfigyelések (GBIF, iNaturalist – Bögöz élővilága):** folyamatban, a letöltők GitHub Actions-ben futnak ([[Uj adatforrasok|Új adatforrások]]).
+2. Utána választani: [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] (népességcsúcs, hó × magasság stb.) vagy a többi új adatforrás.
 
 ### Nyitott apróságok
 - Balánbánya (1,4 km²) és Tusnádfürdő (1,9 km²) területe a forrásadatban gyanúsan kicsi – ellenőrizni.
@@ -189,3 +196,4 @@
 - 2026-12-03: a településnevek forrásmegjelölése javítva: nem Szász Ferenc Zsolt gyűjtése, hanem Varga E. Árpád helységadatai (kia.hu) alapján készült lista (térkép Források panel, községlap lábléce, réteg-attribúció, README, szkriptmegjegyzések).
 - 2026-12-03 este – Ötletgyűjtés a meglévő adatokból (témák összekötése, új megjelenítési formák), első számokkal: népességcsúcs három hulláma (1941 / 1977 / 1992), 36 község kisebb, mint 1910-ben; a hó a 800–950 m-es községekben fogy a leggyorsabban. Lásd [[Otletek a meglevo adatokbol]]. **Zsolt:** válasszon, melyik induljon.
 - 2026-12-03 este – Új adatforrások felmérése („piackutatás”): 12 ingyenes forrás, tennivalólistával és három fő iránnyal (Parajd-esettanulmány, „fogy a nép, nő a falu”, hivatalos alapok). Lásd [[Uj adatforrasok]]. Zsolt döntése: a 8-assal (GBIF fajmegfigyelések) kezdünk.
+- 2026-12-03 este – Obsidian-jegyzetek összekötése: tartalomjegyzék a napló elején, „Kapcsolódó” sor minden jegyzet végén; a „Jelenlegi állapot” frissítve.

@@ -65,3 +65,6 @@ Amibe belefutottunk (vagy várhatóan belefutunk), és hogyan oldottuk meg.
 ### 2026-11-30 – Felülírt Earth Engine-app
 - Mi történt: a T01 app forrását a T02 kódja írta felül, két cím ugyanazt mutatta három hétig.
 - Megoldás: Apps → a jó app ceruzája → Overwrite with current contents of editor (a jó szkripttel a szerkesztőben) → Update. Frissítés előtt mindig nézd meg az App Details ablak címét és URL-jét.
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[U02 Earth Engine szkript futtatasa|U02 EE-szkript]] · [[Webes terkep|Webes térkép]]

@@ -27,3 +27,6 @@
 ## Későbbre
 - Tanórai változat (okostábla + telefon) kérdésekkel, a szemléltetők stílusában.
 - Sentinel-2 (20 m) részletes hóhatár egy-egy kiválasztott napon.
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[Temak attekintese|Témák áttekintése]] · [[Webes terkep|Webes térkép]] · [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]]

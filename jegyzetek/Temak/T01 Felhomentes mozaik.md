@@ -36,3 +36,6 @@ Kipróbálandó (egyenként, összehasonlítva):
 
 **Döntés (2026-11-05):** az élességteszt alapján az **E – legjobb pixel** változat nyert (`qualityMosaic('cs_cdf')`, júl 1 – aug 20, <30% felhő, CS+ ≥ 0,65). → `T01_app_v2.js`, `T01_alapterkep_v3.js`.
 Új réteg az appban: **Részletes légifotó (Google)** – csak megjelenítés, a kivágást sötétítő maszk adja.
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[Temak attekintese|Témák áttekintése]] · [[Webes terkep|Webes térkép]] · [[U02 Earth Engine szkript futtatasa|U02 EE-szkript]] · [[03 Buktatok es tanulsagok|Buktatók és tanulságok]]

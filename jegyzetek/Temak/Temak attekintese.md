@@ -17,3 +17,6 @@
 | Ú | [[Uj adatforrasok]] – új ingyenes adatok tennivalólistája (EGMS/Parajd, GHSL, ANCPI, HRL, Kohesio, GBIF…) | lásd a jegyzetet | 🔧 a GBIF (8.) folyamatban |
 
 Állapotok: ötlet → 🔧 folyamatban → ✅ kész (közzétett app) · ⏹ lezárva (részeredménnyel, app nélkül)
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[01 Kovetelmenyek|Követelmények]] · [[02 Adatforrasok|Adatforrások]] · [[Uj adatforrasok|Új adatforrások]]

@@ -56,3 +56,6 @@ Sorrendben, pipáld ki, ami megvan. Ha valahol elakadsz, írd le Claude-nak, hol
 
 **Munkamenet eleje:** Fetch origin → Pull origin (lejönnek Claude változtatásai)
 **Ha te írtál/pipáltál:** Summary kitöltése → Commit to main → Push origin
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[U02 Earth Engine szkript futtatasa|U02 EE-szkript]] · [[T01 Felhomentes mozaik|T01]]

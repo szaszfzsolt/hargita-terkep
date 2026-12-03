@@ -121,3 +121,6 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 2. Témarétegek beköltöztetése: T04 havas napok (községenként színezve), T02 vágások (EE-exportból PMTiles/PNG), T03 inverzió (MODIS éjszakai átlag).
 3. Saját 2025-ös Sentinel-2 mozaik (T01) exportja csempékké, előtte–utána csúszka (követelmény „szeretnénk”).
 4. Nyomtatható A4-es községlap, falu szintű nézet (Voronoi), T06 kiemelt 3D helyek (Csomád, Szent Anna-tó) könyvjelzőként.
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[Temak attekintese|Témák áttekintése]] · [[01 Kovetelmenyek|Követelmények]] · [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] · [[Uj adatforrasok|Új adatforrások]] · [[03 Buktatok es tanulsagok|Buktatók és tanulságok]]

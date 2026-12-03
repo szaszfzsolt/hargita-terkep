@@ -41,3 +41,6 @@ Forrás: Direcția Silvică Harghita (a megyei területrendezési tanulmány kö
 - [ ] ismert események ellenőrzése (pl. nagyobb széldöntések) – helyismeret kell!
 - [ ] évenkénti mozaikok előre kiszámolása assetként (gyorsítás, mint a T01-nél)
 - [ ] közzététel
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[Temak attekintese|Témák áttekintése]] · [[Webes terkep|Webes térkép]] · [[U02 Earth Engine szkript futtatasa|U02 EE-szkript]] · [[03 Buktatok es tanulsagok|Buktatók és tanulságok]]

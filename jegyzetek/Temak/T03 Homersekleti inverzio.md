@@ -88,3 +88,6 @@ A Landsat délelőtti (~10:30) mérése miatt a Δ mérsékelt; a hajnali inverz
   - Csíki-medence: 600 m ≈ −8,5 °C, 1000 m ≈ −7 °C → ≈ 1,5–2 °C. Átlag −7,5 °C, leghidegebb pont −10,2 °C.
   - Nyári éjszakák: Gyergyó ≈ +11…12 °C, majdnem vízszintes; Csík ≈ 12,5 → 10,5 °C felfelé. A nyári éjszakai görbe laposabb a normális lehűlésnél, ami összefügghet a nyári éjszakai hideglevegő-gyűléssel (ezt külön adatsor nélkül nem állítjuk biztosan).
 - Értelmezés: a Landsat-nap (2017-01-19, délelőtt) ≈ 5–6 °C-os különbséget mutat, az éjszakai átlag kisebbet, mert sok éjszakát átlagol, 1 km-en; az átlag azt mutatja, hogy az inverzió tartós jelenség. A mérés felszínhőmérséklet, nem 2 m-es léghőmérséklet.
+
+---
+**Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[Temak attekintese|Témák áttekintése]] · [[Webes terkep|Webes térkép]] · [[U02 Earth Engine szkript futtatasa|U02 EE-szkript]] · [[03 Buktatok es tanulsagok|Buktatók és tanulságok]]
