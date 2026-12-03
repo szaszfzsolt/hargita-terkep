@@ -95,6 +95,28 @@ h2:first-child{margin-top:4px}
 #hoPanel[hidden],#vagPanel[hidden],#invPanel[hidden],#utPanel[hidden]{display:none}
 #nepPanel{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
 #nepPanel[hidden],#iNepK[hidden]{display:none}
+#vedPanel{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+#vedPanel[hidden],#iVed[hidden]{display:none}
+#vedPanel .kapcs input{flex:none}
+#iVed{margin:8px 0}
+#iVed .szamok{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:6px}
+#iVed .szamok b{display:block;font-size:18px;color:var(--ink)}
+.vedjm{display:inline-block;width:20px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:2px;border:2px solid}
+.vedjm.sci{background:rgba(47,191,113,.45);border-color:#2fbf71}
+.vedjm.spa{background:repeating-linear-gradient(135deg,rgba(64,164,255,.75) 0 2px,transparent 2px 6px);border-color:#40a4ff;border-style:dashed}
+.vedjm.haz{background:rgba(255,176,0,.5);border-color:#ffb000}
+.vedarany{height:14px;border-radius:7px;background:var(--line);overflow:hidden;display:flex;margin:4px 0 2px}
+.vedarany i{display:block;height:100%}
+#vedLista{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-height:320px;overflow:auto}
+#vedLista h3{font-size:13px;margin:8px 0 2px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+#vedLista button,#iVed button.vt{flex:none;font:inherit;font-size:13.5px;line-height:1.25;text-align:left;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:5px 8px;display:flex;gap:8px;align-items:flex-start;width:100%;margin-bottom:4px}
+#vedLista button:hover,#iVed button.vt:hover{border-color:var(--acc)}
+#vedLista small,#iVed small{display:block;color:var(--mut);font-size:12px}
+#vedLista i,#iVed i.p{flex:none;width:12px;height:12px;border-radius:3px;margin-top:3px}
+.vedp{max-height:min(48vh,400px);overflow:auto;font-size:14px;line-height:1.35}
+.vedp .t{border-left:4px solid;padding:2px 0 2px 8px;margin:6px 0}
+.vedp .t b{display:block}
+.vedp .m{font-size:12.5px;opacity:.85}
 .nepmut{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:8px}
 .nepmut button{font:inherit;font-size:13.5px;line-height:1.2;min-height:42px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:3px 6px;text-align:left}
 .nepmut button[aria-pressed=true]{border:2px solid var(--acc);color:var(--acc);font-weight:700}
@@ -351,6 +373,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
         <div id="iHo" hidden></div>
         <div id="iVag" hidden></div>
         <div id="iNepK" hidden></div>
+        <div id="iVed" hidden></div>
         <div id="iIsk" hidden></div>
         <div style="font-size:14px;color:var(--mut);margin-bottom:6px" id="iFalvakCim"></div>
         <div class="falvak" id="iFalvak"></div>
@@ -367,6 +390,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
         <button data-tema="ut" aria-pressed="false">🚦 Közlekedés</button>
         <button data-tema="nep" aria-pressed="false">👥 Népesség</button>
         <button data-tema="isk" aria-pressed="false">🏫 Iskolahálózat</button>
+        <button data-tema="ved" aria-pressed="false">🌿 Védett területek</button>
       </div>
       <div id="hoPanel" hidden>
         <div class="szeg" role="group" aria-label="Mit mutasson">
@@ -445,6 +469,16 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
         <p class="hint" id="iskForras"></p>
       </div>
 
+      <div id="vedPanel" hidden>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kVedSci" checked> <span class="vedjm sci"></span> Natura 2000: élőhelyvédelmi (ROSCI)</label>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kVedSpa" checked> <span class="vedjm spa"></span> Natura 2000: madárvédelmi (ROSPA)</label>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kVedHaz" checked> <span class="vedjm haz"></span> Hazai védettség: nemzeti park, rezervátum, természeti emlék</label>
+        <div id="vedStat"></div>
+        <p class="hint" style="color:var(--ink);font-size:14px">A <b>Natura 2000</b> az Európai Unió védett területeinek hálózata. Kétféle van: az élőhelyvédelmi a ritka élőhelyeket, növényeket és állatokat védi, a madárvédelmi a madarakat. Itt nem tilos minden, gazdálkodni, kaszálni, fát vágni is lehet, de csak úgy, hogy a védett fajok ne sérüljenek. A <b>rezervátum</b> kisebb, és szigorúbban védett. Gyakran ugyanaz a hely többféleképpen is védett: kattints a térképre, és megtudod, mi érvényes ott.</p>
+        <div id="vedLista"></div>
+        <p class="hint">Határok: WDPA, Protected Planet (UNEP-WCMC és IUCN); a Natura 2000-kódok: Natura 2000 Románia jegyzéke. A rajzolt határ kissé egyszerűsítve, néhány tíz méter pontossággal.</p>
+      </div>
+
       <h2>Alaptérkép</h2>
       <div class="alapok" role="group" aria-label="Alaptérkép">
         <button data-alap="s2" aria-pressed="true">Műholdkép<br><small style="font-weight:400">Sentinel-2</small></button>
@@ -515,6 +549,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
     <li><b>Turistatérkép:</b> © OpenTopoMap (CC BY-SA), térképadatok © OpenStreetMap közreműködők.</li>
     <li><b>Községhatárok:</b> geoBoundaries (CC BY 4.0), egyszerűsítve.</li>
     <li><b>Településnevek:</b> Szász Ferenc Zsolt gyűjtése; koordináták és népesség: baza-de-date-localitati-romania (public domain).</li>
+    <li><b>Védett területek:</b> UNEP-WCMC és IUCN, Protected Planet: World Database on Protected Areas (WDPA), <a href="https://www.protectedplanet.net" target="_blank" rel="noopener">protectedplanet.net</a>, az Earth Engine „WCMC/WDPA/current/polygons” adatkészletéből. Nem kereskedelmi célra szabadon használható.</li>
     <li><b>Térképmotor:</b> MapLibre GL JS (BSD), betűk: Noto Sans (OFL).</li>
   </ul>
   <p style="font-size:14px;color:var(--mut)">A térkép alapjai (határok, nevek, motor) internet nélkül is betöltődnek, de a műholdkép és a domborzat csempéit a böngésző az internetről tölti le.</p>
@@ -653,6 +688,7 @@ function szovegSzin(){
   map.setPaintProperty('megye-hatar','line-color',sotet?'#ffffff':'#7a2f12');
   map.setPaintProperty('maszk','fill-opacity',sotet?0.5:0.35);
   if (typeof fnSzin==='function') fnSzin();
+  if (typeof vedSzin==='function') vedSzin();
 }
 function alap(a){
   allapot.alap=a;
@@ -712,6 +748,7 @@ function valaszt(nev, repul, faluNev){
   if (typeof vagInfo==='function') vagInfo();
   if (typeof nepInfo==='function') nepInfo();
   if (typeof iskInfo==='function') iskInfo();
+  if (typeof vedInfo==='function') vedInfo();
   try { history.replaceState(null,'','#'+encodeURIComponent(nev)); } catch(e){}
   if (repul!==false) map.fitBounds(bbox(f.geometry),{padding:panelPadding(),maxZoom:13,pitch:allapot.d3?55:0,duration:1400});
   if (faluNev) { var x=fl.filter(function(z){ return z.properties.n===faluNev; })[0]; if (x) setTimeout(function(){ faluMutat(x); },1500); }
@@ -724,6 +761,7 @@ function megyeVissza(){
   $('#info').classList.remove('lat');
   if (typeof nepInfo==='function') nepInfo();
   if (typeof iskInfo==='function') iskInfo();
+  if (typeof vedInfo==='function') vedInfo();
   try { history.replaceState(null,'',location.pathname+location.search); } catch(e){}
   map.fitBounds(MEGYE_BB,{padding:panelPadding(),pitch:allapot.d3?45:0,duration:1200});
 }
@@ -875,7 +913,7 @@ map.on('mousemove','kozseg-kitolt',function(e){
 map.on('mouseleave','kozseg-kitolt',function(){ if (hoverId!==null) map.setFeatureState({source:'kozsegek',id:hoverId},{hover:false}); hoverId=null; map.getCanvas().style.cursor=''; });
 map.on('click',function(e){
   if (meres.aktiv) { meresPont(e.lngLat); return; }
-  utPopup.remove();
+  utPopup.remove(); vedPopup.remove();
   var pad=8, box=[[e.point.x-pad,e.point.y-pad],[e.point.x+pad,e.point.y+pad]];
   if (utPontKattint(box)) return;
   if (allapot.tema==='nep' && NEP && nepFaluKattint(box)) return;
@@ -888,6 +926,7 @@ map.on('click',function(e){
   }
   if (allapot.tema==='nep' && NEP && nepKattint(box)) return;
   if (allapot.tema==='ut' && UT && utKattint(e)) return;
+  if (vedKattint(e)) return;
   if ((allapot.tema==='vag'||allapot.tema==='inv') && RET) { temaKattint(e.lngLat); return; }
   var k=map.queryRenderedFeatures(e.point,{layers:['kozseg-kitolt']});
   if (k.length){ if (k[0].properties.nev_hu!==allapot.kozseg) valaszt(k[0].properties.nev_hu); }
@@ -1237,7 +1276,7 @@ function idegen(){
   var cim=p.sz!==undefined?'⭐ '+p.n:p.e!==undefined?'▲ '+p.n:'💧 '+p.n;
   var reszlet=p.sz!==undefined?p.sz:p.e!==undefined?(p.v?'Vulkán':'Csúcs')+(p.e?', '+szam(p.e)+' m':'')+(p.ro&&p.ro!==p.n?' · románul: '+p.ro:''):'Tó'+(p.ro?' · románul: '+p.ro:'');
   lebegoAktiv=lebegoElemek?lebegoElemek.filter(function(o){ return o.f===legjobb.f; })[0]||null:null;
-  $('#idegen').innerHTML=(p.sz!==undefined?kepHtml(p.n,true):'')+'<div class="kicsi">Előtted, '+irany+' felé · kb. '+kmTxt(Math.round(legjobb.d/100)*100)+'-re</div><div class="cim">'+esc(cim)+'</div><div class="szoveg">'+esc(reszlet)+'</div>';
+  $('#idegen').innerHTML=(p.sz!==undefined?kepHtml(p.n,true):'')+'<div class="kicsi">Előtted, '+irany+' felé · kb. '+kmTxt(Math.round(legjobb.d/100)*100)+'-re</div><div class="cim">'+esc(cim)+'</div><div class="szoveg">'+esc(reszlet)+'</div>'+(typeof vedSor==='function'?vedSor(ll):'');
   $('#idegen').classList.add('lat');
   map.getSource('fn-kiemel').setData(legjobb.f);
 }
@@ -1981,11 +2020,149 @@ function iskInfo(){
 }
 document.querySelectorAll('[data-im]').forEach(function(b){ b.addEventListener('click',function(){ iskAll.m=b.dataset.im; utPopup.remove(); iskFrissit(); }); });
 
+/* ---------- Védett területek téma: Natura 2000 és hazai védettség ---------- */
+var VED=null;
+var VED_SZIN={sci:'#2fbf71',spa:'#40a4ff',np:'#ff8c1a',pn:'#ffb000',rez:'#ffb000',em:'#ffd23f',mas:'#ffb000'};
+var VED_NEV={sci:'Natura 2000 · élőhelyvédelmi',spa:'Natura 2000 · madárvédelmi',np:'Nemzeti park',pn:'Natúrpark',rez:'Rezervátum',em:'Természeti emlék',mas:'Védett terület'};
+var VED_HAZAI=['np','pn','rez','em','mas'];
+var vedPopup=new maplibregl.Popup({closeButton:true,closeOnClick:false,maxWidth:'340px',offset:10});
+function vedBetolt(kesz){ scriptBetolt('adat/vedett.js','HARGITA_VEDETT',function(){ VED=window.HARGITA_VEDETT; kesz(); }); }
+function vedReteg(){
+  if (map.getSource('ved')) return;
+  if (!map.hasImage('ved-sraff')) {
+    var c=document.createElement('canvas'); c.width=c.height=16; var g=c.getContext('2d');
+    g.strokeStyle='rgba(64,164,255,0.85)'; g.lineWidth=2.2;
+    for (var i=-16;i<=16;i+=8){ g.beginPath(); g.moveTo(i,16); g.lineTo(i+16,0); g.stroke(); }
+    map.addImage('ved-sraff',g.getImageData(0,0,16,16),{pixelRatio:1});
+  }
+  var pontok=VED.teruletek.features.filter(function(f){ return VED_HAZAI.indexOf(f.properties.k)>=0 && f.properties.km<3; }).map(function(f){
+    var b=f.properties.bb; return {type:'Feature',properties:f.properties,geometry:{type:'Point',coordinates:[(b[0]+b[2])/2,(b[1]+b[3])/2]}}; });
+  map.addSource('ved',{type:'geojson',data:VED.teruletek,attribution:'Védett területek: UNEP-WCMC és IUCN, Protected Planet (WDPA)'});
+  map.addSource('ved-pont',{type:'geojson',data:{type:'FeatureCollection',features:pontok}});
+  map.addSource('ved-kiemel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  var H=['in',['get','k'],['literal',VED_HAZAI]];
+  map.addLayer({id:'ved-sci',type:'fill',source:'ved',filter:['==',['get','k'],'sci'],layout:{visibility:'none'},paint:{'fill-color':'#2fbf71','fill-opacity':0.3}},'maszk');
+  map.addLayer({id:'ved-spa',type:'fill',source:'ved',filter:['==',['get','k'],'spa'],layout:{visibility:'none'},paint:{'fill-pattern':'ved-sraff','fill-opacity':0.75}},'maszk');
+  map.addLayer({id:'ved-haz',type:'fill',source:'ved',filter:H,layout:{visibility:'none'},paint:{'fill-color':['match',['get','k'],'np','#ff8c1a','#ffb000'],'fill-opacity':['match',['get','k'],'np',0.22,0.45]}},'maszk');
+  map.addLayer({id:'ved-sci-vonal',type:'line',source:'ved',filter:['==',['get','k'],'sci'],layout:{visibility:'none','line-join':'round'},paint:{'line-color':'#7dffb4','line-width':['interpolate',['linear'],['zoom'],8,1.2,13,2.6]}},'maszk');
+  map.addLayer({id:'ved-spa-vonal',type:'line',source:'ved',filter:['==',['get','k'],'spa'],layout:{visibility:'none','line-join':'round'},paint:{'line-color':'#8fd0ff','line-width':['interpolate',['linear'],['zoom'],8,1.2,13,2.4],'line-dasharray':[3,2]}},'maszk');
+  map.addLayer({id:'ved-haz-vonal',type:'line',source:'ved',filter:H,layout:{visibility:'none','line-join':'round'},paint:{'line-color':['match',['get','k'],'np','#ff8c1a','#ffcf4d'],'line-width':['interpolate',['linear'],['zoom'],8,['match',['get','k'],'np',2.4,1.4],13,['match',['get','k'],'np',4,2.6]]}},'maszk');
+  map.addLayer({id:'ved-pont',type:'circle',source:'ved-pont',maxzoom:12,layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,3.5,11,6],'circle-color':'#ffb000','circle-stroke-color':'#3a2500','circle-stroke-width':1.5}});
+  map.addLayer({id:'ved-pont-nev',type:'symbol',source:'ved-pont',minzoom:10,maxzoom:13,layout:{visibility:'none','text-field':['get','n'],'text-font':['Noto Sans Medium'],'text-size':12.5,'text-offset':[0,0.8],'text-anchor':'top','text-padding':2},paint:{'text-color':'#ffe08a','text-halo-color':'#2a1d00','text-halo-width':1.6}});
+  map.addLayer({id:'ved-kiemel',type:'line',source:'ved-kiemel',layout:{'line-join':'round'},paint:{'line-color':'#ffd23f','line-width':5,'line-opacity':0.95}});
+  vedSzin();
+}
+function vedSzin(){
+  if (!map.getLayer('ved-sci')) return;
+  var sotet=SOTET_ALAP[allapot.alap];
+  map.setPaintProperty('ved-sci-vonal','line-color',sotet?'#7dffb4':'#11803f');
+  map.setPaintProperty('ved-spa-vonal','line-color',sotet?'#8fd0ff':'#1565b8');
+  map.setPaintProperty('ved-pont-nev','text-color',sotet?'#ffe08a':'#6b4300');
+  map.setPaintProperty('ved-pont-nev','text-halo-color',sotet?'#2a1d00':'rgba(255,255,255,0.92)');
+}
+function vedLathatok(){ var be=allapot.tema==='ved'&&VED; return {sci:be&&$('#kVedSci').checked, spa:be&&$('#kVedSpa').checked, haz:be&&$('#kVedHaz').checked}; }
+function vedFrissit(){
+  var l=vedLathatok(), vis=function(b){ return b?'visible':'none'; };
+  if (map.getLayer('ved-sci')) {
+    ['ved-sci','ved-sci-vonal'].forEach(function(id){ map.setLayoutProperty(id,'visibility',vis(l.sci)); });
+    ['ved-spa','ved-spa-vonal'].forEach(function(id){ map.setLayoutProperty(id,'visibility',vis(l.spa)); });
+    ['ved-haz','ved-haz-vonal','ved-pont','ved-pont-nev'].forEach(function(id){ map.setLayoutProperty(id,'visibility',vis(l.haz)); });
+    if (allapot.tema!=='ved') { map.getSource('ved-kiemel').setData({type:'FeatureCollection',features:[]}); vedPopup.remove(); }
+  }
+  vedInfo();
+  if (allapot.tema!=='ved'||!VED) return;
+  var M=VED.megye, sz=function(x){ return Math.round(x/M.km*1000)/10; };
+  $('#vedStat').innerHTML='<div style="font-weight:700;margin-top:6px">Hargita megye '+szam(M.km)+' km²-éből</div>'+
+    '<div class="vedarany" title="Natura 2000"><i style="width:'+sz(M.n2k)+'%;background:#2fbf71"></i></div>'+
+    '<div style="font-size:14px"><b>'+szam(M.n2k)+' km² ('+szam(sz(M.n2k))+'%) Natura 2000</b> terület, ebből élőhelyvédelmi '+szam(M.sci)+' km², madárvédelmi '+szam(M.spa)+' km² (a kettő sok helyen fedi egymást).</div>'+
+    '<div class="vedarany" title="Hazai védettség"><i style="width:'+Math.max(0.6,sz(M.hazai))+'%;background:#ffb000"></i></div>'+
+    '<div style="font-size:14px"><b>'+szam(M.hazai)+' km² ('+szam(sz(M.hazai))+'%)</b> hazai védettség (nemzeti park, rezervátum, természeti emlék).</div>'+
+    '<p class="hint" style="margin-top:4px">Összehasonlításul: Románia területének kb. negyede Natura 2000.</p>';
+  var csop=[['sci','🌿 Natura 2000: élőhelyvédelmi'],['spa','🐦 Natura 2000: madárvédelmi'],['haz','🏞 Hazai védettség']], o='';
+  csop.forEach(function(c){
+    var fs=VED.teruletek.features.filter(function(f){ return c[0]==='haz'?VED_HAZAI.indexOf(f.properties.k)>=0:f.properties.k===c[0]; })
+      .sort(function(a,b){ return b.properties.mkm-a.properties.mkm; });
+    if (!fs.length) return;
+    o+='<h3>'+c[1]+' ('+fs.length+')</h3>'+fs.map(function(f){ var p=f.properties;
+      return '<button type="button" data-vid="'+p.id+'"><i style="background:'+VED_SZIN[p.k]+'"></i><span>'+esc(p.n)+'<small>'+(p.kod?p.kod+' · ':'')+(c[0]==='haz'?VED_NEV[p.k]+' · ':'')+vedKm(p)+'</small></span></button>'; }).join('');
+  });
+  $('#vedLista').innerHTML=o;
+  $('#vedLista').querySelectorAll('[data-vid]').forEach(function(b){ b.addEventListener('click',function(){ vedMutat(+b.dataset.vid); }); });
+}
+function vedKm(p){ var v=function(x){ return x<10?szam(Math.round(x*10)/10):szam(Math.round(x)); }; return p.mkm<p.km-0.5?v(p.mkm)+' km² a megyében (összesen '+v(p.km)+' km²)':v(p.km)+' km²'; }
+function vedTerulet(id){ return VED.teruletek.features.filter(function(f){ return f.properties.id===id; })[0]; }
+function vedMutat(id){
+  var f=vedTerulet(id); if (!f) return;
+  var p=f.properties, k=p.k==='sci'?'#kVedSci':p.k==='spa'?'#kVedSpa':'#kVedHaz';
+  if (!$(k).checked){ $(k).checked=true; vedFrissit(); }
+  korStop(); mobilCsuk();
+  map.getSource('ved-kiemel').setData(f);
+  map.fitBounds([[p.bb[0],p.bb[1]],[p.bb[2],p.bb[3]]],{padding:panelPadding(),maxZoom:13.5,pitch:allapot.d3?55:0,duration:1300});
+  vedPopup.setLngLat([(p.bb[0]+p.bb[2])/2,(p.bb[1]+p.bb[3])/2]).setHTML('<div class="vedp">'+vedHtml(p,true)+'</div>').addTo(map);
+}
+function vedHtml(p,hosszu){
+  return '<div class="t" style="border-color:'+VED_SZIN[p.k]+'"><b>'+esc(p.n)+'</b><div class="m">'+VED_NEV[p.k]+(p.kod?' · '+p.kod:'')+(p.ev?' · '+p.ev+' óta':'')+' · '+vedKm(p)+'</div>'+
+    (p.n!==p.ro?'<div class="m">Románul: '+esc(p.ro)+'</div>':'')+
+    (hosszu||p.sz?'<div style="margin-top:3px">'+esc(p.sz||p.ksz)+'</div>':'')+(hosszu&&p.sz?'<div class="m" style="margin-top:2px">'+esc(p.ksz)+'</div>':'')+'</div>';
+}
+// Pont a sokszögben (GeoJSON Polygon / MultiPolygon), lyukakkal együtt
+function pontBenne(ll,geom){
+  function gyuru(r){ var b=false; for (var i=0,j=r.length-1;i<r.length;j=i++){ var xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1]; if (((yi>ll[1])!==(yj>ll[1])) && (ll[0]<(xj-xi)*(ll[1]-yi)/(yj-yi)+xi)) b=!b; } return b; }
+  function poli(P){ if (!gyuru(P[0])) return false; for (var i=1;i<P.length;i++) if (gyuru(P[i])) return false; return true; }
+  if (geom.type==='Polygon') return poli(geom.coordinates);
+  if (geom.type==='MultiPolygon') return geom.coordinates.some(poli);
+  if (geom.type==='GeometryCollection') return geom.geometries.some(function(g){ return pontBenne(ll,g); });
+  return false;
+}
+function vedItt(ll,mind){
+  var l=vedLathatok();
+  return VED.teruletek.features.filter(function(f){ var k=f.properties.k, lat=k==='sci'?l.sci:k==='spa'?l.spa:l.haz; var b=f.properties.bb;
+    return (mind||lat) && ll[0]>=b[0]&&ll[0]<=b[2]&&ll[1]>=b[1]&&ll[1]<=b[3] && pontBenne(ll,f.geometry); })
+    .sort(function(a,b){ return a.properties.km-b.properties.km; });
+}
+function vedKattint(e){
+  if (allapot.tema!=='ved'||!VED) return false;
+  var ll=[e.lngLat.lng,e.lngLat.lat], box=[[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]];
+  var pt=map.getLayer('ved-pont')?map.queryRenderedFeatures(box,{layers:['ved-pont']}):[];
+  var fs=pt.length?[vedTerulet(pt[0].properties.id)]:vedItt(ll);
+  var nev=kozsegItt(e.lngLat), gomb=nev&&nev!==allapot.kozseg?'<button class="pGomb" data-k="'+esc(nev)+'">→ '+esc(nev)+' kiválasztása</button>':'';
+  var h;
+  if (!fs.length) { h='<b>Itt nincs védett terület</b><div class="m" style="opacity:.85">(a bekapcsolt rétegek szerint)</div>'; map.getSource('ved-kiemel').setData({type:'FeatureCollection',features:[]}); }
+  else {
+    h=(fs.length>1?'<b>Itt '+fs.length+'-féle védettség érvényes egyszerre:</b>':'')+fs.map(function(f){ return vedHtml(f.properties,fs.length===1); }).join('');
+    map.getSource('ved-kiemel').setData(fs[0]);
+  }
+  vedPopup.setLngLat(e.lngLat).setHTML('<div class="vedp">'+h+'</div>'+gomb).addTo(map);
+  var b=vedPopup.getElement().querySelector('.pGomb'); if (b) b.addEventListener('click',function(){ vedPopup.remove(); valaszt(b.dataset.k); });
+  return true;
+}
+function vedInfo(){
+  var el=$('#iVed');
+  if (allapot.tema!=='ved' || !VED || !allapot.kozseg || !VED.kozseg[allapot.kozseg]) { el.hidden=true; return; }
+  var k=VED.kozseg[allapot.kozseg];
+  var o='<div style="font-weight:700;margin-bottom:4px">🌿 Védett területek a községben</div>'+
+    '<div class="szamok"><div>Natura 2000<b style="color:#1d9a57">'+szam(k.n2k)+'%</b></div><div>bármilyen védettség<b>'+szam(k.barmi)+'%</b></div></div>';
+  if (!k.t.length) o+='<p class="hint">A község területén nincs védett terület.</p>';
+  else o+=k.t.map(vedTerulet).filter(Boolean).sort(function(a,b){ return a.properties.km-b.properties.km; }).map(function(f){ var p=f.properties;
+    return '<button type="button" class="vt" data-vid="'+p.id+'"><i class="p" style="background:'+VED_SZIN[p.k]+'"></i><span>'+esc(p.n)+'<small>'+VED_NEV[p.k]+(p.kod?' · '+p.kod:'')+'</small></span></button>'; }).join('');
+  el.innerHTML=o; el.hidden=false;
+  el.querySelectorAll('[data-vid]').forEach(function(b){ b.addEventListener('click',function(){ vedMutat(+b.dataset.vid); }); });
+}
+// az idegenvezetőnek: milyen védettség alatt áll a megnevezett hely
+function vedSor(ll){
+  if (allapot.tema!=='ved' || !VED) return '';
+  var fs=vedItt(ll,true); if (!fs.length) return '';
+  var n2k=fs.filter(function(f){ return f.properties.k==='sci'||f.properties.k==='spa'; }), haz=fs.filter(function(f){ return VED_HAZAI.indexOf(f.properties.k)>=0; });
+  return '<div class="szoveg" style="margin-top:4px">🌿 '+(haz.length?esc(VED_NEV[haz[0].properties.k])+': '+esc(haz[0].properties.n)+(n2k.length?' · ':''):'')+(n2k.length?'Natura 2000: '+esc(n2k[n2k.length-1].properties.n):'')+'</div>';
+}
+['#kVedSci','#kVedSpa','#kVedHaz'].forEach(function(id){ $(id).addEventListener('change',function(){ vedPopup.remove(); vedFrissit(); }); });
+
 function tema(t){
   allapot.tema=t; popup.remove();
   document.querySelectorAll('[data-tema]').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.tema===t); });
   $('#hoPanel').hidden = t!=='ho'; $('#vagPanel').hidden = t!=='vag'; $('#invPanel').hidden = t!=='inv';
-  $('#utPanel').hidden = t!=='ut'; $('#nepPanel').hidden = t!=='nep'; $('#iskPanel').hidden = t!=='isk';
+  $('#utPanel').hidden = t!=='ut'; $('#nepPanel').hidden = t!=='nep'; $('#iskPanel').hidden = t!=='isk'; $('#vedPanel').hidden = t!=='ved';
+  if (t==='ved') vedBetolt(function(){ vedReteg(); vedFrissit(); }); else vedFrissit();
   if (t==='isk') iskBetolt(function(){ iskReteg(); iskFrissit(); }); else iskFrissit();
   if (t==='nep') nepBetolt(function(){ nepReteg(); nepFrissit(); }); else nepFrissit();
   if (t==='ut') utBetolt(function(){ utReteg(); utFrissit(); }); else utFrissit();

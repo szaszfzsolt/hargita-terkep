@@ -53,3 +53,4 @@ Minden használt adat ide kerül: honnan, milyen felbontás, milyen licenc, mely
 | 2026-11-30 | Webes térkép háttérrétegei (csempék, nem tároljuk) | EOX Sentinel-2 cloudless 2018/2020/2022/2024; Esri World Imagery; OpenTopoMap; AWS Terrain Tiles (Mapzen Joerd, terrarium) a domborzathoz és a 3D-hez | `web/terkep.html` |
 | 2026-11-30 | Határok és nevek a webes térképhez | a `adatok/kesz/` fájljai, mapshaper-rel 12%-ra egyszerűsítve (`web/adat/`), betűk: Noto Sans (protomaps/basemaps-assets, OFL) | `web/adat/adat.js`, `betuk.js` |
 | 2026-12-01 | Webes térkép témarétegei | EE-assetek (T02_s2_nyar_*, Hansen GFC v1.12, T03_st_*, T03_modis_*) → W01 GeoTIFF (Drive) → saját csempék | `web/retegek/` |
+| 2026-12-03 | Védett területek (Natura 2000, nemzeti park, rezervátumok) | WDPA, Protected Planet (UNEP-WCMC, IUCN), EE „WCMC/WDPA/current/polygons” → W02 GeoJSON (Drive) → `szkriptek/web/vedett_adat.py` | `web/adat/vedett.js` |
