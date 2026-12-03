@@ -340,7 +340,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
 /* ---------- nyomtatható községlap ---------- */
 #lapKeret{display:none;position:fixed;inset:0;z-index:50;background:#3b4652;overflow:auto;padding:70px 16px 30px}
 #lapKeret.nyitva{display:block}
-#lapEszk{position:fixed;top:0;left:0;right:0;z-index:51;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;background:#1d2733;color:#fff;font-size:15px}
+#lapEszk{position:fixed;top:0;left:0;right:0;z-index:51;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px;background:#1d2733;color:#fff;font-size:15px}
 #lapEszk button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
 #lapEszk button.masod{background:transparent}
 #lap{width:210mm;height:297mm;display:flex;flex-direction:column;overflow:hidden;margin:0 auto;background:#fff;color:#14202c;padding:11mm 11mm 9mm;font:10pt/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 10px 40px #0008;color-scheme:light}
@@ -620,7 +620,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
 </div>
 
 <div id="lapKeret" aria-hidden="true">
-  <div id="lapEszk"><span id="lapAll">Készül a lap…</span><button id="bLapNyomtat" disabled>🖨 Nyomtatás / mentés PDF-be</button><button id="bLapBezar" class="masod">Bezár</button></div>
+  <div id="lapEszk"><span id="lapAll">Készül a lap…</span><button id="bLapPdf" disabled>⬇ Mentés PDF-be</button><button id="bLapNyomtat" disabled>🖨 Nyomtatás</button><button id="bLapBezar" class="masod">Bezár</button></div>
   <div id="lap"></div>
 </div>
 <dialog id="forrasok">
@@ -1160,7 +1160,7 @@ function lapKeszit(){
   var nev=allapot.kozseg; if(!nev) return;
   var f=kozsegNev[nev], p=f.properties;
   $('#lapKeret').classList.add('nyitva'); $('#lapKeret').setAttribute('aria-hidden','false');
-  $('#lapAll').textContent='Készül a térkép…'; $('#bLapNyomtat').disabled=true;
+  $('#lapAll').textContent='Készül a térkép…'; $('#bLapNyomtat').disabled=true; $('#bLapPdf').disabled=true;
   $('#lap').innerHTML='<p style="padding:40mm 0;text-align:center;color:#4d6178">A térkép rajzolása… (néhány másodperc)</p>';
   // a laphoz kellő adatok: népesség (2011, 2021, felekezetek), régi népszámlálások, QR-kód
   var vart=2, terkep=null, adatKesz=false;
@@ -1378,11 +1378,31 @@ function lapRajz(nev,p,tk){
   o+='<div class="lab" style="margin-top:2mm">Források: '+esc(ALAP_FORRAS[allapot.alap]())+' · Községhatárok: geoBoundaries (CC BY 4.0) · Településnevek: Varga E. Árpád gyűjtése alapján · Népesség: INS (2011, 2021)'+(M?', Varga E. Árpád: Erdély etnikai és felekezeti statisztikája':'')+(tf[allapot.tema]&&allapot.tema!=='nep'?' · '+tf[allapot.tema]:'')+'<br>Készült a Hargita megye térképe oldalon: szaszfzsolt.github.io/hargita-terkep/terkep.html#'+esc(nev)+(GYANUS[nev]?' · (?) A határ forrásadata ennél a városnál bizonytalan.':'')+'</div>';
   $('#lap').innerHTML=o;
   requestAnimationFrame(function(){ requestAnimationFrame(lapTemaIgazit); }); // a végleges elrendezés után mérjünk
-  $('#lapAll').textContent='A lap elkészült. Nyomtatáskor válaszd: A4, álló, „Háttérgrafika” bekapcsolva.';
-  $('#bLapNyomtat').disabled=false;
+  $('#lapAll').textContent='A lap elkészült. Nyomtatáskor: A4, álló, „Háttérgrafika” bekapcsolva.';
+  $('#bLapNyomtat').disabled=false; $('#bLapPdf').disabled=false;
 }
 $('#bNyomtat').addEventListener('click',lapKeszit);
 $('#bLapNyomtat').addEventListener('click',function(){ window.print(); });
+// Közvetlen PDF-letöltés: a lapot képpé alakítjuk (html2canvas-pro), és egy A4-es PDF-oldalra tesszük (jsPDF).
+// Nem kell hozzá a nyomtatási ablak „Mentés PDF-ként” célja, ami sok gépen nincs meg.
+$('#bLapPdf').addEventListener('click',function(){
+  var gomb=this, all=$('#lapAll'), regi=all.textContent, nev=allapot.kozseg||'kozseg';
+  gomb.disabled=true; all.textContent='Készül a PDF… (néhány másodperc)';
+  var vege=function(szoveg){ gomb.disabled=false; all.textContent=szoveg||regi; };
+  var n=2, hiba=function(){ vege('A PDF nem készült el. Használd a Nyomtatás gombot.'); };
+  var tovabb=function(){ if(--n) return;
+    var lap=$('#lap');
+    html2canvas(lap,{scale:2.6,backgroundColor:'#ffffff',logging:false,windowWidth:Math.max(lap.scrollWidth+40,document.documentElement.clientWidth)}).then(function(c){
+      var pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+      pdf.setProperties({title:nev+' – községlap',subject:'Hargita megye térképe',creator:'szaszfzsolt.github.io/hargita-terkep'});
+      pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
+      pdf.save(nev+' községlap.pdf');
+      vege('A PDF letöltődött: '+nev+' községlap.pdf');
+    }).catch(hiba);
+  };
+  scriptBetolt('lib/pdf/html2canvas-pro.min.js','html2canvas',tovabb,hiba);
+  scriptBetolt('lib/pdf/jspdf.umd.min.js','jspdf',tovabb,hiba);
+});
 $('#bLapBezar').addEventListener('click',function(){ $('#lapKeret').classList.remove('nyitva'); $('#lapKeret').setAttribute('aria-hidden','true'); });
 
 /* ---------- Fogyó hó téma ---------- */
