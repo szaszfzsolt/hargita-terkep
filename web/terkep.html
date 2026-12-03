@@ -97,6 +97,33 @@ h2:first-child{margin-top:4px}
 #nepPanel[hidden],#iNepK[hidden]{display:none}
 #vedPanel{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
 #vedPanel[hidden],#iVed[hidden]{display:none}
+#eloPanel{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+#eloPanel[hidden],#iElo[hidden]{display:none}
+#eloCs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+#eloCs button{font:inherit;font-size:13px;min-height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:2px 7px}
+#eloCs button small{color:var(--mut);font-size:11px}
+#eloCs button[aria-pressed=true]{border:2px solid var(--acc);color:var(--acc);font-weight:700}
+.eloszam{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0}
+.eloszam b{display:block;font-size:19px;color:var(--ink)}
+.elolista{margin:4px 0;padding-left:20px;font-size:13.5px;line-height:1.35}
+.elolista small{color:var(--mut)}
+.elovt{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 4px;background:#2fbf7133;color:light-dark(#11803f,#7dffb4)}
+.elovt.piros{background:#e5484d33;color:light-dark(#b4232a,#ff9a9e)}
+.eloev{display:flex;align-items:flex-end;gap:1px;height:56px;margin-top:4px;border-bottom:1px solid var(--line)}
+.eloev i{flex:1;background:#36a98a;border-radius:2px 2px 0 0;min-width:2px}
+.eloevsk{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.elosav{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;font-size:13px;align-items:center;margin-top:4px}
+.elosav .sv i{display:block;height:11px;border-radius:3px}
+.elosav b{font-weight:600;font-variant-numeric:tabular-nums}
+.elogal{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin:6px 0}
+.elogal.kicsi{grid-template-columns:repeat(3,1fr)}
+.elogal figure{margin:0;font-size:12px;line-height:1.2}
+.elogal figcaption small{color:var(--mut)}
+.elokep{display:block}
+.elokep img{display:block;object-fit:cover;border-radius:6px;background:var(--line);max-width:100%}
+#iElo{margin:4px 0 10px;padding:8px 10px;border-radius:8px;background:light-dark(#eef7f0,#1d2e24);font-size:14px}
+#iElo h4{margin:2px 0 3px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.elogomb{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:600;min-height:44px;margin-top:8px;border:2px solid var(--acc);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:6px 8px}
 #vedPanel .kapcs input{flex:none}
 #iVed{margin:8px 0}
 #iVed .szamok{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:6px}
@@ -419,6 +446,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
         <div id="iNepK" hidden></div>
         <div id="iVed" hidden></div>
         <div id="iIsk" hidden></div>
+        <div id="iElo" hidden></div>
         <div style="font-size:14px;color:var(--mut);margin-bottom:6px" id="iFalvakCim"></div>
         <div class="falvak" id="iFalvak"></div>
         <button id="bNyomtat">🖨 Nyomtatható községlap (A4)</button>
@@ -435,6 +463,7 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
         <button data-tema="nep" aria-pressed="false">👥 Népesség</button>
         <button data-tema="isk" aria-pressed="false">🏫 Iskolahálózat</button>
         <button data-tema="ved" aria-pressed="false">🌿 Védett területek</button>
+        <button data-tema="elo" aria-pressed="false">🦋 Élővilág</button>
       </div>
       <div id="hoPanel" hidden>
         <div class="szeg" role="group" aria-label="Mit mutasson">
@@ -521,6 +550,16 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
         <p class="hint" style="color:var(--ink);font-size:14px">A <b>Natura 2000</b> az Európai Unió védett területeinek hálózata. Kétféle van: az élőhelyvédelmi a ritka élőhelyeket, növényeket és állatokat védi, a madárvédelmi a madarakat. Itt nem tilos minden, gazdálkodni, kaszálni, fát vágni is lehet, de csak úgy, hogy a védett fajok ne sérüljenek. A <b>rezervátum</b> kisebb, és szigorúbban védett. Gyakran ugyanaz a hely többféleképpen is védett: kattints a térképre, és megtudod, mi érvényes ott.</p>
         <div id="vedLista"></div>
         <p class="hint">Határok: WDPA, Protected Planet (UNEP-WCMC és IUCN); a Natura 2000-kódok: Natura 2000 Románia jegyzéke. A rajzolt határ kissé egyszerűsítve, néhány tíz méter pontossággal.</p>
+      </div>
+      <div id="eloPanel" hidden>
+        <div class="nepmut" role="group" aria-label="Mit mutasson">
+          <button data-em="megye" aria-pressed="true">🗺 Megfigyelések a megyében</button>
+          <button data-em="bogoz" aria-pressed="false">🏫 Bögöz község élővilága</button>
+        </div>
+        <div id="eloCs" role="group" aria-label="Élőlénycsoport"></div>
+        <div id="eloJm"></div>
+        <p class="hint" id="eloSzoveg" style="color:var(--ink);font-size:14px"></p>
+        <div id="eloExtra"></div>
       </div>
 
       <h2>Alaptérkép</h2>
@@ -793,6 +832,7 @@ function valaszt(nev, repul, faluNev){
   if (typeof nepInfo==='function') nepInfo();
   if (typeof iskInfo==='function') iskInfo();
   if (typeof vedInfo==='function') vedInfo();
+  if (typeof eloInfo==='function') eloInfo();
   try { history.replaceState(null,'','#'+encodeURIComponent(nev)); } catch(e){}
   if (repul!==false) map.fitBounds(bbox(f.geometry),{padding:panelPadding(),maxZoom:13,pitch:allapot.d3?55:0,duration:1400});
   if (faluNev) { var x=fl.filter(function(z){ return z.properties.n===faluNev; })[0]; if (x) setTimeout(function(){ faluMutat(x); },1500); }
@@ -806,6 +846,7 @@ function megyeVissza(){
   if (typeof nepInfo==='function') nepInfo();
   if (typeof iskInfo==='function') iskInfo();
   if (typeof vedInfo==='function') vedInfo();
+  if (typeof eloInfo==='function') eloInfo();
   try { history.replaceState(null,'',location.pathname+location.search); } catch(e){}
   map.fitBounds(MEGYE_BB,{padding:panelPadding(),pitch:allapot.d3?45:0,duration:1200});
 }
@@ -957,11 +998,12 @@ map.on('mousemove','kozseg-kitolt',function(e){
 map.on('mouseleave','kozseg-kitolt',function(){ if (hoverId!==null) map.setFeatureState({source:'kozsegek',id:hoverId},{hover:false}); hoverId=null; map.getCanvas().style.cursor=''; });
 map.on('click',function(e){
   if (meres.aktiv) { meresPont(e.lngLat); return; }
-  utPopup.remove(); vedPopup.remove();
+  utPopup.remove(); vedPopup.remove(); eloPopup.remove();
   var pad=8, box=[[e.point.x-pad,e.point.y-pad],[e.point.x+pad,e.point.y+pad]];
   if (utPontKattint(box)) return;
   if (allapot.tema==='nep' && NEP && nepFaluKattint(box)) return;
   if (allapot.tema==='isk' && ISK && iskKattint(box)) return;
+  if (allapot.tema==='elo' && ELO && eloKattint(e)) return;
   var f=map.queryRenderedFeatures(box,{layers:['falu-pont','nevek-falu','nevek-valasztott','nevek-kiemelt']});
   if (f.length){ faluPopup({geometry:f[0].geometry,properties:f[0].properties}); return; }
   if (fnBe && map.getLayer('fn-hely')) {
@@ -1225,7 +1267,7 @@ function lapFelekezet(k,m){
 }
 // A jobb hasáb: a bekapcsolt téma jelmagyarázata és a község adatai (a képernyőn látható kártyákból)
 var LAP_TEMA={vag:{jm:'#vagJm',sz:'#vagSzoveg',k:'#iVag',p:'#vagPanel',szUtan:1},inv:{sz:'#invSzoveg',p:'#invPanel'},ut:{jm:'#utPanel .utjm',sz:'#utSzoveg',p:'#utPanel'},
-  nep:{jm:'#nepJm',sz:'#nepSzoveg',k:'#iNepK',p:'#nepPanel'},isk:{k:'#iIsk',p:'#iskPanel'},ved:{k:'#iVed',p:'#vedPanel'}};
+  nep:{jm:'#nepJm',sz:'#nepSzoveg',k:'#iNepK',p:'#nepPanel'},isk:{k:'#iIsk',p:'#iskPanel'},ved:{k:'#iVed',p:'#vedPanel'},elo:{jm:'#eloJm',sz:'#eloSzoveg',k:'#iElo',p:'#eloPanel'}};
 function lapKlon(sel,maga){
   var el=$(sel); if(!el || el.hidden || !el.innerHTML.trim()) return '';
   var d=document.createElement('div'); d.innerHTML=maga?el.outerHTML:el.innerHTML;
@@ -2322,7 +2364,7 @@ function vedHtml(p,hosszu){
       o+='<details><summary>Teljes lista: '+(n?n+' védett faj, ':'')+mv.eh.length+' élőhelytípus</summary>'+
         mv.csop.map(function(c){ return '<p><b>'+c[0]+' '+esc(c[1])+':</b> '+c[2].map(esc).join(', ')+'</p>'; }).join('')+
         (mv.eh.length?'<p><b>🌿 Élőhelyek:</b> '+mv.eh.map(esc).join(', ')+'</p>':'')+
-        '<p class="m">Forrás: Hargita megye területrendezési terve (PATJ, 2023), a Natura 2000-adatlapok alapján.</p></details>';
+        '<p class="m">Forrás: Hargita megye területrendezési terve (PATJ, 2023), a Natura 2000-adatlapok alapján.</p></details>'+eloVedSor(p);
       o+='<div class="m" style="margin-top:3px">'+esc(p.ksz)+'</div>';
     }
   } else if (mv && mv.tip) {
@@ -2387,12 +2429,158 @@ function vedSor(ll){
 }
 ['#kVedSci','#kVedSpa','#kVedHaz'].forEach(function(id){ $(id).addEventListener('change',function(){ vedPopup.remove(); vedFrissit(); }); });
 
+/* ---------- Élővilág téma: GBIF-megfigyelések (megye) és a bögözi iNaturalist-projekt ---------- */
+var ELO=null, ELO_VED=null, eloAll={m:'megye', cs:''};
+var ELO_SKALA={megye:[1,'#fff3b0',5,'#c7e9a0',20,'#7fcf8f',60,'#36a98a',150,'#1d7a85',400,'#24466e'],
+               bogoz:[1,'#fff3b0',3,'#c7e9a0',8,'#7fcf8f',20,'#36a98a',45,'#1d7a85',90,'#24466e']};
+var eloPopup=new maplibregl.Popup({closeButton:true,closeOnClick:false,maxWidth:'360px',offset:10});
+function eloBetolt(kesz){
+  scriptBetolt('adat/elovilag.js','HARGITA_ELO',function(){
+    ELO=window.HARGITA_ELO; ELO.CS={}; ELO.csoportok.forEach(function(c){ ELO.CS[c[0]]={e:c[1],n:c[2]}; });
+    if (!ELO.gbif) { eloAll.m='bogoz'; var mb=$('[data-em="megye"]'); if (mb) mb.hidden=true; }
+    if (!ELO.bogoz) { var bb=$('[data-em="bogoz"]'); if (bb) bb.hidden=true; }
+    kesz();
+  });
+}
+function eloVedBetolt(kesz){ scriptBetolt('adat/elovilag_ved.js','HARGITA_ELO_VED',function(){ ELO_VED=window.HARGITA_ELO_VED; kesz(); },kesz); }
+function eloForras(){ return eloAll.m==='bogoz'?ELO.bogoz:ELO.gbif; }
+// a négyzetek fajszáma a kiválasztott csoportra
+function eloRacsAdat(){
+  var F=eloForras(); if (!F) return {type:'FeatureCollection',features:[]};
+  var faj=eloAll.m==='bogoz'?F.taxonok:F.fajok, cf=eloAll.m==='bogoz'?F.cfaj:F.cfajok, cs=eloAll.cs;
+  F.racs.features.forEach(function(f){
+    var l=cf[f.properties.id], fs=0, n=0;
+    l.forEach(function(x){ if (!cs||faj[x[0]][2]===cs){ fs++; n+=x[1]; } });
+    f.properties.fs=fs; f.properties.ns=n;
+  });
+  return {type:'FeatureCollection',features:F.racs.features.filter(function(f){ return f.properties.fs>0; })};
+}
+function eloReteg(){
+  if (map.getSource('elo-racs')) return;
+  map.addSource('elo-racs',{type:'geojson',data:{type:'FeatureCollection',features:[]},attribution:'Élővilág: GBIF.org, iNaturalist'});
+  map.addLayer({id:'elo-racs',type:'fill',source:'elo-racs',layout:{visibility:'none'},paint:{'fill-color':'#7fcf8f','fill-opacity':0.72}},'maszk');
+  map.addLayer({id:'elo-racs-vonal',type:'line',source:'elo-racs',layout:{visibility:'none'},paint:{'line-color':'rgba(20,40,50,0.45)','line-width':['interpolate',['linear'],['zoom'],8,0.2,13,0.9]}},'maszk');
+  map.addSource('elo-kiemel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  map.addLayer({id:'elo-kiemel',type:'line',source:'elo-kiemel',paint:{'line-color':'#ffd23f','line-width':3.5}});
+}
+function eloFrissit(){
+  var be=allapot.tema==='elo' && ELO;
+  if (!map.getLayer('elo-racs')) { eloInfo(); return; }
+  ['elo-racs','elo-racs-vonal','elo-kiemel'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be?'visible':'none'); });
+  document.querySelectorAll('[data-em]').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.em===eloAll.m); });
+  if (!be) { eloPopup.remove(); eloInfo(); return; }
+  var F=eloForras();
+  if (!F) { $('#eloSzoveg').textContent='Ehhez a nézethez még nincs adat.'; $('#eloJm').innerHTML=''; $('#eloExtra').innerHTML=''; map.getSource('elo-racs').setData({type:'FeatureCollection',features:[]}); return; }
+  map.getSource('elo-racs').setData(eloRacsAdat());
+  map.getSource('elo-kiemel').setData({type:'FeatureCollection',features:[]});
+  var sk=ELO_SKALA[eloAll.m];
+  map.setPaintProperty('elo-racs','fill-color',['interpolate',['linear'],['get','fs']].concat(sk));
+  // csoportszűrő
+  var db={}; (eloAll.m==='bogoz'?F.taxonok:F.fajok).forEach(function(x){ db[x[2]]=(db[x[2]]||0)+1; });
+  $('#eloCs').innerHTML='<button type="button" data-ecs="" aria-pressed="'+(!eloAll.cs)+'">Mind</button>'+ELO.csoportok.filter(function(c){ return db[c[0]]; }).map(function(c){
+    return '<button type="button" data-ecs="'+c[0]+'" aria-pressed="'+(eloAll.cs===c[0])+'" title="'+esc(c[2])+'">'+c[1]+' '+esc(c[2])+' <small>'+szam(db[c[0]])+'</small></button>'; }).join('');
+  $('#eloCs').querySelectorAll('[data-ecs]').forEach(function(b){ b.addEventListener('click',function(){ eloAll.cs=b.dataset.ecs; eloPopup.remove(); eloFrissit(); }); });
+  var stops=[]; for (var i=0;i<sk.length;i+=2) stops.push('<span><i style="background:'+sk[i+1]+'"></i>'+(i+2<sk.length?sk[i]+'–'+(sk[i+2]-1):sk[i]+' felett')+'</span>');
+  var cim=eloAll.cs?ELO.CS[eloAll.cs].e+' '+ELO.CS[eloAll.cs].n:'minden élőlény';
+  $('#eloJm').innerHTML='<div style="font-size:13px;font-weight:600;margin:2px 0">Hányféle élőlényt figyeltek meg a négyzetben ('+esc(cim)+'), kb. '+(eloAll.m==='bogoz'?'250 × 250 m':'2 × 2 km')+'</div><div class="nepkat">'+stops.join('')+'</div>';
+  if (eloAll.m==='megye') eloMegyePanel(F); else eloBogozPanel(F);
+  eloInfo();
+}
+function eloSav(par,mx,szin){ return par.map(function(x){ return '<span>'+x[0]+'</span><div class="sv"><i style="width:'+Math.max(1,x[1]/mx*100)+'%;background:'+(szin||'#36a98a')+'"></i></div><b>'+szam(x[1])+'</b>'; }).join(''); }
+function eloCsSav(cs){
+  var p=Object.keys(cs).map(function(k){ return [k,cs[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
+  var mx=p.length?p[0][1]:1;
+  return '<div class="elosav">'+eloSav(p.map(function(x){ return [ELO.CS[x[0]].e+' '+esc(ELO.CS[x[0]].n),x[1]]; }),mx)+'</div>';
+}
+function eloFajNev(x){ return x[1]?'<b>'+esc(x[1])+'</b> <i>'+esc(x[0])+'</i>':'<i>'+esc(x[0])+'</i>'; }
+function eloMegyePanel(F){
+  var M=F.meta, lista=F.fajok.filter(function(x){ return !eloAll.cs||x[2]===eloAll.cs; });
+  $('#eloSzoveg').textContent='A GBIF (Global Biodiversity Information Facility) a világ élővilág-megfigyeléseit gyűjti egy helyre: múzeumi gyűjteményeket, kutatók felméréseit, madarászok (eBird) és lelkes amatőrök (iNaturalist) adatait. Hargita megyéből '+szam(M.rekord)+' helyhez kötött megfigyelés és '+szam(M.faj)+' faj szerepel benne. A térkép azt mutatja, hol hány fajt figyeltek meg; a fehér foltokon nem feltétlenül kevés az élőlény, lehet, hogy csak senki nem járt ott és jegyzett fel semmit. Kattints egy négyzetre a fajlistáért.';
+  var ev=M.evek.filter(function(x){ return x[0]>=2000; }), mx=Math.max.apply(null,ev.map(function(x){ return x[1]; }).concat([1]));
+  $('#eloExtra').innerHTML='<div class="eloszam"><div>megfigyelés<b>'+szam(M.rekord)+'</b></div><div>faj<b>'+szam(M.faj)+'</b></div><div>adatkészlet<b>'+szam(M.adatkeszlet)+'</b></div></div>'+
+    '<div style="font-size:13px;font-weight:600;margin-top:8px">Leggyakrabban feljegyzett fajok'+(eloAll.cs?' ('+esc(ELO.CS[eloAll.cs].n.toLowerCase())+')':'')+'</div><ol class="elolista">'+lista.slice(0,10).map(function(x){ return '<li>'+eloFajNev(x)+' <small>'+szam(x[3])+'</small></li>'; }).join('')+'</ol>'+
+    '<div style="font-size:13px;font-weight:600;margin-top:8px">Megfigyelések évenként</div><div class="eloev">'+ev.map(function(x){ return '<i title="'+x[0]+': '+szam(x[1])+'" style="height:'+Math.max(2,x[1]/mx*100)+'%"></i>'; }).join('')+'</div><div class="eloevsk"><span>'+(ev[0]?ev[0][0]:'')+'</span><span>'+(ev.length?ev[ev.length-1][0]:'')+'</span></div>'+
+    '<p class="hint">Forrás: '+esc(M.idezes)+'. Legnagyobb adatkészletek: '+M.top_adatk.slice(0,4).map(function(a){ return esc(a[0])+' ('+szam(a[1])+')'; }).join(', ')+'. A pontatlan helyű (5 km-nél bizonytalanabb) rekordok kimaradtak. A megfigyelések négyzetekbe összesítve, hogy a ritka fajok pontos helye ne legyen kiolvasható.</p>';
+}
+function eloKep(k,meret){
+  if (!k) return '';
+  return '<a class="elokep" href="'+esc(k[3])+'" target="_blank" rel="noopener" title="Fotó: iNaturalist, '+esc(k[1].toUpperCase())+' – a szerző neve a megfigyelés oldalán"><img loading="lazy" src="'+esc(k[0])+'" alt="" style="width:'+meret+'px;height:'+meret+'px"></a>';
+}
+function eloBogozPanel(B){
+  var lista=B.taxonok.filter(function(x){ return (!eloAll.cs||x[2]===eloAll.cs) && x[6]; });
+  var hon=B.honap, mx=Math.max.apply(null,hon.map(function(x){ return x[1]; }));
+  var HO=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
+  $('#eloSzoveg').textContent=B.projekt.leiras.split('\n')[0];
+  $('#eloExtra').innerHTML='<div class="eloszam"><div>megfigyelés<b>'+szam(B.n)+'</b></div><div>faj<b>'+szam(B.faj)+'</b></div><div>szakértők megerősítették<b>'+Math.round(B.kutatasi/B.n*100)+'%</b></div></div>'+
+    '<div style="font-size:13px;font-weight:600;margin-top:8px">Mit fotóztak?</div>'+eloCsSav(B.cs)+
+    '<div style="font-size:13px;font-weight:600;margin-top:8px">Mikor?</div><div class="elosav">'+eloSav(hon.map(function(x){ return [HO[+x[0].slice(5)-1]+' '+x[0].slice(0,4),x[1]]; }),mx,'#c98a2b')+'</div>'+
+    '<div style="font-size:13px;font-weight:600;margin-top:8px">Leggyakrabban megfigyelt fajok'+(eloAll.cs?' ('+esc(ELO.CS[eloAll.cs].n.toLowerCase())+')':'')+'</div><div class="elogal">'+lista.slice(0,12).map(function(x){
+      return '<figure>'+eloKep(x[6],84)+'<figcaption>'+esc(x[1]||x[0])+' <small>'+x[3]+'×</small></figcaption></figure>'; }).join('')+'</div>'+
+    '<p class="hint"><a href="'+esc(B.projekt.link)+'" target="_blank" rel="noopener">A projekt az iNaturalist-en ↗</a> · letöltve: '+esc(B.letoltve)+'. A megfigyelések kb. 250 m-es négyzetekbe összesítve. A fotók CC BY-NC licencűek; a szerző neve a megfigyelés iNaturalist-oldalán látszik (kattints a képre). „Szakértők megerősítették” = kutatási szintű megfigyelés: legalább két felhasználó egyetért a fajban; csak ezek jutnak el a GBIF-be is.</p>';
+}
+function eloKattint(e){
+  if (allapot.tema!=='elo' || !ELO || !eloForras()) return false;
+  var f=map.queryRenderedFeatures(e.point,{layers:['elo-racs']});
+  if (!f.length) return false;
+  var F=eloForras(), bog=eloAll.m==='bogoz', id=f[0].properties.id;
+  var cell=F.racs.features.filter(function(x){ return x.properties.id===id; })[0];
+  map.getSource('elo-kiemel').setData(cell);
+  var faj=bog?F.taxonok:F.fajok, l=(bog?F.cfaj:F.cfajok)[id].filter(function(x){ return !eloAll.cs||faj[x[0]][2]===eloAll.cs; });
+  var n=0; l.forEach(function(x){ n+=x[1]; });
+  var cs={}; l.forEach(function(x){ var c=faj[x[0]][2]; cs[c]=(cs[c]||0)+1; });
+  var h='<div class="vedp"><b>'+(bog?'Ebben a kb. 250 m-es négyzetben':'Ebben a kb. 2 × 2 km-es négyzetben')+': '+szam(l.length)+'-féle élőlény, '+szam(n)+' megfigyelés</b>'+
+    '<div class="m" style="margin:3px 0">'+Object.keys(cs).sort(function(a,b){ return cs[b]-cs[a]; }).map(function(c){ return ELO.CS[c].e+' '+cs[c]; }).join(' · ')+'</div>';
+  if (bog) {
+    h+='<div class="elogal kicsi">'+l.slice(0,9).map(function(x){ var t=faj[x[0]]; return '<figure>'+eloKep(t[6],60)+'<figcaption>'+esc(t[1]||t[0])+(x[1]>1?' <small>'+x[1]+'×</small>':'')+'</figcaption></figure>'; }).join('')+'</div>';
+    if (l.length>9) h+='<details><summary>Mind a '+l.length+'</summary><p>'+l.map(function(x){ var t=faj[x[0]]; return esc(t[1]||t[0]); }).join(', ')+'</p></details>';
+  } else {
+    h+='<ol class="elolista">'+l.slice(0,15).map(function(x){ var t=faj[x[0]];
+      return '<li>'+ELO.CS[t[2]].e+' '+eloFajNev(t)+(t[6]?' <span class="elovt" title="Szerepel a Natura 2000-területek védett fajai között">védett</span>':'')+(t[5]?' <span class="elovt piros" title="IUCN vörös lista">'+esc(t[5])+'</span>':'')+' <small>'+x[1]+'×, utoljára '+(t[4]||'?')+'</small></li>'; }).join('')+'</ol>';
+    if (l.length>15) h+='<details><summary>Mind a '+l.length+' faj</summary><p>'+l.slice(15).map(function(x){ var t=faj[x[0]]; return esc(t[1]||t[0]); }).join(', ')+'</p></details>';
+    var c=cell.geometry.coordinates[0], wkt='POLYGON(('+c.map(function(p){ return p[0]+' '+p[1]; }).join(',')+'))';
+    h+='<div class="m" style="margin-top:4px"><a href="https://www.gbif.org/occurrence/search?geometry='+encodeURIComponent(wkt)+'" target="_blank" rel="noopener">A megfigyelések a GBIF-en ↗</a></div>';
+  }
+  var nev=kozsegItt(e.lngLat), gomb=nev&&nev!==allapot.kozseg?'<button class="pGomb" data-k="'+esc(nev)+'">→ '+esc(nev)+' kiválasztása</button>':'';
+  eloPopup.setLngLat(e.lngLat).setHTML(h+'</div>'+gomb).addTo(map);
+  var b=eloPopup.getElement().querySelector('.pGomb'); if (b) b.addEventListener('click',function(){ eloPopup.remove(); valaszt(b.dataset.k); });
+  return true;
+}
+function eloInfo(){
+  var el=$('#iElo');
+  if (allapot.tema!=='elo' || !ELO || !allapot.kozseg) { el.hidden=true; return; }
+  var o='', G=ELO.gbif, k=G&&G.kozseg[allapot.kozseg];
+  if (k) {
+    o+='<h4>🦋 Megfigyelések a községben (GBIF)</h4><div class="eloszam"><div>megfigyelés<b>'+szam(k.n)+'</b></div><div>faj<b>'+szam(k.f)+'</b></div></div>'+eloCsSav(k.cs)+
+      '<div style="font-size:13px;margin-top:4px"><b>Leggyakoribbak:</b> '+k.top.slice(0,8).map(function(i){ var t=G.fajok[i]; return esc(t[1]||t[0]); }).join(', ')+'</div>';
+  } else if (G) o+='<h4>🦋 Megfigyelések a községben</h4><p class="hint">A GBIF-ben nincs helyhez kötött megfigyelés a községből.</p>';
+  if (allapot.kozseg==='Bögöz' && ELO.bogoz) o+='<button type="button" class="elogomb" data-em2="bogoz">🏫 Bögöz község élővilága: '+szam(ELO.bogoz.n)+' megfigyelés, '+szam(ELO.bogoz.faj)+' faj (iskolai iNaturalist-projekt)</button>';
+  el.innerHTML=o; el.hidden=!o;
+  var b=el.querySelector('[data-em2]'); if (b) b.addEventListener('click',function(){ eloNezet('bogoz'); });
+}
+function eloNezet(m){
+  eloAll.m=m; eloPopup.remove(); eloFrissit();
+  if (m==='bogoz' && ELO.bogoz) {
+    if (allapot.kozseg!=='Bögöz') valaszt('Bögöz');
+    else map.fitBounds(bbox(kozsegNev['Bögöz'].geometry),{padding:panelPadding(),maxZoom:13,duration:1200});
+  } else if (!allapot.kozseg) map.fitBounds(MEGYE_BB,{padding:panelPadding(),duration:1200});
+}
+document.querySelectorAll('[data-em]').forEach(function(b){ b.addEventListener('click',function(){ eloNezet(b.dataset.em); }); });
+// a Védett területek „Mit véd?” ablakába: a felsorolt védett fajok közül melyiket figyelték meg a területen
+function eloVedSor(p){
+  if (!ELO_VED || !ELO_VED.ter[p.id]) return '';
+  var v=ELO_VED.ter[p.id];
+  if (!v.talalt.length) return '<div class="m" style="margin-top:4px">🔭 A felsorolt '+v.osszes+' védett faj közül a GBIF-ben egyiknek sincs megfigyelése a területen belül.</div>';
+  return '<div class="mitc">🔭 Megfigyelték a területen (GBIF): '+v.talalt.length+' a '+v.osszes+' védett fajból</div><div class="m">'+
+    v.talalt.slice(0,12).map(function(x){ return x[2]+' '+esc(x[1])+' <small>('+x[3]+'×'+(x[4]?', utoljára '+x[4]:'')+')</small>'; }).join(' · ')+(v.talalt.length>12?' …':'')+'</div>';
+}
+
 function tema(t){
   allapot.tema=t; popup.remove();
   document.querySelectorAll('[data-tema]').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.tema===t); });
   $('#hoPanel').hidden = t!=='ho'; $('#vagPanel').hidden = t!=='vag'; $('#invPanel').hidden = t!=='inv';
-  $('#utPanel').hidden = t!=='ut'; $('#nepPanel').hidden = t!=='nep'; $('#iskPanel').hidden = t!=='isk'; $('#vedPanel').hidden = t!=='ved';
-  if (t==='ved') vedBetolt(function(){ vedReteg(); vedFrissit(); }); else vedFrissit();
+  $('#utPanel').hidden = t!=='ut'; $('#nepPanel').hidden = t!=='nep'; $('#iskPanel').hidden = t!=='isk'; $('#vedPanel').hidden = t!=='ved'; $('#eloPanel').hidden = t!=='elo';
+  if (t==='ved') vedBetolt(function(){ vedReteg(); vedFrissit(); eloVedBetolt(function(){}); }); else vedFrissit();
+  if (t==='elo') eloBetolt(function(){ eloReteg(); if (eloAll.m==='bogoz') eloNezet('bogoz'); else eloFrissit(); }); else eloFrissit();
   if (t==='isk') iskBetolt(function(){ iskReteg(); iskFrissit(); }); else iskFrissit();
   if (t==='nep') nepBetolt(function(){ nepReteg(); nepFrissit(); }); else nepFrissit();
   if (t==='ut') utBetolt(function(){ utReteg(); utFrissit(); }); else utFrissit();
