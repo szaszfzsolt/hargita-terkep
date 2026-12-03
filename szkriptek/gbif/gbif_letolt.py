@@ -1,182 +1,150 @@
-"""GBIF-fajmegfigyelések letöltése Hargita megyére (a GBIF keresési API-jával).
+"""GBIF-fajmegfigyelések letöltése Hargita megyére, a GBIF hivatalos letöltő szolgáltatásával.
 
-Fut: GitHub Actions (.github/workflows/gbif.yml), mert a Claude-munkakörnyezetből a GBIF API nem érhető el.
-Helyben is futtatható:  python3 szkriptek/gbif/gbif_letolt.py
+A keresési API-val (lapozva) nem megy: a GBIF fékez (HTTP 429), és a mély lapozás nagyon lassú
+(2026-12-03: óránként kb. 36 000 rekord). A letöltő szolgáltatás egyben adja a teljes adatot, és DOI-t is ad.
+Ehhez GBIF-fiók kell (ingyenes): a felhasználónév, a jelszó és az e-mail-cím környezeti változókban
+(GitHub-titkok): GBIF_USER, GBIF_PWD, GBIF_EMAIL.
+
+Fut: GitHub Actions (.github/workflows/gbif.yml). Helyben:
+  GBIF_USER=... GBIF_PWD=... GBIF_EMAIL=... python3 -u szkriptek/gbif/gbif_letolt.py
+Ha van már kész letöltés (kulccsal):  python3 -u szkriptek/gbif/gbif_letolt.py 0001234-261203123456789
 
 Kimenet (adatok/kesz/elovilag/):
-  gbif_hargita.csv.gz   – a megyehatáron belüli megfigyelések (egy sor = egy rekord)
+  gbif_hargita.csv.gz    – a megyehatáron belüli megfigyelések (egy sor = egy rekord)
   gbif_adatkeszletek.csv – a rekordokat közlő adatkészletek (címmel, licenccel), a forrásmegjelöléshez
-  gbif_meta.json        – lekérdezés, dátum, darabszámok
-
-A keresési API legfeljebb 100 000 rekordot lapoz végig egy lekérdezésben, ezért a
-lekérdezést években (szükség esetén hónapokban) daraboljuk.
+  gbif_meta.json         – lekérdezés, dátum, darabszámok, DOI, idézés
+A magyar és román fajneveket a gbif_nevek.py tölti le.
 """
-import csv, gzip, json, os, sys, time
-from concurrent.futures import ThreadPoolExecutor
+import csv, gzip, io, json, os, sys, time, zipfile
 from datetime import date
 import requests
 from shapely.geometry import shape, Point
 from shapely.prepared import prep
 
+csv.field_size_limit(10**8)
 API = 'https://api.gbif.org/v1'
 GYOKER = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KI = os.path.join(GYOKER, 'adatok', 'kesz', 'elovilag')
 MEGYE = os.path.join(GYOKER, 'adatok', 'kesz', 'hatarok', 'hargita_megye.geojson')
 
-# A megye befoglaló téglalapja (kis ráhagyással); a pontos szűrés a megyehatárral történik.
-ALAP = {
-    'decimalLatitude': '46.09,47.20',
-    'decimalLongitude': '24.84,26.31',
-    'hasCoordinate': 'true',
-    'hasGeospatialIssue': 'false',
-    'occurrenceStatus': 'PRESENT',
-}
-MAX_LAP = 60000   # szeletméret (a keresési API legfeljebb 100 000-ig lapoz)
-SZALAK = 1        # egy szálon: a GBIF több párhuzamos kérésre 429-cel (túl sok kérés) válaszol
-SZUNET = 0.5      # s két kérés között
-NEV_IDOKORLAT = 75 * 60  # s; a fajnevek lekérése legfeljebb ennyi ideig tart
-LAP = 300
+# A megye befoglaló téglalapja (kis ráhagyással; WKT, az óramutatóval ellentétes irányban).
+TEGLALAP = 'POLYGON((24.84 46.09,26.31 46.09,26.31 47.20,24.84 47.20,24.84 46.09))'
+PREDIKATUM = {'type': 'and', 'predicates': [
+    {'type': 'within', 'geometry': TEGLALAP},
+    {'type': 'equals', 'key': 'HAS_COORDINATE', 'value': 'true'},
+    {'type': 'equals', 'key': 'HAS_GEOSPATIAL_ISSUE', 'value': 'false'},
+    {'type': 'equals', 'key': 'OCCURRENCE_STATUS', 'value': 'PRESENT'},
+]}
 
+# A kimeneti oszlopok (a feldolgozó szkript ezeket várja). A megfigyelők nevét (recordedBy,
+# identifiedBy) szándékosan nem vesszük át.
 MEZOK = ['key', 'datasetKey', 'basisOfRecord', 'kingdom', 'phylum', 'class', 'order', 'family',
          'genus', 'species', 'speciesKey', 'taxonKey', 'scientificName', 'acceptedScientificName',
          'taxonRank', 'iucnRedListCategory', 'decimalLatitude', 'decimalLongitude',
          'coordinateUncertaintyInMeters', 'year', 'month', 'day', 'eventDate', 'license',
-         'stateProvince', 'locality']
-# A megfigyelők nevét (recordedBy, identifiedBy) szándékosan nem töltjük le.
-KEP_MEZOK = ['kep_url', 'kep_licenc', 'kep_szerzo']
+         'stateProvince', 'locality', 'kep_url', 'kep_licenc', 'kep_szerzo']
+FORRAS = {'key': 'gbifID'}   # a Simple CSV oszlopnevei, ahol eltérnek
 
 s = requests.Session()
 s.headers['User-Agent'] = 'hargita-terkep (https://github.com/szaszfzsolt/hargita-terkep)'
 
 
-def get(url, params):
-    for proba in range(6):
+def get(url, **kw):
+    for proba in range(8):
         try:
-            r = s.get(url, params=params, timeout=60)
+            r = s.get(url, timeout=120, **kw)
             if r.status_code == 200:
-                time.sleep(SZUNET)
-                return r.json()
-            print('  HTTP', r.status_code, r.text[:60], file=sys.stderr, flush=True)
-            if r.status_code == 429:
-                time.sleep(60)
+                return r
+            print('  HTTP', r.status_code, url, r.text[:80], file=sys.stderr, flush=True)
+            if r.status_code == 404:
+                return None
         except requests.RequestException as e:
-            print('  hiba:', e, file=sys.stderr)
-        time.sleep(5 * (proba + 1))
-    raise SystemExit('A GBIF API nem válaszol: ' + url)
+            print('  hiba:', e, file=sys.stderr, flush=True)
+        time.sleep(min(120, 10 * (proba + 1)))
+    raise SystemExit('A GBIF nem válaszol: ' + url)
 
 
-def darab(params):
-    return get(API + '/occurrence/search', dict(ALAP, **params, limit=0))['count']
+def letoltes_keres():
+    user, pwd, email = (os.environ.get(k, '') for k in ('GBIF_USER', 'GBIF_PWD', 'GBIF_EMAIL'))
+    if not (user and pwd):
+        raise SystemExit('Nincs GBIF-fiók megadva (GBIF_USER, GBIF_PWD, GBIF_EMAIL GitHub-titkok). '
+                         'Lásd: jegyzetek/Temak/Webes terkep.md, Élővilág.')
+    kerdes = {'creator': user, 'notificationAddresses': [email] if email else [], 'sendNotification': False,
+              'format': 'SIMPLE_CSV', 'predicate': PREDIKATUM}
+    r = s.post(API + '/occurrence/download/request', json=kerdes, auth=(user, pwd), timeout=120)
+    if r.status_code not in (200, 201):
+        raise SystemExit(f'A letöltés kérése nem sikerült: HTTP {r.status_code} {r.text[:300]}')
+    kulcs = r.text.strip()
+    print('Letöltés kérve, kulcs:', kulcs, flush=True)
+    return kulcs
 
 
-def szeletek():
-    """Év (vagy hónap) szerinti szeletek, mindegyik MAX_LAP alatt."""
-    fac = get(API + '/occurrence/search', dict(ALAP, limit=0, facet='year', facetLimit=400))
-    evek = {int(c['name']): c['count'] for c in fac['facets'][0]['counts']} if fac['facets'] else {}
-    osszes = fac['count']
-    ev_nelkul = osszes - sum(evek.values())
-    print(f'Összesen a téglalapban: {osszes}, évszám nélkül: {ev_nelkul}')
-    out, akt, n = [], [], 0
-    for ev in sorted(evek):
-        c = evek[ev]
-        if c > MAX_LAP:   # egyetlen év túl sok: hónaponként
-            if akt:
-                out.append({'year': f'{akt[0]},{akt[-1]}'}); akt, n = [], 0
-            out += [{'year': str(ev), 'month': str(ho)} for ho in range(1, 13)]
-            continue
-        if n + c > MAX_LAP and akt:
-            out.append({'year': f'{akt[0]},{akt[-1]}'}); akt, n = [], 0
-        akt.append(ev); n += c
-    if akt:
-        out.append({'year': f'{akt[0]},{akt[-1]}'})
-    return out, ev_nelkul
-
-
-def lapoz(params):
-    off = 0
+def megvar(kulcs):
+    t0 = time.time()
     while True:
-        d = get(API + '/occurrence/search', dict(ALAP, **params, limit=LAP, offset=off))
-        for r in d['results']:
-            yield r
-        off += LAP
-        if off % (LAP * 30) == 0:
-            print(f'    lapozás {params}: {off}/{d.get("count")}', flush=True)
-        if d.get('endOfRecords') or off >= 100000:
-            break
-
-
-def kep(r):
-    for m in r.get('media') or []:
-        if m.get('type') == 'StillImage' and m.get('identifier'):
-            return [m['identifier'], m.get('license', ''), m.get('rightsHolder') or m.get('creator') or '']
-    return ['', '', '']
+        d = get(f'{API}/occurrence/download/{kulcs}').json()
+        st = d.get('status')
+        print(f'  állapot: {st} ({time.time() - t0:.0f} s)', flush=True)
+        if st == 'SUCCEEDED':
+            return d
+        if st in ('KILLED', 'CANCELLED', 'FAILED', 'FILE_ERASED'):
+            raise SystemExit('A GBIF-letöltés nem sikerült: ' + st)
+        if time.time() - t0 > 50 * 60:
+            raise SystemExit('A GBIF-letöltés 50 perc alatt sem készült el; kulcs: ' + kulcs)
+        time.sleep(30)
 
 
 def main():
-    global T0
-    T0 = time.time()
     os.makedirs(KI, exist_ok=True)
+    kulcs = sys.argv[1] if len(sys.argv) > 1 else letoltes_keres()
+    info = megvar(kulcs)
+    print(f'Kész a GBIF oldalán: {info.get("totalRecords")} rekord, DOI: {info.get("doi")}', flush=True)
+    z = get(info['downloadLink'], stream=False)
+    zf = zipfile.ZipFile(io.BytesIO(z.content))
+    nev = [n for n in zf.namelist() if n.endswith('.csv')][0]
+
     g = json.load(open(MEGYE, encoding='utf-8'))
-    geom = shape(g['features'][0]['geometry'] if 'features' in g else g['geometry'])
-    megye = prep(geom)
+    megye = prep(shape(g['features'][0]['geometry'] if 'features' in g else g['geometry']))
+    bent = kint = 0
+    fajok, adatk = set(), {}
+    with zf.open(nev) as be, gzip.open(os.path.join(KI, 'gbif_hargita.csv.gz'), 'wt', encoding='utf-8', newline='') as ki:
+        olv = csv.DictReader(io.TextIOWrapper(be, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)
+        w = csv.writer(ki)
+        w.writerow(MEZOK)
+        for r in olv:
+            try:
+                lon, lat = float(r['decimalLongitude']), float(r['decimalLatitude'])
+            except (TypeError, ValueError):
+                continue
+            if not megye.contains(Point(lon, lat)):
+                kint += 1
+                continue
+            bent += 1
+            w.writerow([r.get(FORRAS.get(m, m), '') or '' for m in MEZOK])
+            if r.get('speciesKey'):
+                fajok.add(r['speciesKey'])
+            adatk[r['datasetKey']] = adatk.get(r['datasetKey'], 0) + 1
+    print(f'A megyében: {bent} rekord ({kint} a téglalapban, de a megyén kívül), {len(fajok)} faj, '
+          f'{len(adatk)} adatkészlet', flush=True)
 
-    reszek, ev_nelkul = szeletek()
-    print('Szeletek:', reszek)
-    latott, bent, kint = set(), 0, 0
-    fajok, adatk, fajdb = {}, {}, {}
-    ut = os.path.join(KI, 'gbif_hargita.csv.gz')
-    with gzip.open(ut, 'wt', encoding='utf-8', newline='') as f:
-        w = csv.writer(f)
-        w.writerow(MEZOK + KEP_MEZOK)
-        # Az évszám nélküli rekordokra nincs szűrő: csak akkor kérjük le őket (a teljes téglalapból
-        # kiválogatva), ha a teljes szám belefér egy lapozásba; különben kimaradnak (a meta.json jelzi).
-        # Az évszám nélküli rekordok kiválogatásához a teljes téglalapot újra végig kellene lapozni
-        # (a GBIF-nek ez sok kérés, 429-cel lassít), ezért kimaradnak; a meta.json jelzi a számukat.
-        osszes = darab({})
-        lekerdezesek = reszek
-        def szelet(p):
-            if p.get('year') is None:
-                return p, [r for r in lapoz({}) if not r.get('year')]
-            return p, list(lapoz(p))
-        with ThreadPoolExecutor(SZALAK) as ex:
-            for p, rekordok in ex.map(szelet, lekerdezesek):
-                n0 = bent
-                for r in rekordok:
-                    k = r.get('key')
-                    if k in latott:
-                        continue
-                    latott.add(k)
-                    if not megye.contains(Point(r['decimalLongitude'], r['decimalLatitude'])):
-                        kint += 1
-                        continue
-                    bent += 1
-                    w.writerow([r.get(m, '') for m in MEZOK] + kep(r))
-                    if r.get('speciesKey'):
-                        fajok[r['speciesKey']] = r.get('species', '')
-                        fajdb[r['speciesKey']] = fajdb.get(r['speciesKey'], 0) + 1
-                    adatk[r['datasetKey']] = adatk.get(r['datasetKey'], 0) + 1
-                print(f'  {p}: +{bent - n0} (összesen {bent}, megyén kívül {kint}, {time.time() - T0:.0f} s)', flush=True)
-
-    # Adatkészletek (cím, licenc, kiadó) a forrásmegjelöléshez
     with open(os.path.join(KI, 'gbif_adatkeszletek.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
         w.writerow(['datasetKey', 'rekord', 'cim', 'licenc', 'doi'])
         for k, n in sorted(adatk.items(), key=lambda x: -x[1]):
-            d = get(f'{API}/dataset/{k}', {})
+            r = get(f'{API}/dataset/{k}')
+            d = r.json() if r else {}
             w.writerow([k, n, d.get('title', ''), d.get('license', ''), d.get('doi', '')])
+            time.sleep(0.3)
 
-    # A magyar és román fajneveket külön szkript tölti le (gbif_nevek.py), mert fajonként egy kérés, lassú.
-    print(f'Adatkészletek kész ({len(adatk)}).', flush=True)
-
-    json.dump({'letoltve': date.today().isoformat(), 'lekerdezes': ALAP, 'szeletek': reszek,
-               'rekord_megyeben': bent, 'rekord_megyen_kivul': kint, 'fajok': len(fajok),
-               'evszam_nelkuli_a_teglalapban': ev_nelkul,
-               'evszam_nelkuliek_letoltve': False,
-               'adatkeszletek': len(adatk),
-               'idezes': f'GBIF.org ({date.today().isoformat()}) GBIF Occurrence Search, '
-                         'https://www.gbif.org/occurrence/search (a felhasznált adatkészletek: gbif_adatkeszletek.csv)'},
+    doi = info.get('doi', '')
+    ma = date.today().isoformat()
+    json.dump({'letoltve': ma, 'letoltes_kulcs': kulcs, 'doi': doi, 'predikatum': PREDIKATUM,
+               'rekord_a_teglalapban': info.get('totalRecords'), 'rekord_megyeben': bent,
+               'rekord_megyen_kivul': kint, 'fajok': len(fajok), 'adatkeszletek': len(adatk),
+               'idezes': f'GBIF.org ({ma}) GBIF Occurrence Download https://doi.org/{doi}' if doi else
+                         f'GBIF.org ({ma}) GBIF Occurrence Download {kulcs}'},
               open(os.path.join(KI, 'gbif_meta.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'Kész: {bent} rekord, {len(fajok)} faj, {len(adatk)} adatkészlet.')
+    print('Kész.', flush=True)
 
 
 if __name__ == '__main__':

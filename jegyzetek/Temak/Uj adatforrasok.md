@@ -26,7 +26,8 @@ Milyen, még nem használt ingyenes adatokhoz férünk hozzá, és mit lehetne k
 - [ ] **12. Kisebbek:** műemlékek (LMI, a román Wikipédia listái koordinátákkal, Wiki Loves Monuments-fotók a Commonsban); turizmus (INS TEMPO, a hargitai igazgatóság TUR102D-t közöl; községi bontás ellenőrizendő).
 
 ## 8. GBIF fajmegfigyelések – munkanapló
-- Letöltés: `szkriptek/gbif/gbif_letolt.py`, GitHub Actions-szel (`.github/workflows/gbif.yml`), mert innen az API nem érhető el. Részletek: [[Webes terkep]].
+- 2026-12-03 este: kész az 🦋 Élővilág téma; a bögözi iskolai iNaturalist-projekt (3567 megfigyelés, 943 faj) élesben.
+- A megyei GBIF-adat (kb. 73 ezer rekord a téglalapban) a keresési API-val nem jött le (GBIF-fékezés). Átírva a hivatalos letöltő szolgáltatásra: **GBIF-fiók kell** (Zsolt teendője: [[Webes terkep]], Élővilág szakasz).
 
 ---
 **Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[02 Adatforrasok|Adatforrások]] · [[Webes terkep|Webes térkép]] · [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]]

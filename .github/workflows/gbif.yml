@@ -1,6 +1,7 @@
 # GBIF-fajmegfigyelések letöltése Hargita megyére → adatok/kesz/elovilag/
 # Két lépés: 1) a megfigyelések (gyors), 2) a magyar és román fajnevek (lassú, időkorláttal; újraindítva folytatja).
-# Kézzel indítható (Actions → „GBIF letöltés” → Run workflow); lefut, ha a letöltő szkriptek változnak.
+# Kézzel indítható (Actions → „GBIF letöltés” → Run workflow). GBIF-fiók kell: GBIF_USER, GBIF_PWD, GBIF_EMAIL titkok
+# (Settings → Secrets and variables → Actions).
 name: GBIF letöltés
 on:
   workflow_dispatch:
@@ -9,9 +10,6 @@ on:
         description: 'Csak a fajnevek (folytatás)'
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths: ['szkriptek/gbif/gbif_letolt.py', 'szkriptek/gbif/gbif_nevek.py']
 permissions:
   contents: write
 concurrency:
@@ -21,7 +19,7 @@ jobs:
   megfigyelesek:
     if: ${{ !inputs.csak_nevek }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +27,10 @@ jobs:
           python-version: '3.12'
       - run: pip install requests shapely
       - run: python3 -u szkriptek/gbif/gbif_letolt.py
+        env:
+          GBIF_USER: ${{ secrets.GBIF_USER }}
+          GBIF_PWD: ${{ secrets.GBIF_PWD }}
+          GBIF_EMAIL: ${{ secrets.GBIF_EMAIL }}
       - name: Eredmény feltöltése a repóba
         run: |
           git config user.name "github-actions[bot]"
