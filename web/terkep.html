@@ -1266,7 +1266,7 @@ function lapFelekezet(k,m){
   return '<div style="display:flex;gap:2mm;align-items:flex-start">'+o+'<div style="flex:1">'+lg+'</div></div>';
 }
 // A jobb hasáb: a bekapcsolt téma jelmagyarázata és a község adatai (a képernyőn látható kártyákból)
-var LAP_TEMA={vag:{jm:'#vagJm',sz:'#vagSzoveg',k:'#iVag',p:'#vagPanel',szUtan:1},inv:{sz:'#invSzoveg',p:'#invPanel'},ut:{jm:'#utPanel .utjm',sz:'#utSzoveg',p:'#utPanel'},
+var LAP_TEMA={vag:{jm:'#vagJm',sz:'#vagSzoveg',k:'#iVag',p:'#vagPanel',szUtan:1},inv:{sz:'#invSzoveg',p:'#invPanel'},ut:{jm:'#utPanel .utjm',p:'#utPanel'},
   nep:{jm:'#nepJm',sz:'#nepSzoveg',k:'#iNepK',p:'#nepPanel'},isk:{k:'#iIsk',p:'#iskPanel'},ved:{k:'#iVed',p:'#vedPanel'},elo:{jm:'#eloJm',sz:'#eloSzoveg',k:'#iElo',p:'#eloPanel'}};
 function lapKlon(sel,maga){
   var el=$(sel); if(!el || el.hidden || !el.innerHTML.trim()) return '';
@@ -1299,9 +1299,8 @@ function lapTema(nev,hoBe){
   if(t==='inv'){ var dI=INV.filter(function(x){ return x.id===tAll.inv; })[0], skI=homSkala(dI.id);
     resz.insertAdjacentHTML('beforeend','<div style="font-weight:700">'+(dI.e==='modis'?esc(dI.n)+' (MODIS átlag)':'Felszínhőmérséklet, '+esc(dI.n))+'</div><div class="hojm"><div class="sav" style="background:linear-gradient(90deg,'+INV_PALETTA.join(',')+')"></div><div class="sk"><span>'+skI[0]+' °C</span><span>'+skI[1]+' °C</span></div></div>'); }
   if(t==='ved'){ resz.insertAdjacentHTML('beforeend','<div class="nepkat">'+[['#kVedSci','sci','Natura 2000, élőhelyvédelmi'],['#kVedSpa','spa','Natura 2000, madárvédelmi'],['#kVedHaz','haz','hazai védettség']].filter(function(x){ return $(x[0]).checked; }).map(function(x){ return '<span><span class="vedjm '+x[1]+'"></span>'+x[2]+'</span>'; }).join('')+'</div>'); }
-  if(t==='ut'){ var be=[['#kKozut','közutak'],['#kVasut','vasút'],['#kRepter','repülőterek']].filter(function(x){ return $(x[0]).checked; }).map(function(x){ return x[1]; });
-    resz.insertAdjacentHTML('beforeend','<p>Látható: '+(be.join(', ')||'semmi')+'</p>'); }
   if(T.jm){ var j=lapKlon(T.jm,true); if(j) while(j.firstChild) resz.appendChild(j.firstChild); }
+  if(t==='ut') resz.insertAdjacentHTML('beforeend',utKozsegLap(nev)); // a jelmagyarázat után csak a községet érintő adatok
   // a község adatai előbb, a megyére vonatkozó magyarázó szöveg a végére (ha nem fér ki, az marad le)
   if(T.k){ var kk=lapKlon(T.k);
     if(kk){
@@ -1325,7 +1324,7 @@ function lapTemaIgazit(){
   // ha van lista (pl. iskolák), előbb a lista utáni részek maradjanak le, csak aztán a lista vége
   if(lst){ var lf=lst; while(lf.parentElement!==b) lf=lf.parentElement;
     while(tul() && megj.previousElementSibling && megj.previousElementSibling!==lf) megj.previousElementSibling.remove(); }
-  if(lst){ while(tul() && lst.children.length>2){ lst.lastElementChild.remove(); db++; } if(db) megj.textContent='… és még '+db+' intézmény: a honlapon (QR-kód).'; }
+  if(lst){ while(tul() && lst.children.length>2){ lst.lastElementChild.remove(); db++; } if(db) megj.textContent='… és még '+db+(allapot.tema==='isk'?' intézmény':' tétel')+': a honlapon (QR-kód).'; }
   while(tul() && b.children.length>2) b.children[b.children.length-2].remove();
   // ne maradjon árva címsor a végén
   var e=megj.previousElementSibling; while(e && /^H[2-4]$/.test(e.nodeName)){ var x=e.previousElementSibling; e.remove(); e=x; }
@@ -1868,6 +1867,46 @@ function utLista(){
   $('#utLista').innerHTML=o;
   document.querySelectorAll('[data-utp]').forEach(function(b){ b.addEventListener('click',function(){ utMutat(b.dataset.utp); }); });
   document.querySelectorAll('[data-vasm]').forEach(function(b){ b.addEventListener('click',function(){ vasMutat(b.dataset.vasm); }); });
+}
+// A községlaphoz: csak a község területét érintő útjavítások, vasúti munkák, állomások, repülőterek
+function geoKozsegben(g,kg){
+  var gy=kg.type==='Polygon'?[kg.coordinates]:kg.type==='MultiPolygon'?kg.coordinates:[], el=[];
+  gy.forEach(function(P){ P.forEach(function(r){ for(var i=1;i<r.length;i++) el.push([r[i-1],r[i]]); }); });
+  function ccw(a,b,c){ return (c[1]-a[1])*(b[0]-a[0]) > (b[1]-a[1])*(c[0]-a[0]); }
+  function metsz(a,b,c,d){ return ccw(a,c,d)!==ccw(b,c,d) && ccw(a,b,c)!==ccw(a,b,d); }
+  var vonalak=g.type==='Point'?[[g.coordinates]]:g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
+  return vonalak.some(function(v){
+    if (v.some(function(c){ return pontBenne(c,kg); })) return true;
+    for (var i=1;i<v.length;i++) for (var j=0;j<el.length;j++) if (metsz(v[i-1],v[i],el[j][0],el[j][1])) return true;
+    return false;
+  });
+}
+function utKozsegLap(nev){
+  var kg=kozsegNev[nev]&&kozsegNev[nev].geometry; if(!kg||!UT) return '';
+  var ev=utAll.ev, o='<h4>A község területén</h4>', ures=[];
+  if ($('#kKozut').checked){
+    var pk={}; UT.szakaszok.features.forEach(function(g){ if(!pk[g.properties.p] && geoKozsegben(g.geometry,kg)) pk[g.properties.p]=1; });
+    var sor=UT.projektek.filter(function(p){ return pk[p.id]; }).map(function(p){ return {p:p,a:utAllapot(p,ev)}; }).filter(function(x){ return x.a; });
+    if (sor.length) o+='<div style="font-weight:700;margin-top:1mm">Útjavítások</div><div class="lst">'+sor.map(function(x){ return '<span><i style="background:'+UT_SZIN[x.a.f]+'"></i>'+esc(x.p.cim)+' <small>('+UT_FN[x.a.f]+', '+utDatum(x.a.d)+')</small></span>'; }).join('')+'</div>';
+    else ures.push('2020 és 2026 között nem volt nagyobb útjavítás');
+  }
+  if ($('#kVasut').checked){
+    var vk={}; UT.vasgeo.features.forEach(function(g){ if(!vk[g.properties.v] && geoKozsegben(g.geometry,kg)) vk[g.properties.v]=1; });
+    var vs=UT.vasmunka.filter(function(m){ return vk[m.id]; });
+    if (vs.length) o+='<div style="font-weight:700;margin-top:1mm">Vasúti pályamunkák</div><div class="lst">'+vs.map(function(m){
+      var st=vasAllapot(m,ev), ho=function(d){ return d.slice(0,4)+'. '+d.slice(5,7)+'.'; }, k=ho(m.idok[0].k), v=ho(m.idok[m.idok.length-1].v);
+      var all=st==='akt'?(ev?'munka '+ev+'-ben':'munka folyik'):st==='jov'?'tervezett':'lezajlott';
+      return '<span><i style="background:#c04cfd'+(st==='akt'?'':';opacity:.45')+'"></i>'+esc(m.cim)+' <small>('+all+', '+k+'–'+v+')</small></span>'; }).join('')+'</div>';
+    else ures.push('a CFR adatai szerint nem volt és nincs tervezve vasúti pályamunka');
+    var al=UT.allomasok.features.filter(function(f){ return pontBenne(f.geometry.coordinates,kg); }).map(function(f){ return f.properties.hu||f.properties.ro; });
+    o+='<p style="margin-top:0.6mm">Vasútállomás: '+(al.length?esc(al.join(', ')):'nincs')+'</p>';
+  }
+  if ($('#kRepter').checked){
+    var rp=UT.repter.features.filter(function(f){ return pontBenne(f.geometry.coordinates,kg); }).map(function(f){ return f.properties.nev; });
+    if (rp.length) o+='<p>Repülőtér: '+esc(rp.join(', '))+'</p>';
+  }
+  if (ures.length) o+='<p class="kicsi" style="margin-top:1mm">A község területén '+ures.join('; ')+'.</p>';
+  return o;
 }
 function utKoord(g){ return g.type==='Point'?[g.coordinates]:g.type==='LineString'?g.coordinates:[].concat.apply([],g.coordinates); }
 function utMutat(id){
