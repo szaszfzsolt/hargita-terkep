@@ -1,0 +1,461 @@
+{
+ "bbox_wgs84": [
+  25.074999999999996,
+  46.52799999999999,
+  25.169999999999998,
+  46.577999999999996
+ ],
+ "sarkok": [
+  [
+   25.074999999999996,
+   46.577999999999996
+  ],
+  [
+   25.169999999999998,
+   46.577999999999996
+  ],
+  [
+   25.169999999999998,
+   46.52799999999999
+  ],
+  [
+   25.074999999999996,
+   46.52799999999999
+  ]
+ ],
+ "meret": [
+  1058,
+  809
+ ],
+ "felbontas_m": 10.0,
+ "forras": "Copernicus Sentinel-2 L2A (ESA), AWS Earth Search (Element 84)",
+ "kepek": [
+  {
+   "datum": "2023-03-19",
+   "fajl": "2023-03-19.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20230319_0_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2023-05-23",
+   "fajl": "2023-05-23.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20230523_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2023-08-21",
+   "fajl": "2023-08-21.jpg",
+   "felho": 0.009,
+   "id": "S2B_35TLM_20230821_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2023-08-26",
+   "fajl": "2023-08-26.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20230826_0_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2023-09-05",
+   "fajl": "2023-09-05.jpg",
+   "felho": 0.0006,
+   "id": "S2A_35TLM_20230905_0_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2023-09-30",
+   "fajl": "2023-09-30.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20230930_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2024-02-17",
+   "fajl": "2024-02-17.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20240217_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2024-06-16",
+   "fajl": "2024-06-16.jpg",
+   "felho": 0.0113,
+   "id": "S2B_35TLM_20240616_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2024-06-26",
+   "fajl": "2024-06-26.jpg",
+   "felho": 0.0077,
+   "id": "S2B_35TLM_20240626_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2024-07-06",
+   "fajl": "2024-07-06.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20240706_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2024-07-11",
+   "fajl": "2024-07-11.jpg",
+   "felho": 0.0431,
+   "id": "S2A_35TLM_20240711_0_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2024-07-16",
+   "fajl": "2024-07-16.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20240716_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2024-07-31",
+   "fajl": "2024-07-31.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20240731_0_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2024-08-25",
+   "fajl": "2024-08-25.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20240825_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2024-09-04",
+   "fajl": "2024-09-04.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20240904_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2024-09-24",
+   "fajl": "2024-09-24.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20240924_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2024-10-19",
+   "fajl": "2024-10-19.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20241019_0_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2024-11-08",
+   "fajl": "2024-11-08.jpg",
+   "felho": 0.0174,
+   "id": "S2A_35TLM_20241108_0_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2025-01-02",
+   "fajl": "2025-01-02.jpg",
+   "felho": 0.0012,
+   "id": "S2B_35TLM_20250102_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2025-01-27",
+   "fajl": "2025-01-27.jpg",
+   "felho": 0.0237,
+   "id": "S2C_35TLM_20250127_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2025-02-11",
+   "fajl": "2025-02-11.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20250211_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2025-03-20",
+   "fajl": "2025-03-20.jpg",
+   "felho": 0.0002,
+   "id": "S2A_35TLM_20250320_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2025-04-17",
+   "fajl": "2025-04-17.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20250417_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2025-04-29",
+   "fajl": "2025-04-29.jpg",
+   "felho": 0.0309,
+   "id": "S2A_35TLM_20250429_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2025-06-06",
+   "fajl": "2025-06-06.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20250606_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2025-06-18",
+   "fajl": "2025-06-18.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20250618_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2025-06-21",
+   "fajl": "2025-06-21.jpg",
+   "felho": 0.0021,
+   "id": "S2B_35TLM_20250621_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2025-07-01",
+   "fajl": "2025-07-01.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20250701_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2025-07-06",
+   "fajl": "2025-07-06.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20250706_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2025-07-08",
+   "fajl": "2025-07-08.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20250708_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2025-07-21",
+   "fajl": "2025-07-21.jpg",
+   "felho": 0.0238,
+   "id": "S2B_35TLM_20250721_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2025-07-26",
+   "fajl": "2025-07-26.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20250726_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2025-08-05",
+   "fajl": "2025-08-05.jpg",
+   "felho": 0.0096,
+   "id": "S2C_35TLM_20250805_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2025-08-10",
+   "fajl": "2025-08-10.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20250810_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2025-08-15",
+   "fajl": "2025-08-15.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20250815_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2025-08-27",
+   "fajl": "2025-08-27.jpg",
+   "felho": 0.0447,
+   "id": "S2A_35TLM_20250827_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2025-08-30",
+   "fajl": "2025-08-30.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20250830_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2025-09-14",
+   "fajl": "2025-09-14.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20250914_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2025-09-16",
+   "fajl": "2025-09-16.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20250916_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2025-11-03",
+   "fajl": "2025-11-03.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20251103_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2026-03-03",
+   "fajl": "2026-03-03.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20260303_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2026-03-08",
+   "fajl": "2026-03-08.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20260308_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2026-04-27",
+   "fajl": "2026-04-27.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20260427_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2026-05-27",
+   "fajl": "2026-05-27.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20260527_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2026-07-21",
+   "fajl": "2026-07-21.jpg",
+   "felho": 0.0063,
+   "id": "S2C_35TLM_20260721_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2026-07-31",
+   "fajl": "2026-07-31.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20260731_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2026-08-02",
+   "fajl": "2026-08-02.jpg",
+   "felho": 0.024,
+   "id": "S2A_35TLM_20260802_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2026-08-05",
+   "fajl": "2026-08-05.jpg",
+   "felho": 0.0099,
+   "id": "S2B_35TLM_20260805_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2026-08-15",
+   "fajl": "2026-08-15.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20260815_2_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2026-08-22",
+   "fajl": "2026-08-22.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20260822_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2026-08-30",
+   "fajl": "2026-08-30.jpg",
+   "felho": 0.0105,
+   "id": "S2C_35TLM_20260830_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2026-09-04",
+   "fajl": "2026-09-04.jpg",
+   "felho": 0.0086,
+   "id": "S2B_35TLM_20260904_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2026-09-09",
+   "fajl": "2026-09-09.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20260909_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2026-09-29",
+   "fajl": "2026-09-29.jpg",
+   "felho": 0.0273,
+   "id": "S2C_35TLM_20260929_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2026-10-01",
+   "fajl": "2026-10-01.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20261001_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2026-10-04",
+   "fajl": "2026-10-04.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20261004_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2026-10-14",
+   "fajl": "2026-10-14.jpg",
+   "felho": 0.0,
+   "id": "S2B_35TLM_20261014_0_L2A",
+   "muhold": "sentinel-2b"
+  },
+  {
+   "datum": "2026-10-21",
+   "fajl": "2026-10-21.jpg",
+   "felho": 0.0044,
+   "id": "S2A_35TLM_20261021_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2026-11-08",
+   "fajl": "2026-11-08.jpg",
+   "felho": 0.0,
+   "id": "S2C_35TLM_20261108_0_L2A",
+   "muhold": "sentinel-2c"
+  },
+  {
+   "datum": "2026-11-10",
+   "fajl": "2026-11-10.jpg",
+   "felho": 0.0,
+   "id": "S2A_35TLM_20261110_1_L2A",
+   "muhold": "sentinel-2a"
+  },
+  {
+   "datum": "2026-11-30",
+   "fajl": "2026-11-30.jpg",
+   "felho": 0.0383,
+   "id": "S2A_35TLM_20261130_1_L2A",
+   "muhold": "sentinel-2a"
+  }
+ ]
+}

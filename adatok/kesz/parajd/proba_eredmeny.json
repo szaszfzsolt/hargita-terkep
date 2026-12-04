@@ -1,0 +1,26 @@
+{
+ "TUR104E": {
+  "status": 200
+ },
+ "TUR105H": {
+  "status": 200
+ },
+ "TUR104C": {
+  "status": 200
+ },
+ "TUR105F": {
+  "status": 200
+ },
+ "https://egms.land.copernicus.eu/": {
+  "status": 200,
+  "eleje": "<!DOCTYPE html>\n<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html;charset=UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, user-scalable=no\" />\n\n<title>EGMS Explorer</title>\n\n<script id=\"redirect-on-ie\">\n//\tWe don't support IE11 or below\nif (window.navigator.userAgent.match(/(MSIE|Trident)/)) {\n\tif (window.location.href.indexOf(\"no_redirect_on_error\") == -1) {\n\t\twindow.loc"
+ },
+ "https://egms.land.copernicus.eu/api/": {
+  "status": 404,
+  "eleje": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+ },
+ "https://egms.land.copernicus.eu/insar-api/": {
+  "status": 404,
+  "eleje": "Not found"
+ }
+}
