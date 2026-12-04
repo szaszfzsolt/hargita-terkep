@@ -197,7 +197,7 @@ out tags geom;"""
     time.sleep(5)
     q_tel = """[out:json][timeout:120];
 node["place"~"city|town|village"](46.05,23.85,46.62,25.30);
-out tags;"""
+out body;"""
     geojson(overpass(q_tel), "osm_telepulesek.geojson")
 
 
@@ -220,8 +220,10 @@ def tempo_tabla(kod):
         elif lab.startswith("localitati"):
             o = [x for x in o if any(x["label"].upper().endswith(" " + t) for t in TELEP)]
         valaszt.append(o)
-    body = {"language": "ro", "arr": valaszt, "matrixName": meta["matrixName"], "matrixDetails": meta["details"]}
-    r = requests.post(TEMPO + "pivot", json=body, headers=dict(UA, **{"Content-Type": "application/json"}), timeout=180)
+    det = meta["details"]
+    body = {"language": "ro", "encQuery": ":".join(", ".join(str(x["nomItemId"]) for x in o) for o in valaszt),
+            "matCode": kod, "matMaxDim": det["matMaxDim"], "matUMSpec": det["matUMSpec"], "matRegJ": det.get("matRegJ", 0)}
+    r = requests.post(TEMPO + "pivot", json=body, headers=UA, timeout=300)
     naplo(kod, "pivot", r.status_code, len(r.text))
     open(os.path.join(KESZ, "tempo_%s.csv" % kod), "w", encoding="utf-8").write(r.text)
 
