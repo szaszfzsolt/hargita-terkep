@@ -164,6 +164,17 @@ def geojson(d, nev):
     naplo(nev, len(fs), "elem")
 
 
+def osm_egy(q, nev):
+    if os.path.exists(os.path.join(KESZ, nev)) and os.environ.get("OSM_UJRA") != "1":
+        naplo(nev, "már megvan, kihagyom")
+        return
+    try:
+        geojson(overpass(q), nev)
+    except Exception as e:  # noqa
+        naplo("HIBA", nev, repr(e))
+    time.sleep(5)
+
+
 def osm():
     s, w, n, e = 46.50, 25.03, 46.62, 25.25
     q_helyi = f"""[out:json][timeout:120];
@@ -183,8 +194,7 @@ def osm():
   way["railway"]({s},{w},{n},{e});
 );
 out tags geom;"""
-    geojson(overpass(q_helyi), "osm_helyi.geojson")
-    time.sleep(5)
+    osm_egy(q_helyi, "osm_helyi.geojson")
     # A Korond-patak teljes hossza és a Kis-Küküllő Parajdtól a torkolatig (Balázsfalva)
     q_vizek = """[out:json][timeout:180];
 (
@@ -193,12 +203,11 @@ out tags geom;"""
   way["waterway"="river"]["name"~"Târnava$|^Târnava Mare|Mureș"](45.95,23.5,46.3,24.0);
 );
 out tags geom;"""
-    geojson(overpass(q_vizek), "osm_vizek.geojson")
-    time.sleep(5)
+    osm_egy(q_vizek, "osm_vizek.geojson")
     q_tel = """[out:json][timeout:120];
 node["place"~"city|town|village"](46.05,23.85,46.62,25.30);
 out body;"""
-    geojson(overpass(q_tel), "osm_telepulesek.geojson")
+    osm_egy(q_tel, "osm_telepulesek.geojson")
 
 
 # ---------------------------------------------------------------- INS TEMPO
