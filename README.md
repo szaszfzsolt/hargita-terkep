@@ -19,6 +19,7 @@ Mind böngészőben fut, bejelentkezés nélkül (telefonon, okostáblán is). A
 | **[1. Hargita megye műholdról](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-megye-muholdrol)** (T01) | Alaptérkép: mi hol van ma. 2025 nyári műholdkép, infravörös, NDVI (növényzet), domborzat, Google légifotó. | Válassz egy községet (pl. Bögöz) → kivágás, terület, magasság. |
 | **[2. Hargita erdőváltozás 2018–2025](https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-erdovaltozas)** (T02) | Mi változott: két év összehasonlítása függönnyel, évenkénti vágás és erdőkár, erdővesztés 2001–2024 (Hansen), községi számok és grafikon, épületek, magyar településnevek. | Állíts be két különböző évet, és húzd a függönyt (pl. Gyergyótölgyes 2018 ↔ 2025). |
 | **[3. Hőmérsékleti inverzió Hargita megyében](https://tidal-velocity-494919-e2.projects.earthengine.app/view/homersekleti-inverzio-hargita-megyeben)** (T03) | Miért hidegebb télen a medencealj, mint a hegyoldal (a Csíki- és a Gyergyói-medence „hidegtava”). Landsat-felszínhőmérséklet és MODIS éjszakai átlagok, diagram. | Téli éjszaka ↔ nyári éjszaka a Gyergyói-medencében. |
+| **[Parajd: mi történt a sóval?](https://szaszfzsolt.github.io/hargita-terkep/parajd.html)** (E01, esettanulmány) | Görgethető történet a 2025-ös bányaelárasztásról: sótömzs, Korond-patak, 61 felhőmentes Sentinel-2 kép lapozóval és előtte–utána csúszkával, a sós víz útja a Kis-Küküllőn, turizmus az INS-statisztikában, radar (EGMS – az adat még érkezik). | Görgess végig; az 5. fejezetben húzd a csúszkát a Só-szoroson. |
 | **[4. Fogyó hó Hargita megyében](https://szaszfzsolt.github.io/hargita-terkep/hargita-fogyo-ho.html)** (T04) | Hogyan fogy a hó: havas napok 2002 és 2026 között minden községre (NASA MODIS, 500 m), az állomások hőmérsékletével együtt. Önálló oldal, nem Earth Engine: letöltve internet nélkül is működik. | Kattints a saját községedre: havas napok telenként, és a változás 20 év alatt. |
 
 Az árvíztémához (T07) nem készült app, csak Earth Engine-szkriptek és jegyzet: [T07 Arviz](jegyzetek/Temak/T07%20Arviz.md).
@@ -52,6 +53,8 @@ Az idegen adatokra, képekre és könyvtárakra **a saját licencük vonatkozik*
 | Élővilág-megfigyelések | `adatok/kesz/elovilag/`, `web/adat/elovilag*.js` | GBIF.org, iNaturalist; rekordonként CC0, CC BY vagy CC BY-NC |
 | Védett területek | `web/adat/vedett.js` | UNEP-WCMC és IUCN, Protected Planet (WDPA) |
 | Népesség | `web/adat/nepesseg.js`, `nepmult.js` | INS, 2011-es és 2021-es népszámlálás, INS TEMPO; 1850–2002: Varga E. Árpád, Erdély etnikai és felekezeti statisztikája |
+| Parajd-esettanulmány műholdképei | `web/kepek/parajd/s2/` | módosított Copernicus Sentinel-2 adatok (ESA), AWS Earth Search; szabad felhasználás forrásmegjelöléssel |
+| Parajd: turizmus | `adatok/kesz/parajd/tempo_*.csv` | INS TEMPO Online (TUR104E, TUR105H) |
 | Témacsempék (vágás, erdővesztés, hőmérséklet) | `web/retegek/` | saját számítás Copernicus Sentinel-2, Hansen/UMD/Google/USGS/NASA (CC BY 4.0), USGS/NASA Landsat és NASA MODIS adatokból |
 | Látnivalók fotói | `web/kepek/latnivalok/` | Wikimedia Commons; közkincs, CC BY-SA 3.0 vagy 4.0; szerző és licenc képenként a térképen |
 | Betűk | `szkriptek/web/betuk/`, `web/lib/betuk/` | Noto Sans, SIL Open Font License |

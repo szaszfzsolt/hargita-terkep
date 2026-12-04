@@ -6,7 +6,7 @@
 ## Jegyzetek
 
 - **Alap:** [[01 Kovetelmenyek|Követelmények]] · [[02 Adatforrasok|Adatforrások]] · [[03 Buktatok es tanulsagok|Buktatók és tanulságok]]
-- **Webes térkép:** [[Webes terkep|Webes térkép]] · [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] · [[Uj adatforrasok|Új adatforrások]]
+- **Webes térkép:** [[Webes terkep|Webes térkép]] · [[E01 Parajd|E01 Parajd-esettanulmány]] · [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] · [[Uj adatforrasok|Új adatforrások]]
 - **Témák:** [[Temak attekintese|Témák áttekintése]] → [[T01 Felhomentes mozaik|T01]] alaptérkép · [[T02 Erdovaltozas|T02]] erdőváltozás · [[T03 Homersekleti inverzio|T03]] hőmérsékleti inverzió · [[T04 Hoboritottsag|T04]] fogyó hó · [[T07 Arviz|T07]] árvíz
 - **Útmutatók:** [[U01 Regisztraciok es telepites|U01 Telepítés]] · [[U02 Earth Engine szkript futtatasa|U02 EE-szkript]]
 
@@ -232,3 +232,9 @@
 - A `nepesseg.html` nyomtatható községlapja **2 oldalas** (a `terkep.html`-é marad 1 oldal). 2. oldal: nemzetiségek és felekezetek 1850–2021 (oszlopok + táblázat 5 kiemelt évvel, legfeljebb 4 csoport, a többi „többi”), születések és halálozások 2005–2025, korfa 2011/2021, „A község a megyéhez mérve” (12 mutató, a megye a községek összegéből), miből élnek, hol születtek, végül kérdések a diákoknak válaszvonalakkal (ami nem fér ki, lemarad; általában 3 fér el).
 - Nyomtatás: oldaltörés a 2. oldal előtt; ⬇ Mentés PDF-be: kétoldalas PDF (oldalanként html2canvas). Kód: `lapRajz2`, `lapMutatok`, `lapMegye`, `lapIdoTabla` (`web/lib/terkep.js`), stílus `#lap2` (`terkep.css`).
 - Ellenőrzés: Bögöz, Csíkszereda, Siménfalva, Maroshévíz: nyomtatás → 2 oldal, PDF-gomb → 2 oldal, a 2. oldal nem lóg ki, 0 JS-hiba.
+## 2026-12-04 este – Parajd-esettanulmány (E01), v1
+- Új, görgethető történetmesélő lap: **`web/parajd.html`** („Parajd: mi történt a sóval?”), 10 fejezet, a térkép követi a szöveget; kezdőlapon új kategória: Esettanulmány. Részletek: [[E01 Parajd]].
+- Adatok GitHub Actionből (`Parajd adatok`, havonta is fut): 61 felhőmentes Sentinel-2 kivágat 2023–2026 (AWS Earth Search), OSM-vizek és -létesítmények, **INS TEMPO turizmus (TUR104E, TUR105H) – a TEMPO a GitHub-gépről elérhető**.
+- Ellenőrzés: saját Playwright-bejárás (minden fejezet táblán és telefonon), 0 JS-hiba; a csempehibák a munkakörnyezet hálózati tiltása miatt vannak.
+- **Hiányzik: EGMS talajmozgás** (EU Login kell). **Zsolt:** bejelentkezés az EGMS Explorerbe, vagy a letöltött csempe elküldése.
+

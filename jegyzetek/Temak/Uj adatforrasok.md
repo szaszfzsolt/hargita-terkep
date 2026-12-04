@@ -7,7 +7,7 @@ Milyen, még nem használt ingyenes adatokhoz férünk hozzá, és mit lehetne k
 ## Tennivalók (fontossági sorrendben a 3 fő irány, utána a többi)
 
 ### Fő irányok
-- [ ] **A) Parajd: mi történt a sóval?** (esettanulmány, első „történetmesélő” nézet): EGMS talajmozgás + Sentinel-2 előtte–utána + Korond-patak + turizmus (lásd 1., 12.).
+- [ ] **A) Parajd: mi történt a sóval?** (esettanulmány, első „történetmesélő” nézet): EGMS talajmozgás + Sentinel-2 előtte–utána + Korond-patak + turizmus (lásd 1., 12.). **→ 2026-12-04: v1 kész (EGMS nélkül), lásd [[E01 Parajd]].**
 - [ ] **B) Fogy a nép, nő a falu:** népesség 1850–2021 + GHSL beépítettség 1975–2030 + leszakadó falvak atlasza (lásd 2., 6.; és a népességcsúcs-térkép az [[Otletek a meglevo adatokbol]]-ből).
 - [ ] **C) Erősebb alapok:** ANCPI hivatalos UAT-határok és domborzatmodell (lásd 3.).
 
