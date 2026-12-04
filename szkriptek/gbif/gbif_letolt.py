@@ -69,9 +69,18 @@ def letoltes_keres():
     if not (user and pwd):
         raise SystemExit('Nincs GBIF-fiók megadva (GBIF_USER, GBIF_PWD, GBIF_EMAIL GitHub-titkok). '
                          'Lásd: jegyzetek/Temak/Webes terkep.md, Élővilág.')
+    # A bejelentkezés ellenőrzése; a GBIF a felhasználónevet várja „creator”-nak (az e-mail-cím itt nem jó),
+    # ezért a pontos nevet a GBIF-től kérdezzük le.
+    r = s.get(API + '/user/login', auth=(user, pwd), timeout=60)
+    if r.status_code != 200:
+        raise SystemExit(f'A GBIF nem fogadta el a bejelentkezést (HTTP {r.status_code}). Ellenőrizd a GBIF_USER '
+                         '(felhasználónév vagy e-mail-cím) és a GBIF_PWD titkot, és hogy a GBIF-fiók e-mailben '
+                         'meg van-e erősítve.')
+    user = r.json().get('userName') or user
+    print('Bejelentkezve a GBIF-be:', user, flush=True)
     kerdes = {'creator': user, 'notificationAddresses': [email] if email else [], 'sendNotification': False,
               'format': 'SIMPLE_CSV', 'predicate': PREDIKATUM}
-    r = s.post(API + '/occurrence/download/request', json=kerdes, auth=(user, pwd), timeout=120)
+    r = s.post(API + '/occurrence/download/request', json=kerdes, auth=(os.environ['GBIF_USER'], pwd), timeout=120)
     if r.status_code not in (200, 201):
         raise SystemExit(f'A letöltés kérése nem sikerült: HTTP {r.status_code} {r.text[:300]}')
     kulcs = r.text.strip()
