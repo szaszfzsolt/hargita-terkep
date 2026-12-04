@@ -202,3 +202,17 @@
 - 2026-12-04 – Iskolahálózat: **🧒 Óvodai utánpótlás** a községkártyán (várható új óvodások 2026/27–2028/29 a 2, 1, 0 évesekből lakcím szerint, most óvodás korúak és beíratott óvodások, előkészítősök 2026 őszén, helyben maradás a 2023-as évjáratból, születések 2017–2025) és rövid sor az óvodák, bölcsődék felugró ablakában. Forrás: INS TEMPO POP107D és POP201D (a nyers adat a műhelyben: `adatok/iskolak/hargita/tempo/`). Megye: 2789 → 2705 → 2568 új óvodás.
 - 2026-12-04 – Iskolahálózat: Vágás (Márton Áron Ált. Isk.) és Dobó (elemi) iskolájának köre kézzel a vágási Szent Ilona-templommal szembe, a DC19-es út nyugati oldalára, É–D irányban egymás alá (Zsolt kérése). Új helyjelölés: h = 3, „kézzel megadott hely” (`KEZI_HELY` az `iskolak_adat.py`-ban).
 - 2026-12-04 – **Teendő (Zsolt): önkénteseket keresni a térképek elkészítésére.** Elsőként az OpenStreetMap épületeinek berajzolása, mert a turistatérkép csak a berajzolt házakat mutatja. Berajzolt épületek a falu középpontjától 700 m-en belül (2026-12-04): Décsfalva 72, Bögöz 24, Vágás 5, Agyagfalva 1, Székelydobó 0. Kik jöhetnek szóba: diákok (iskolai OSM-projekt, mint a bögözi iNaturalist), szülők, helyi civilek, a romániai OSM-közösség. Eszköz: openstreetmap.org szerkesztő (iD), légifotó alapján.
+
+## 2026-12-04 – Külön népességföldrajzi térkép
+
+**Elkészült:** a webes térkép két lapra vált, mert túl sok téma volt egy helyen.
+- **Természetföldrajz – `terkep.html`:** fogyó hó, erdőkivágás, hőkép és inverzió, közlekedés, védett területek, élővilág.
+- **Népességföldrajz – `nepesseg.html`:** népesség (felekezetek, születési hely stb.) és iskolahálózat (óvodák, beíratottak, vizsgák, óvodai utánpótlás); a Népesség témával nyílik.
+- A kezdőlapon (`index.html`) két kategória: Természetföldrajz és Népességföldrajz.
+- A lapok között a panelen egy link visz át, a kiválasztott községgel együtt (`#Bögöz`).
+- **Szerkezet:** a kód közös (`web/lib/terkep.js`, `web/lib/terkep.css`), a HTML-váz a `terkep.html`-ben; a `szkriptek/web/lapok.py` gyártja belőle a `nepesseg.html`-t és állítja a témagombokat. Új téma: a gomb nevét a `lapok.py` `GOMB` táblájába, a lap listájába (`LAPOK`) felvenni, és futtatni.
+
+**Következő lépések (népességföldrajz):**
+- [ ] Születések évenként községenként (POP201D, már letöltve) külön nézetként a Népesség témában
+- [ ] Etnikai összetétel (2011, 2021) és felekezetek idősorban
+- [ ] Óvodák száma és beíratottak idősorban községenként (SCL103D Óvoda szint, megvan)

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head><!-- iphone-vedelem:start --><script>
+(function(){try{
+var C=window.CanvasRenderingContext2D;
+if(C&&!C.prototype.roundRect)C.prototype.roundRect=function(x,y,w,h,r){r=typeof r==='number'?r:(r&&r.length?(typeof r[0]==='number'?r[0]:0):0);r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));
+this.moveTo(x+r,y);this.lineTo(x+w-r,y);this.quadraticCurveTo(x+w,y,x+w,y+r);this.lineTo(x+w,y+h-r);this.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+this.lineTo(x+r,y+h);this.quadraticCurveTo(x,y+h,x,y+h-r);this.lineTo(x,y+r);this.quadraticCurveTo(x,y,x+r,y);this.closePath();return this;};
+var P=window.Path2D;if(P&&!P.prototype.roundRect&&C)P.prototype.roundRect=C.prototype.roundRect;
+var at=function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i];};
+if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:at,writable:true,configurable:true});
+if(!String.prototype.at)Object.defineProperty(String.prototype,'at',{value:at,writable:true,configurable:true});
+if(!Array.prototype.findLast)Object.defineProperty(Array.prototype,'findLast',{value:function(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return this[i];},writable:true,configurable:true});
+if(!Array.prototype.findLastIndex)Object.defineProperty(Array.prototype,'findLastIndex',{value:function(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return i;return -1;},writable:true,configurable:true});
+if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
+if(!window.structuredClone)window.structuredClone=function(v){return v===undefined?v:JSON.parse(JSON.stringify(v));};
+if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return typeof a==='string'?this.split(a).join(b):this.replace(a,b);};
+}catch(e){}})();
+/* iPhone: a Safari nem enged teljes képernyőt (csak videónál). Ahol nincs rá lehetőség, a teljes képernyős
+   gombokat és a rá buzdító tippeket elrejtjük, hogy a diák ne nyomkodjon hatástalan gombot (2026-11-20). */
+(function(){try{
+var d=document;if(d.fullscreenEnabled||d.webkitFullscreenEnabled)return;
+var de=d.documentElement;de.classList.add('nofs');
+var st=d.createElement('style');st.textContent='html.nofs #bFull,html.nofs #bRotFull,html.nofs #fs,html.nofs #tFs,html.nofs #rotFs,html.nofs #fsTip,html.nofs #phoneTip,html.nofs .fstip,html.nofs [data-fullgo]{display:none!important}';
+(d.head||de).appendChild(st);
+var RX=/teljes\s+k\u00e9perny\u0151/i;
+function rejt(){
+ var bs=d.querySelectorAll('button,a,[role=button]');
+ for(var i=0;i<bs.length;i++){var b=bs[i],t=(b.textContent||'')+' '+(b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'');if(RX.test(t))b.style.display='none';}
+ var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,null),n,lista=[];
+ while((n=w.nextNode()))if(RX.test(n.nodeValue))lista.push(n);
+ for(var k=0;k<lista.length;k++){var el=lista[k].parentElement;if(!el||el.closest('script,style,button'))continue;
+  // felfelé, amíg a szülő szövege lényegében ugyanaz (ikon + szöveg csomagolók)
+  while(el.parentElement&&el.parentElement!==d.body&&el.parentElement.textContent.trim().length<=el.textContent.trim().length+12)el=el.parentElement;
+  if(el.textContent.trim().length<=220&&!el.querySelector('input,select,textarea'))el.style.display='none';}
+}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',rejt);else rejt();
+setTimeout(rejt,800);
+}catch(e){}})();
+</script><!-- iphone-vedelem:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hargita megye – népességföldrajzi térkép</title>
+<link rel="stylesheet" href="lib/maplibre/maplibre-gl.css">
+<script>window.TERKEP_LAP={lap:'nepesseg.html',cim:'Hargita megye népességföldrajza',tema:'nep'};</script>
+<link rel="stylesheet" href="lib/terkep.css">
+</head>
+<body>
+<div id="app">
+  <aside id="panel" aria-label="Térképvezérlő">
+    <header class="cim">
+      <div style="flex:1">
+        <h1>Hargita megye népességföldrajza</h1>
+        <p>Népesség, felekezetek, iskolák, óvodák · <a href="index.html">← a többi térkép</a></p>
+      </div>
+      <button id="bPanel" aria-expanded="true">Elrejt</button>
+    </header>
+    <div id="panelBody">
+      <h2>Község vagy falu keresése</h2>
+      <div class="kereso">
+        <input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="pl. Bögöz, Csíkszereda, Árvátfalva" aria-label="Község vagy falu neve" aria-controls="lista">
+        <button id="qTorol" aria-label="Keresés törlése" hidden>×</button>
+      </div>
+      <ul id="lista" role="listbox" aria-label="Találatok"></ul>
+
+      <div id="info" aria-live="polite">
+        <h3 id="iNev"></h3>
+        <div class="ro" id="iRo"></div>
+        <dl>
+          <dt>Rang</dt><dd id="iTipus"></dd>
+          <dt>Terület</dt><dd id="iTer"></dd>
+          <dt>Népesség</dt><dd id="iNep"></dd>
+        </dl>
+        <p class="figy" id="iFigy" hidden></p>
+        <div id="iHo" hidden></div>
+        <div id="iVag" hidden></div>
+        <div id="iNepK" hidden></div>
+        <div id="iVed" hidden></div>
+        <div id="iIsk" hidden></div>
+        <div id="iElo" hidden></div>
+        <div style="font-size:14px;color:var(--mut);margin-bottom:6px" id="iFalvakCim"></div>
+        <div class="falvak" id="iFalvak"></div>
+        <button id="bNyomtat">🖨 Nyomtatható községlap (A4)</button>
+        <button id="bMegye">← Vissza az egész megyéhez</button>
+      </div>
+
+      <h2>Téma</h2>
+      <div id="temak" role="group" aria-label="Téma">
+        <button data-tema="" aria-pressed="false">Nincs</button>
+        <button data-tema="nep" aria-pressed="true">👥 Népesség</button>
+        <button data-tema="isk" aria-pressed="false">🏫 Iskolahálózat</button>
+      </div>
+      <p class="lapvalto">⛰ Hó, erdő, hőkép, közlekedés, élővilág: <a href="terkep.html" data-hash>a természetföldrajzi térképen →</a></p>
+      <div id="hoPanel" hidden>
+        <div class="szeg" role="group" aria-label="Mit mutasson">
+          <button data-hom="valt" aria-pressed="true">Változás</button>
+          <button data-hom="a" aria-pressed="false">2002–2011</button>
+          <button data-hom="b" aria-pressed="false">2016–2025</button>
+        </div>
+        <div class="szeg" role="group" aria-label="Hogyan">
+          <button data-hok="kozseg" aria-pressed="true">Községenként</button>
+          <button data-hok="kep" aria-pressed="false">Részletesen (500 m)</button>
+        </div>
+        <div class="hojm"><div class="sav" id="hoSav"></div><div class="sk" id="hoSk"></div></div>
+        <p class="hint" id="hoSzoveg"></p>
+        <p class="hint">Hó: NASA MODIS (Terra és Aqua, 500 m), minden nap 2002 és 2026 között. Kattints egy községre: telenkénti grafikon. <a href="hargita-fogyo-ho.html" style="color:var(--acc)">A teljes Fogyó hó oldal →</a></p>
+      </div>
+
+      <div id="vagPanel" hidden>
+        <div class="szeg" role="group" aria-label="Adatforrás">
+          <button data-vforr="s2" aria-pressed="true">Sentinel-2<br><small>2019–2025</small></button>
+          <button data-vforr="hansen" aria-pressed="false">Hansen<br><small>2001–2024</small></button>
+        </div>
+        <div class="evjm" id="vagJm"></div>
+        <p class="hint" id="vagSzoveg"></p>
+        <p class="hint">Kattints a térképre: melyik évben vágták ki ott az erdőt. A községkártyán évenkénti területek.</p>
+      </div>
+      <div id="invPanel" hidden>
+        <div class="napok" id="invNapok" role="group" aria-label="Melyik kép"></div>
+        <div class="hojm"><div class="sav" id="invSav"></div><div class="sk" id="invSk"></div></div>
+        <label class="kapcs" id="kKozosSor" style="font-size:14px;min-height:38px"><input type="checkbox" id="kKozos"> Közös skála a téli, ill. a nyári napokra</label>
+        <p class="hint" id="invSzoveg"></p>
+        <p class="hint">Kattints a térképre: ott hány fok volt. Mérj egy vonalat egy medencén át: a metszeten a hőmérséklet is látszik.</p>
+      </div>
+
+      <div id="nepPanel" hidden>
+        <div class="nepmut" id="nepMut" role="group" aria-label="Mit mutasson">
+          <button data-nm="valt" aria-pressed="true">🏘 Falvak 2011 → 2021</button>
+          <button data-nm="rejt" aria-pressed="false">✈ Láthatatlan elvándorlás</button>
+          <button data-nm="ures" aria-pressed="false">🏚 Üres lakások</button>
+          <button data-nm="agazat" aria-pressed="false">🔧 Miből élnek?</button>
+          <button data-nm="vallas" aria-pressed="false">⛪ Felekezetek</button>
+          <button data-nm="mashol" aria-pressed="false">🧳 Honnan jöttek?</button>
+          <button data-nm="lakter" aria-pressed="false">🏠 Lakásméret</button>
+          <button data-nm="kozl" aria-pressed="false">🛣 Elérhetőség és fogyás</button>
+        </div>
+        <div id="nepAl" role="group" aria-label="Részletek"></div>
+        <div id="nepJm"></div>
+        <p class="hint" id="nepSzoveg" style="color:var(--ink);font-size:14px"></p>
+        <div id="nepExtra"></div>
+        <p class="hint">Kattints egy községre: a kártyán minden mutató. Források: INS, 2011-es és 2021-es népszámlálás; az állandó lakcímes népesség: INS TEMPO (POP107D, 2022. jan. 1.).</p>
+      </div>
+
+      <div id="utPanel" hidden>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kKozut" checked> 🛣 Közutak és útjavítások</label>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kVasut" checked> 🚆 Vasút, állomások, pályamunkák</label>
+        <label class="kapcs" style="font-size:14px;min-height:38px;margin-bottom:6px"><input type="checkbox" id="kRepter" checked> ✈ Repülőterek</label>
+        <div class="utevek" id="utEvek" role="group" aria-label="Melyik év"></div>
+        <button id="utLejatszas" aria-pressed="false">▶ Lejátszás évről évre</button>
+        <div class="utjm"><span><i style="background:#3ddc84"></i>kész</span><span><i style="background:#ff9f1c"></i>munka folyik</span><span><i class="sz"></i>tervezés, közbeszerzés</span><span><i style="background:#b9aea1"></i>régóta nincs róla hír</span><span><i class="pt" style="background:#ff9f1c"></i>híd, áteresz, átjáró</span><span><i style="background:repeating-linear-gradient(90deg,#1b1b1b 0 6px,#fff 6px 12px);border:1px solid #1b1b1b"></i>vasút</span><span><i style="background:#c04cfd"></i>pályamunka</span><span><i class="pt" style="background:#fff;border-color:#1b1b1b"></i>állomás</span><span>✈ repülőtér</span></div>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kUtszam" checked> Útszámok (DN = országos, DJ = megyei út)</label>
+        <p class="hint" id="utSzoveg"></p>
+        <div id="utLista"></div>
+        <p class="hint">Kattints egy útra, vasútvonalra, állomásra, repülőtérre vagy kiemelt szakaszra: mikor mi történt rajta, forrásokkal. Útjavítások: csak a nagyobb, nyilvánosan meghirdetett munkák (TED-közbeszerzések és a megyei tanács hírei, 2020–2026), a kátyúzás nem. Pályamunkák: a CFR hálózati dokumentuma (2024–2027), benne a tervezettek is. Utak, vasút: © OpenStreetMap-közreműködők; repülőterek: OurAirports.</p>
+      </div>
+
+      <div id="iskPanel" hidden>
+        <div class="nepmut" role="group" aria-label="Mit mutasson">
+          <button data-im="halo" aria-pressed="true">🏫 Intézmények</button>
+          <button data-im="bac" aria-pressed="false">🏆 Rangsor: érettségi</button>
+          <button data-im="en" aria-pressed="false">📝 Rangsor: képességvizsga</button>
+          <button data-im="letsz" aria-pressed="false" id="iskLetszGomb" hidden>📈 Diáklétszám</button>
+        </div>
+        <div class="iskszint" id="iskSzint" role="group" aria-label="Szintek"></div>
+        <div class="iskvalaszt" id="iskValaszt"></div>
+        <p class="hint" id="iskSzoveg" style="color:var(--ink);font-size:14px"></p>
+        <div id="iskExtra"></div>
+        <p class="hint" id="iskForras"></p>
+      </div>
+
+      <div id="vedPanel" hidden>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kVedSci" checked> <span class="vedjm sci"></span> Natura 2000: élőhelyvédelmi (ROSCI)</label>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kVedSpa" checked> <span class="vedjm spa"></span> Natura 2000: madárvédelmi (ROSPA)</label>
+        <label class="kapcs" style="font-size:14px;min-height:38px"><input type="checkbox" id="kVedHaz" checked> <span class="vedjm haz"></span> Hazai védettség: nemzeti park, rezervátum, természeti emlék</label>
+        <div id="vedStat"></div>
+        <p class="hint" style="color:var(--ink);font-size:14px">A <b>Natura 2000</b> az Európai Unió védett területeinek hálózata. Kétféle van: az élőhelyvédelmi a ritka élőhelyeket, növényeket és állatokat védi, a madárvédelmi a madarakat. Itt nem tilos minden, gazdálkodni, kaszálni, fát vágni is lehet, de csak úgy, hogy a védett fajok ne sérüljenek. A <b>rezervátum</b> kisebb, és szigorúbban védett. Gyakran ugyanaz a hely többféleképpen is védett: kattints a térképre, és megtudod, mi érvényes ott.</p>
+        <div id="vedLista"></div>
+        <p class="hint">Határok: WDPA, Protected Planet (UNEP-WCMC és IUCN); a Natura 2000-kódok: Natura 2000 Románia jegyzéke. A rajzolt határ kissé egyszerűsítve, néhány tíz méter pontossággal.</p>
+      </div>
+      <div id="eloPanel" hidden>
+        <div class="nepmut" role="group" aria-label="Mit mutasson">
+          <button data-em="megye" aria-pressed="true">🗺 Megfigyelések a megyében</button>
+          <button data-em="bogoz" aria-pressed="false">🏫 Bögöz község élővilága</button>
+        </div>
+        <div id="eloCs" role="group" aria-label="Élőlénycsoport"></div>
+        <div id="eloJm"></div>
+        <p class="hint" id="eloSzoveg" style="color:var(--ink);font-size:14px"></p>
+        <div id="eloExtra"></div>
+      </div>
+
+      <h2>Alaptérkép</h2>
+      <div class="alapok" role="group" aria-label="Alaptérkép">
+        <button data-alap="s2" aria-pressed="true">Műholdkép<br><small style="font-weight:400">Sentinel-2</small></button>
+        <button data-alap="esri" aria-pressed="false">Légifotó<br><small style="font-weight:400">részletes</small></button>
+        <button data-alap="dom" aria-pressed="false">Domborzat<br><small style="font-weight:400">magassági színek</small></button>
+        <button data-alap="otm" aria-pressed="false">Turista&shy;térkép<br><small style="font-weight:400">szintvonalak</small></button>
+      </div>
+      <div class="evek" id="evek" role="group" aria-label="A műholdkép éve">
+        <span>Év:</span>
+        <button data-ev="2018" aria-pressed="false">2018</button>
+        <button data-ev="2020" aria-pressed="false">2020</button>
+        <button data-ev="2022" aria-pressed="false">2022</button>
+        <button data-ev="2024" aria-pressed="true">2024</button>
+      </div>
+      <div class="jm" id="jm">
+        <div class="sav"></div>
+        <div class="sk"><span>300 m</span><span>800</span><span>1300</span><span>1800</span><span>2100 m</span></div>
+      </div>
+
+      <h2>Eszközök</h2>
+      <button id="bMeres" aria-pressed="false">📏 Mérés és domborzati metszet</button>
+      <p class="hint" style="margin-top:6px">Kattints pontokat a térképre: megkapod a távolságot és a vonal mentén a domborzat keresztmetszetét.</p>
+
+      <h2>Rétegek</h2>
+      <label class="kapcs"><input type="checkbox" id="kHatar" checked> Községhatárok</label>
+      <label class="kapcs"><input type="checkbox" id="kNev" checked> Településnevek (magyarul)</label>
+      <label class="kapcs"><input type="checkbox" id="kFn"> Hegyek, folyók, tavak, látnivalók</label>
+      <label class="kapcs"><input type="checkbox" id="kArnyek"> Domborzatárnyék a képen</label>
+      <label class="kapcs"><input type="checkbox" id="kMaszk" checked> A környék elhalványítása</label>
+      <button id="b3d" aria-pressed="false">⛰ 3D domborzat</button>
+      <div id="d3Panel" hidden>
+        <label class="csuszka">Magasság nagyítása: <b id="tulzErt">×2</b>
+          <input type="range" id="tulz" min="1" max="4" step="0.5" value="2" aria-label="Magasság nagyítása">
+          <small><span>×1 valódi</span><span>×4 erősen túlozva</span></small></label>
+        <label class="csuszka">Honnan süt a Nap: <b id="napErt">északnyugat</b>
+          <input type="range" id="nap" min="0" max="355" step="5" value="315" aria-label="A megvilágítás iránya">
+          <small><span>É</span><span>K</span><span>D</span><span>Ny</span><span>É</span></small></label>
+        <label class="kapcs"><input type="checkbox" id="kPlaszt" checked> Árnyékok a képen (plasztikusabb)</label>
+        <button id="bKor" aria-pressed="false">↻ Körrepülés</button>
+        <div style="font-size:14px;color:var(--mut);margin-bottom:6px">Látnivalók 3D-ben:</div>
+        <div class="helyek" id="helyek"></div>
+      </div>
+
+      <div class="forras">
+        Kattints a térképen egy községre, vagy válaszd ki a listából. A falvak nevére kattintva a lakosságát is látod.<br>
+        <button id="bForras">Források és felhasználási feltételek</button>
+      </div>
+    </div>
+  </aside>
+  <div id="map" role="region" aria-label="Térkép"><div id="jelzes" role="status"></div><div id="tulzJel"></div><div id="lebego" aria-hidden="false"></div><div id="idegen" aria-live="polite"></div>
+  <div id="meresSav" role="toolbar" aria-label="Mérés"><span class="tav" id="mTav">0 km</span><span class="tipp" id="mTipp">Kattints a kezdőpontra</span>
+    <button id="mVissza">↶ Vissza</button><button id="mTorol">Töröl</button><button id="mKesz" class="fo">Kész</button></div>
+  <div id="profil" aria-live="polite"><div class="fej"><span class="cim">⛰ Domborzati metszet</span><span id="pStat"></span><button id="pBezar" aria-label="Metszet bezárása">✕</button></div>
+    <svg id="profilRajz" role="img" aria-label="Domborzati metszet"></svg></div>
+</div>
+</div>
+
+<div id="lapKeret" aria-hidden="true">
+  <div id="lapEszk"><span id="lapAll">Készül a lap…</span><button id="bLapPdf" disabled>⬇ Mentés PDF-be</button><button id="bLapNyomtat" disabled>🖨 Nyomtatás</button><button id="bLapBezar" class="masod">Bezár</button></div>
+  <div id="lap"></div>
+</div>
+<dialog id="forrasok">
+  <h3>Források</h3>
+  <ul>
+    <li><b>Műholdkép:</b> Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2018–2024). Felhőmentes éves mozaik, 10 m-es felbontás. Licenc: CC BY-NC-SA 4.0 (iskolai, nem kereskedelmi használat).</li>
+    <li><b>Légifotó:</b> Esri World Imagery (Esri, Maxar, Earthstar Geographics és a GIS felhasználói közösség).</li>
+    <li><b>Domborzat:</b> Terrain Tiles, Mapzen Joerd (AWS Open Data; SRTM, Copernicus és más nyílt domborzati modellek).</li>
+    <li><b>Turistatérkép:</b> © OpenTopoMap (CC BY-SA), térképadatok © OpenStreetMap közreműködők.</li>
+    <li><b>Községhatárok:</b> geoBoundaries (CC BY 4.0), egyszerűsítve.</li>
+    <li><b>Településnevek:</b> Varga E. Árpád gyűjtése alapján (Hargita megye településeinek felekezeti adatai, 1850–1992; kia.hu), az 1992 utáni közigazgatási változásokkal kiegészítve; koordináták és népesség: baza-de-date-localitati-romania (public domain).</li>
+    <li><b>Védett területek:</b> UNEP-WCMC és IUCN, Protected Planet: World Database on Protected Areas (WDPA), <a href="https://www.protectedplanet.net" target="_blank" rel="noopener">protectedplanet.net</a>, az Earth Engine „WCMC/WDPA/current/polygons” adatkészletéből. Nem kereskedelmi célra szabadon használható.</li>
+    <li><b>Térképmotor:</b> MapLibre GL JS (BSD), betűk: Noto Sans (OFL).</li>
+  </ul>
+  <p style="font-size:14px;color:var(--mut)">A térkép alapjai (határok, nevek, motor) internet nélkül is betöltődnek, de a műholdkép és a domborzat csempéit a böngésző az internetről tölti le.</p>
+  <form method="dialog"><button>Bezár</button></form>
+</dialog>
+
+<script src="lib/maplibre/maplibre-gl.js"></script>
+<script src="adat/adat.js"></script>
+<script src="adat/betuk.js"></script>
+<!-- adat/ho.js: csak akkor töltődik be, ha a Fogyó hó témát választják -->
+<script src="lib/terkep.js"></script>
+</body>
+</html>

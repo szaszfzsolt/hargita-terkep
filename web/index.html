@@ -20,6 +20,8 @@ h2{font-size:22px;margin:0;line-height:1.2}
 .kind{margin-top:auto;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
 a.card.fo{grid-column:1/-1;border:2px solid var(--acc);background:linear-gradient(135deg,var(--card) 55%,light-dark(#fbeee3,#2a2218))}
 a.card.fo h2{font-size:28px}
+h3.kat{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:36px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3.kat:first-of-type{margin-top:0}
 footer{margin-top:40px;font-size:14px;color:var(--mut)}
 footer a{color:inherit}
 </style>
@@ -28,11 +30,12 @@ footer a{color:inherit}
 <main>
   <h1>Hargita megye műholdról</h1>
   <p class="lead">Interaktív térképek Hargita megyéről, ingyenes műholdadatokból (Copernicus, NASA, USGS), földrajzórára és felfedezéshez. Böngészőben futnak, bejelentkezés nélkül, okostáblán és telefonon is.</p>
+  <h3 class="kat">Természetföldrajz</h3>
   <div class="grid">
   <a class="card fo" href="terkep.html">
       <span class="tag">Alaptérkép · új</span>
       <h2>Hargita megye térképe</h2>
-      <p>Egyetlen saját térkép: felhőmentes műholdkép (2018–2024), légifotó, domborzat magassági színekkel és 3D-ben, turistatérkép. Keresd meg a községedet vagy a faludat: ráközelít, és mutatja a falvait, a lakosságot. Témák: Fogyó hó, erdőkivágás, hőkép és inverzió, közlekedés (utak útszámokkal és útjavításokkal, vasút és pályamunkák, repülőterek, évről évre), népesség (falvak 2011–2021, elvándorlás, üres lakások, foglalkozás, felekezetek, születési hely, lakásméret); méréseszköz domborzati metszettel; bármelyik községről nyomtatható A4-es lap.</p>
+      <p>Egyetlen saját térkép: felhőmentes műholdkép (2018–2024), légifotó, domborzat magassági színekkel és 3D-ben, turistatérkép. Keresd meg a községedet vagy a faludat: ráközelít, és mutatja a falvait, a lakosságot. Témák: fogyó hó, erdőkivágás, hőkép és inverzió, közlekedés (utak útszámokkal és útjavításokkal, vasút és pályamunkák, repülőterek, évről évre), védett területek, élővilág; méréseszköz domborzati metszettel; bármelyik községről nyomtatható A4-es lap.</p>
       <span class="kind">Saját weboldal · gyors, bejelentkezés nélkül · a képekhez internet kell</span>
     </a>
     <a class="card" href="https://tidal-velocity-494919-e2.projects.earthengine.app/view/hargita-megye-muholdrol" target="_blank" rel="noopener">
@@ -58,6 +61,15 @@ footer a{color:inherit}
       <h2>Fogyó hó Hargita megyében</h2>
       <p>Havas napok 2002 és 2026 között minden községre (NASA MODIS), a meteorológiai állomások hőmérsékletével együtt. Kattints a községekre.</p>
       <span class="kind">Önálló oldal · letöltve internet nélkül is működik</span>
+    </a>
+  </div>
+  <h3 class="kat">Népességföldrajz</h3>
+  <div class="grid">
+    <a class="card fo" href="nepesseg.html">
+      <span class="tag">Népességföldrajz · új</span>
+      <h2>Hargita megye népességföldrajza</h2>
+      <p>Ugyanaz a térkép, a népességi témákkal. Népesség: falvak 2011–2021, régi népszámlálások 1850-től, elvándorlás, üres lakások, foglalkozás, felekezetek, születési hely, lakásméret. Iskolahálózat: óvodák, iskolák, líceumok, diáklétszám 1992-től, érettségi és képességvizsga, óvodai utánpótlás (születések, várható új óvodások községenként). Bármelyik községről nyomtatható A4-es lap.</p>
+      <span class="kind">Saját weboldal · gyors, bejelentkezés nélkül · a képekhez internet kell</span>
     </a>
   </div>
   <footer>Készíti: Szász Ferenc Zsolt, Claude segítségével · A projekt jegyzetei és szkriptjei: <a href="https://github.com/szaszfzsolt/hargita-terkep">github.com/szaszfzsolt/hargita-terkep</a></footer>
