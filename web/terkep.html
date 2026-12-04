@@ -2135,7 +2135,7 @@ var ISK_SZINT=[
   ['fel','Egyetem, kihelyezett kar','#e8590c','felsőoktatás']
 ];
 var ISK_SZIN={}, ISK_NEV={}; ISK_SZINT.forEach(function(x){ ISK_SZIN[x[0]]=x[2]; ISK_NEV[x[0]]=x[1]; });
-var ISK_HELY=['közelítő hely (a település pontja mellett)','pontos hely','valószínű hely (a település egyetlen ilyen épülete az OpenStreetMapen)'];
+var ISK_HELY=['közelítő hely (a település pontja mellett)','pontos hely','valószínű hely (a település egyetlen ilyen épülete az OpenStreetMapen)','kézzel megadott hely (helyismeret alapján)'];
 function iskBetolt(kesz){ scriptBetolt('adat/iskolak.js','HARGITA_ISK',function(){ ISK=window.HARGITA_ISK; iskElokeszit(); kesz(); }); }
 function iskElokeszit(){
   if (ISK._kesz) return; ISK._kesz=true;

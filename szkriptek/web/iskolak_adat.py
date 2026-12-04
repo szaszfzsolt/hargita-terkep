@@ -509,6 +509,15 @@ def hivatalos_vizsgak():
     return ki
 
 
+# Kézzel megadott helyek (Zsolt helyismerete alapján); h = 3: „kézzel megadott hely”.
+# Vágás és Dobó iskolája: a vágási Szent Ilona-templommal szemben, a DC19-es út nyugati oldalán,
+# egymás alatt (É–D), kb. 22 m-re egymástól, hogy nagyobb nagyításon mindkét kör külön látsszon.
+KEZI_HELY = {
+    'ȘCOALA GIMNAZIALĂ "MÁRTON ÁRON" TĂIETURA': (25.19774, 46.29192),
+    "ȘCOALA PRIMARĂ DOBENI": (25.19774, 46.29172),
+}
+
+
 def epit():
     egys, osm, bp = main()
     sl_egys, sl_pj = siiir_letszam()
@@ -523,6 +532,9 @@ def epit():
         lon, lat, h = e["lon"], e["lat"], e["h"]
         if b and "lat" in b:
             lon, lat, h = round(b["lon"], 5), round(b["lat"], 5), 1
+        if e["ro"] in KEZI_HELY:
+            lon, lat = KEZI_HELY[e["ro"]]
+            h = 3
         nev_hu = e.get("osm_hu") if e.get("osm_hu") and e["h"] == 1 and len(e["osm_hu"]) > 8 else magyar_nev(e["ro"], e["sz"], "")
         # az OSM-név néha egy épületrészé (pl. „... I-VIII. osztályok”): a líceumnál ezt levágjuk
         nev_hu = re.sub(r"\s+I-VIII\.? osztályok$", "", nev_hu) if e["sz"] == "lic" else nev_hu
