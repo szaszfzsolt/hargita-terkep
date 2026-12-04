@@ -1,0 +1,35 @@
+{
+ "letoltve": "2026-12-04",
+ "letoltes_kulcs": "0001469-261203113834103",
+ "doi": "10.15468/dl.czp23w",
+ "predikatum": {
+  "type": "and",
+  "predicates": [
+   {
+    "type": "within",
+    "geometry": "POLYGON((24.84 46.09,26.31 46.09,26.31 47.20,24.84 47.20,24.84 46.09))"
+   },
+   {
+    "type": "equals",
+    "key": "HAS_COORDINATE",
+    "value": "true"
+   },
+   {
+    "type": "equals",
+    "key": "HAS_GEOSPATIAL_ISSUE",
+    "value": "false"
+   },
+   {
+    "type": "equals",
+    "key": "OCCURRENCE_STATUS",
+    "value": "PRESENT"
+   }
+  ]
+ },
+ "rekord_a_teglalapban": 73215,
+ "rekord_megyeben": 45977,
+ "rekord_megyen_kivul": 27238,
+ "fajok": 4076,
+ "adatkeszletek": 168,
+ "idezes": "GBIF.org (2026-12-04) GBIF Occurrence Download https://doi.org/10.15468/dl.czp23w"
+}
