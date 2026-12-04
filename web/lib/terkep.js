@@ -1355,7 +1355,15 @@ $('#utLejatszas').addEventListener('click',function(){
 ['#kUtszam','#kKozut','#kVasut','#kRepter'].forEach(function(id){ $(id).addEventListener('change',function(){ utPopup.remove(); if (allapot.tema==='ut' && UT) utFrissit(); }); });
 
 /* ---------- Népesség téma (2011-es és 2021-es népszámlálás) ---------- */
-var NEP=null, nepAll={m:'valt',al:'mezo'};
+var NEP=null, nepAll={m:'valt',al:{agazat:'mezo',term:'ter',kor:'elt'},ev:{etn:2021,vallas:2021},jatszik:null};
+var NEP_AL={agazat:[['mezo','Mezőgazdaság'],['ipar','Ipar, építőipar'],['szolg','Szolgáltatás'],['fogl','Hányan dolgoznak?']],
+  term:[['ter','Születések − halálozások'],['szr','Születések'],['hr','Halálozások']],
+  kor:[['elt','Eltartottak'],['idx','Idősek és gyerekek'],['nyfo','Nyugdíjas / dolgozó']]};
+// Idősorok (nepmult.js): nemzetiség és felekezet 1850–2021; az utolsó elem a „nem nyilatkozott”, ezt az arányokból kihagyjuk
+var NEP_ETN_SZIN=['#2f6db5','#e08a1e','#7d5ba6','#2e9e8f','#8a8f96','#d0d4d9'];
+var NEP_FEL_SZIN=['#e0a526','#3a6fb0','#8e5bb5','#c0392b','#2e9e8f','#7f8c8d','#bdc3c7','#e4e6e9'];
+var NEP_IDO={etn:{k:'etn',szin:NEP_ETN_SZIN,evek:[1850,1880,1890,1900,1910,1920,1930,1941,1956,1966,1977,1992,2002,2011,2021]},
+  vallas:{k:'fel',szin:NEP_FEL_SZIN,evek:[1850,1857,1869,1880,1890,1900,1910,1930,1941,1992,2002,2011,2021]}};
 var NEP_VALLAS={'római katolikus':'#e0a526','református':'#3a6fb0','unitárius':'#8e5bb5','ortodox':'#c0392b','görögkatolikus':'#2e9e8f','neoprotestáns, más':'#7f8c8d','nincs vallása':'#bdc3c7'};
 var NEP_SKALA={
   rejt:{st:[-5,'#d1e5f0',0,'#fff5eb',6,'#fdd0a2',12,'#fd8d3c',18,'#d94801',26,'#7f2704'],e:'%',c:'Láthatatlan elvándorlás',
@@ -1368,10 +1376,49 @@ var NEP_SKALA={
   fogl:{st:[22,'#fff7ec',30,'#fdd49e',38,'#fc8d59',45,'#d7301f',51,'#7f0000'],e:'%',c:'Foglalkoztatottak',sz:function(){ return 'A teljes lakosság (gyerekeket, nyugdíjasokat is beleértve) hány százaléka dolgozik. Ahol kevés, ott sok az idős és a munkanélküli. Megyei átlag: 40%.'; }},
   mashol:{st:[2,'#fff7fb',6,'#d0d1e6',12,'#74a9cf',18,'#0570b0',26,'#023858'],e:'%',c:'Máshol születtek',sz:function(){ return 'A lakosok hány százaléka született más megyében vagy külföldön. Megyei átlag: 11%.'; }},
   lakter:{st:[17,'#ffffe5',22,'#fee391',27,'#fe9929',32,'#cc4c02',40,'#662506'],e:' m²',c:'Lakószoba-terület egy lakosra',sz:function(){ return 'A lakószobák összterülete osztva a lakosok számával (konyha, fürdő nélkül). Ahol sokan elköltöztek, ott a megmaradtakra több hely jut. Megyei átlag: 27 m².'; }},
+  ter:{st:[-10,'#b2182b',-6,'#ef8a62',-3,'#fddbc7',0,'#f7f7f7',2,'#92c5de',4.5,'#2166ac'],e:'‰',c:'Természetes szaporodás (2016–2025)',
+        sz:function(m){ var S=m.szh, sz=0, h=0, d=0; for (var i=S.sz.length-10;i<S.sz.length;i++){ sz+=S.sz[i]; h+=S.h[i]; d+=S.d[i]; }
+          return 'Évente hány gyerek születik és hány ember hal meg ezer lakosra, 2016 és 2025 átlagában (lakcím szerint). A megyében 10 év alatt '+szam(sz)+' gyerek született és '+szam(h)+' ember halt meg: a különbség '+szam(h-sz)+' fő ('+szamT(Math.round((sz-h)/d*10000)/10)+'‰ évente). Csak kevés községben születik több gyerek, mint ahányan meghalnak. A kártyán évenként.'; }},
+  szr:{st:[5,'#fff7f3',8,'#fcc5c0',10,'#f768a1',12.5,'#ae017e',15,'#49006a'],e:'‰',c:'Születések ezer lakosra (2016–2025)',
+        sz:function(m){ var S=m.szh, n=S.sz.length; return 'Évente hány gyerek születik ezer lakosra, 2016 és 2025 átlagában. A megyében '+szam(S.sz[n-10])+' születés volt 2016-ban, '+szam(S.sz[n-1])+' 2025-ben ('+szamT(Math.round((S.sz[n-1]/S.sz[n-10]-1)*1000)/10)+'%). Ahol fiatalabb a lakosság, ott több a születés.'; }},
+  hr:{st:[9,'#ffffe5',11,'#fee391',13,'#fe9929',15,'#cc4c02',17.5,'#662506'],e:'‰',c:'Halálozások ezer lakosra (2016–2025)',
+        sz:function(){ return 'Évente hányan halnak meg ezer lakosra, 2016 és 2025 átlagában. Ahol sok az idős ember, ott magas. A 2021-es kiugrás a koronavírus-járvány miatt van (a kártya grafikonján látszik).'; }},
+  elt:{st:[46,'#f7fcfd',52,'#ccece6',58,'#66c2a4',64,'#238b45',71,'#00441b'],e:'%',c:'Eltartottsági ráta (2021)',
+        sz:function(m){ var c=m.kor21; return 'Száz munkaképes korú (15–64 éves) lakosra hány gyerek (0–14) és idős (65+) jut. A megyében '+szamT(Math.round((nepOssz(c,0,3)+nepOssz(c,13,18))/nepOssz(c,3,13)*1000)/10)+'. Ugyanaz a szám kétféle helyen is magas lehet: ahol sok a gyerek (Etéd, Galambfalva), és ahol sok az idős. A „Idősek és gyerekek” gomb mutatja, melyik.'; }},
+  idx:{st:[60,'#2166ac',85,'#92c5de',100,'#f7f7f7',130,'#f4a582',165,'#d6604d',205,'#67001f'],e:'',c:'Öregedési index (2021): 65+ évesek 100 gyerekre',
+        sz:function(m){ var c=m.kor21, a=nepOssz(c,13,18), b=nepOssz(c,0,3), c1=m.kor11, a1=nepOssz(c1,13,18), b1=nepOssz(c1,0,3);
+          return 'Száz 0–14 évesre hány 65 éves vagy idősebb lakos jut. 100 felett több az idős, mint a gyerek (piros). A megyében 2011-ben '+Math.round(a1/b1*100)+', 2021-ben '+Math.round(a/b*100)+': tíz év alatt fordult meg az arány. A kártyán a korfa (korcsoportok) 2011-ben és 2021-ben.'; }},
+  nyfo:{st:[0.35,'#fff7ec',0.5,'#fdd49e',0.6,'#fc8d59',0.75,'#d7301f',0.96,'#7f0000'],e:'',c:'Nyugdíjas egy foglalkoztatottra (2021)',
+        sz:function(){ return 'Hány nyugdíjas jut egy dolgozó lakosra. 1 körül annyi a nyugdíjas, ahány a dolgozó (Székelyandrásfalva 0,96). A megyében kb. 0,58.'; }},
   valt:{st:[-30,'#b2182b',-15,'#ef8a62',-5,'#fddbc7',0,'#f7f7f7',5,'#d1e5f0',15,'#67a9cf',30,'#2166ac'],e:'%',c:'Népességváltozás 2011 → 2021'}
 };
 function nepBetolt(kesz){ scriptBetolt('adat/nepesseg.js','HARGITA_NEP',function(){ NEP=window.HARGITA_NEP; kesz(); }); }
-function nepMutato(){ return nepAll.m==='agazat'?nepAll.al:nepAll.m; }
+function nepMutato(){ return NEP_AL[nepAll.m]?nepAll.al[nepAll.m]:nepAll.m; }
+function nepOssz(a,i,j){ var x=0; for (var k=i;k<j;k++) x+=a[k]; return x; }
+// Egy idősor egy évének sora (vagy null) és a legnagyobb csoport
+function nepIdoSor(nev,mod,ev){
+  var M=window.HARGITA_NEPMULT&&HARGITA_NEPMULT.kozseg[nev]; if (!M) return null;
+  var r=(M[NEP_IDO[mod].k]||[]).filter(function(x){ return x[0]===ev; })[0]; return r||null;
+}
+function nepIdoAllapot(mod){
+  var ev=nepAll.ev[mod];
+  kozsegek.forEach(function(f){ var r=nepIdoSor(f.properties.nev_hu,mod,ev), st={nep_ifo:-1,nep_isz:0};
+    if (r){ var v=r.slice(1,r.length-1), o=nepOssz(v,0,v.length), fo=0; v.forEach(function(x,i){ if (x>v[fo]) fo=i; });
+      if (o){ st.nep_ifo=fo; st.nep_isz=Math.round(v[fo]/o*1000)/10; } }
+    map.setFeatureState({source:'kozsegek',id:f.properties.id},st); });
+}
+function nepMegyeIdo(mod,ev){   // megyei összeg az adott évben (csak a 67 község közül azokból, ahol van adat)
+  var o=null, db=0; Object.keys(HARGITA_NEPMULT.kozseg).forEach(function(k){ var r=nepIdoSor(k,mod,ev); if (!r) return; db++;
+    o=o?o.map(function(x,i){ return x+r[i+1]; }):r.slice(1); }); return {v:o,db:db};
+}
+function nepJatszik(be){
+  if (nepAll.jatszik){ clearInterval(nepAll.jatszik); nepAll.jatszik=null; }
+  if (!be) return;
+  var mod=nepAll.m;
+  nepAll.jatszik=setInterval(function(){ var E=NEP_IDO[mod].evek, i=E.indexOf(nepAll.ev[mod]);
+    if (allapot.tema!=='nep' || nepAll.m!==mod || i>=E.length-1){ nepJatszik(false); nepFrissit(); return; }
+    nepAll.ev[mod]=E[i+1]; nepFrissit(); },1300);
+}
 function nepReteg(){
   if (map.getLayer('nep-kozseg')) return;
   map.addLayer({id:'nep-kozseg',type:'fill',source:'kozsegek',layout:{visibility:'none'},paint:{'fill-color':'#fff','fill-opacity':0.8}},'maszk');
@@ -1381,7 +1428,7 @@ function nepReteg(){
     'circle-color':['interpolate',['linear'],['get','c']].concat(NEP_SKALA.valt.st),
     'circle-stroke-color':['case',['==',['get','gy'],1],'#ffd400','#1b1b1b'],'circle-stroke-width':['case',['==',['get','gy'],1],3,1],'circle-opacity':0.92}},'falu-pont');
   kozsegek.forEach(function(f){ var k=NEP.kozseg[f.properties.nev_hu]; if (!k) return;
-    var st={}; ['rejt','ures','mezo','ipar','szolg','fogl','mashol','lakter','valt','vszaz'].forEach(function(x){ if (k.m[x]!=null) st['nep_'+x]=k.m[x]; });
+    var st={}; ['rejt','ures','mezo','ipar','szolg','fogl','mashol','lakter','valt','vszaz','ter','szr','hr','elt','idx','nyfo'].forEach(function(x){ if (k.m[x]!=null) st['nep_'+x]=k.m[x]; });
     st.nep_vfo=k.m.vfo; map.setFeatureState({source:'kozsegek',id:f.properties.id},st); });
 }
 function nepUtReteg(){
@@ -1410,16 +1457,34 @@ function nepFrissit(){
   ['nep-ut','nep-vas','nep-allo'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&m==='kozl'?'visible':'none'); });
   document.querySelectorAll('[data-nm]').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.nm===m); });
   var al=$('#nepAl'); al.innerHTML='';
-  if (m==='agazat') [['mezo','Mezőgazdaság'],['ipar','Ipar, építőipar'],['szolg','Szolgáltatás'],['fogl','Hányan dolgoznak?']].forEach(function(x){
-    var b=document.createElement('button'); b.type='button'; b.textContent=x[1]; b.setAttribute('aria-pressed',nepAll.al===x[0]);
-    b.addEventListener('click',function(){ nepAll.al=x[0]; nepFrissit(); }); al.appendChild(b); });
+  if (NEP_AL[m]) NEP_AL[m].forEach(function(x){
+    var b=document.createElement('button'); b.type='button'; b.textContent=x[1]; b.setAttribute('aria-pressed',nepAll.al[m]===x[0]);
+    b.addEventListener('click',function(){ nepAll.al[m]=x[0]; nepFrissit(); }); al.appendChild(b); });
+  if (NEP_IDO[m]) {   // évválasztó és lejátszás
+    NEP_IDO[m].evek.forEach(function(ev){ var b=document.createElement('button'); b.type='button'; b.textContent=ev; b.className='nepev'; b.setAttribute('aria-pressed',nepAll.ev[m]===ev);
+      b.addEventListener('click',function(){ nepJatszik(false); nepAll.ev[m]=ev; nepFrissit(); }); al.appendChild(b); });
+    var pb=document.createElement('button'); pb.type='button'; pb.className='nepjatszik'; pb.textContent=nepAll.jatszik?'⏸ Megállítás':'▶ Lejátszás '+NEP_IDO[m].evek[0]+'-től';
+    pb.setAttribute('aria-pressed',!!nepAll.jatszik);
+    pb.addEventListener('click',function(){ if (nepAll.jatszik){ nepJatszik(false); nepFrissit(); return; } nepAll.ev[m]=NEP_IDO[m].evek[0]; nepJatszik(true); nepFrissit(); }); al.appendChild(pb);
+  }
   if (!be) { nepInfo(); return; }
+  if (NEP_IDO[m] && !window.HARGITA_NEPMULT) { scriptBetolt('adat/nepmult.js','HARGITA_NEPMULT',nepFrissit); return; }
   var M=NEP.megye, jm='', sz='', ex='';
-  if (m==='vallas') {
-    map.setPaintProperty('nep-kozseg','fill-color',['match',['coalesce',['feature-state','nep_vfo'],''],'római katolikus',NEP_VALLAS['római katolikus'],'református',NEP_VALLAS['református'],'unitárius',NEP_VALLAS['unitárius'],'ortodox',NEP_VALLAS['ortodox'],'#999']);
-    map.setPaintProperty('nep-kozseg','fill-opacity',['interpolate',['linear'],['coalesce',['feature-state','nep_vszaz'],50],40,0.45,95,0.92]);
-    jm='<div class="nepkat">'+['római katolikus','református','unitárius','ortodox'].map(function(v){ return '<span><i style="background:'+NEP_VALLAS[v]+'"></i>'+v+'</span>'; }).join('')+'</div>';
-    sz='A község legnagyobb felekezete 2021-ben; minél erősebb a szín, annál nagyobb a többsége. Csík, Gyergyó és Udvarhely környéke római katolikus, a Nagy-Küküllő mente (Székelykeresztúr, Bögöz vidéke) református, a Homoród mente unitárius, Maroshévíz, Bélbor és Balánbánya vidéke ortodox. A kártyán a 2011-es arányokkal együtt.';
+  if (NEP_IDO[m]) {
+    var I=NEP_IDO[m], cim=HARGITA_NEPMULT[I.k+'_cim'], ev=nepAll.ev[m], nk=I.k==='etn'?4:5;   // ennyi kategória kap saját színt a térképen
+    nepIdoAllapot(m);
+    var szinek=['match',['coalesce',['feature-state','nep_ifo'],-1]]; for (var i=0;i<nk;i++) szinek.push(i,I.szin[i]); szinek.push('#9aa0a6');
+    map.setPaintProperty('nep-kozseg','fill-color',['case',['<',['coalesce',['feature-state','nep_ifo'],-1],0],'#ffffff',szinek]);
+    map.setPaintProperty('nep-kozseg','fill-opacity',['case',['<',['coalesce',['feature-state','nep_ifo'],-1],0],0.35,['interpolate',['linear'],['coalesce',['feature-state','nep_isz'],50],40,0.4,95,0.92]]);
+    var MI=nepMegyeIdo(m,ev), v=MI.v.slice(0,MI.v.length-1), o=nepOssz(v,0,v.length), nv=MI.v[MI.v.length-1];
+    jm='<div style="font-size:13px;font-weight:600;margin:2px 0">'+(m==='etn'?'A legnagyobb nemzetiség':'A legnagyobb felekezet')+' községenként, '+ev+'</div><div class="nepkat">'+cim.slice(0,nk).map(function(c,i){ return '<span><i style="background:'+I.szin[i]+'"></i>'+c+'</span>'; }).join('')+'<span><i style="background:#fff;border:1px solid #999"></i>nincs adat</span></div>'+
+      '<div style="font-size:13px;margin-top:4px">A '+(MI.db<67?MI.db+' községben, amelyről '+ev+'-ből van adat':'megyében')+', '+ev+':</div>'+
+      cim.slice(0,cim.length-1).map(function(c,i){ return {c:c,v:v[i],i:i}; }).filter(function(x){ return x.v/o>=0.003; }).map(function(x){
+        return '<div class="nepsor"><span>'+x.c+'</span><i style="width:'+Math.max(0.5,x.v/o*100)+'%;background:'+I.szin[x.i]+'"></i><b>'+szamT(Math.round(x.v/o*1000)/10)+'%</b></div>'; }).join('')+
+      (nv?'<div class="hint" style="margin-top:2px">'+szam(nv)+' fő nem nyilatkozott ('+szamT(Math.round(nv/(o+nv)*1000)/10)+'%); az arányok a nyilatkozók közül.</div>':'');
+    sz= m==='etn'
+      ? 'Minél erősebb a szín, annál nagyobb a legnagyobb nemzetiség többsége. 1850–1910: anyanyelv, 1920-tól (ahol van) nemzetiség. Fehér: abból az évből nincs adat a mai község egészére (pl. 1956-ban csak községenként közöltek nemzetiséget, falvanként nem). Kattints egy községre: a kártyán a teljes idősor.'
+      : 'Minél erősebb a szín, annál nagyobb a legnagyobb felekezet többsége. Csík, Gyergyó és Udvarhely környéke római katolikus, a Nagy-Küküllő mente (Székelykeresztúr, Bögöz vidéke) református, a Homoród mente unitárius, Maroshévíz, Bélbor és Balánbánya vidéke ortodox. 1941 és 1992 között nem kérdezték a vallást. 2021-ben sokan nem válaszoltak, ezért a nyilatkozók arányát mutatjuk. Kattints egy községre: a kártyán a teljes idősor.';
   } else if (!falu) {
     var sk=NEP_SKALA[mut];
     map.setPaintProperty('nep-kozseg','fill-color',['interpolate',['linear'],['coalesce',['feature-state','nep_'+mut],sk.st[0]]].concat(sk.st));
@@ -1449,6 +1514,13 @@ function nepInfo(){
   var kerek=function(x){ return Math.round(x*10)/10; };
   o+='<h4>👥 Népesség (népszámlálás)</h4><div class="szamok"><div>2011<b>'+szam(k.n11)+'</b></div><div>2021<b>'+szam(k.n21)+'</b></div><div>változás<b style="color:'+(m.valt<0?'#b4581c':'#2166ac')+'">'+(m.valt>0?'+':'−')+szam(Math.abs(m.valt))+'%</b></div></div>';
   if (k.dom22) o+='<div style="margin-top:4px">Állandó lakcíme '+szam(k.dom22)+' főnek van itt (2022), ebből <b>'+szam(Math.max(0,k.dom22-k.n21))+' fő</b> ('+szam(m.rejt)+'%) nem itt él.</div>';
+  if (k.szh && nepAll.m==='term') { var S=k.szh, n=S.sz.length;
+    o+='<h4>👶 Születések és halálozások, '+S.ev0+'–'+(S.ev0+n-1)+'</h4><div>Évente átlagosan (2016–2025, ezer lakosra): <b>'+szamT(m.szr)+'‰</b> születés, <b>'+szamT(m.hr)+'‰</b> halálozás, a különbség <b style="color:'+(m.ter<0?'#b4581c':'#2166ac')+'">'+(m.ter>0?'+':'')+szamT(m.ter)+'‰</b>.</div>'+nepSzhGrafikon(S); }
+  if (k.kor21 && nepAll.m==='kor') o+='<h4>👵 Korszerkezet (korfa) <span style="text-transform:none;font-weight:400">2021, vonallal 2011</span></h4><div>Eltartottsági ráta <b>'+szamT(m.elt)+'</b> · öregedési index <b>'+m.idx+'</b> · 65 éves vagy idősebb <b>'+szamT(m.id65)+'%</b>'+(m.nyfo!=null?' · nyugdíjas egy dolgozóra <b>'+szamT(m.nyfo)+'</b>':'')+'</div>'+nepKorfa(k.kor21,k.kor11);
+  if (window.HARGITA_NEPMULT && HARGITA_NEPMULT.kozseg[allapot.kozseg] && (nepAll.m==='etn'||nepAll.m==='vallas')) {
+    var MM=HARGITA_NEPMULT.kozseg[allapot.kozseg], mod=nepAll.m;
+    o+='<h4>'+(mod==='etn'?'🗣 Nemzetiségek':'⛪ Felekezetek')+' 1850–2021</h4>'+nepIdoGrafikon(MM[NEP_IDO[mod].k],NEP_IDO[mod].szin,HARGITA_NEPMULT[NEP_IDO[mod].k+'_cim'],nepAll.ev[mod]);
+  }
   if (k.lakas) o+='<h4>🏠 Lakások</h4><div>'+szam(k.lakas.ossz)+' lakás, ebből <b>'+szam(k.lakas.ossz-k.lakas.lakott)+' üres</b> ('+szam(m.ures)+'%). Lakószoba-terület egy lakosra: <b>'+szam(m.lakter)+' m²</b>.</div>';
   if (k.agazat) { var A=k.agazat, f=A.fogl;
     o+='<h4>🔧 Miből élnek? ('+szam(f)+' foglalkoztatott, a lakosság '+szam(m.fogl)+'%-a)</h4>'+
@@ -1456,12 +1528,49 @@ function nepInfo(){
       nepSzazSor('Kereskedelem, szállítás, vendéglátás',kerek(A.kereskedelem/f*100),'#f768a1')+nepSzazSor('Közigazgatás, oktatás, egészségügy',kerek(A.kozszolg/f*100),'#ae017e')+nepSzazSor('Egyéb szolgáltatás',kerek(A.egyeb_szolg/f*100),'#fcc5c0'); }
   if (k.szul) { var S=k.szul, n=k.n21;
     o+='<h4>🧳 Hol születtek a lakosok?</h4>'+nepSzazSor('Ugyanitt',kerek(S.helyben/n*100),'#9e9ac8')+nepSzazSor('Máshol a megyében',kerek(S.megye/n*100),'#74a9cf')+nepSzazSor('Más megyében',kerek(S.mas_megye/n*100),'#0570b0')+nepSzazSor('Külföldön',kerek(S.kulfold/n*100),'#023858'); }
-  if (k.vallas) { var V=k.vallas, vo=0; Object.keys(V).forEach(function(x){ vo+=V[x]; });
+  if (k.vallas && nepAll.m!=='vallas') { var V=k.vallas, vo=0; Object.keys(V).forEach(function(x){ vo+=V[x]; });
     var V11=k.vallas11||{};
     o+='<h4>⛪ Felekezetek 2021-ben <span style="text-transform:none;font-weight:400">(zárójelben 2011)</span></h4>'+Object.keys(V).filter(function(x){ return V[x]/vo>=0.01; }).sort(function(a,b){ return V[b]-V[a]; }).map(function(x){
       var v=kerek(V[x]/vo*100), r11=V11[x]!=null&&V11['össz']?' <small style="color:var(--mut)">('+szam(kerek(V11[x]/V11['össz']*100))+'%)</small>':'';
       return '<div class="sor"><span>'+x+r11+'</span><i style="width:'+Math.max(1,v)+'%;background:'+(NEP_VALLAS[x]||'#bbb')+'"></i><b>'+szam(v)+'%</b></div>'; }).join(''); }
   el.innerHTML=o; el.hidden=false;
+}
+// Születések (oszlop) és halálozások (vonal) évenként
+function nepSzhGrafikon(S){
+  var n=S.sz.length, W=300, H=118, bal=26, alj=16, fel=8, mx=0;
+  for (var i=0;i<n;i++) mx=Math.max(mx,S.sz[i]||0,S.h[i]||0);
+  var lep=mx>40?Math.ceil(mx/4/10)*10:Math.max(1,Math.ceil(mx/4)), fo=lep*Math.ceil(mx/lep), bw=(W-bal-4)/n;
+  var y=function(v){ return fel+(H-fel-alj)*(1-v/fo); }, o='';
+  for (var t=0;t<=fo;t+=lep) o+='<line x1="'+bal+'" x2="'+W+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(bal-3)+'" y="'+(y(t)+3)+'" text-anchor="end" font-size="8" fill="currentColor" opacity=".7">'+t+'</text>';
+  for (i=0;i<n;i++){ var x=bal+i*bw; o+='<rect x="'+(x+1)+'" y="'+y(S.sz[i]||0)+'" width="'+(bw-2)+'" height="'+(y(0)-y(S.sz[i]||0))+'" fill="#4a90d9"><title>'+(S.ev0+i)+': '+S.sz[i]+' születés, '+S.h[i]+' halálozás</title></rect>';
+    if ((S.ev0+i)%5===0) o+='<text x="'+(x+bw/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="8" fill="currentColor" opacity=".7">'+(S.ev0+i)+'</text>'; }
+  o+='<polyline fill="none" stroke="#c0392b" stroke-width="2" points="'+S.h.map(function(v,i){ return (bal+i*bw+bw/2)+','+y(v||0); }).join(' ')+'"/>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block;margin-top:4px" role="img" aria-label="Születések és halálozások évenként">'+o+'</svg>'+
+    '<div class="nepkat"><span><i style="background:#4a90d9"></i>születések</span><span><i style="background:#c0392b;height:3px;vertical-align:3px"></i>halálozások</span></div>';
+}
+// Korfa: korcsoportok 2021-ben (sáv), 2011-ben (vonal); 18 ötéves csoport
+function nepKorfa(c21,c11){
+  var cim=['0–4','5–9','10–14','15–19','20–24','25–29','30–34','35–39','40–44','45–49','50–54','55–59','60–64','65–69','70–74','75–79','80–84','85+'];
+  var W=300, sm=10, H=18*sm+4, bal=40, mx=Math.max.apply(null,c21.concat(c11||[])), o='';
+  for (var i=0;i<18;i++){ var y=H-4-(i+1)*sm, w=(W-bal-6)*c21[i]/mx, sz=i<3?'#4a90d9':i>=13?'#d6604d':'#8fb98b';
+    o+='<rect x="'+bal+'" y="'+(y+1)+'" width="'+w+'" height="'+(sm-2)+'" fill="'+sz+'"><title>'+cim[i]+' év: '+szam(c21[i])+' fő 2021-ben'+(c11?', '+szam(c11[i])+' fő 2011-ben':'')+'</title></rect>';
+    if (c11) o+='<line x1="'+(bal+(W-bal-6)*c11[i]/mx)+'" x2="'+(bal+(W-bal-6)*c11[i]/mx)+'" y1="'+y+'" y2="'+(y+sm)+'" stroke="currentColor" stroke-width="1.6"/>';
+    if (i%2===0) o+='<text x="'+(bal-3)+'" y="'+(y+sm-2)+'" text-anchor="end" font-size="8" fill="currentColor" opacity=".75">'+cim[i]+'</text>'; }
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block;margin-top:4px" role="img" aria-label="Korfa 2011 és 2021">'+o+'</svg>'+
+    '<div class="nepkat"><span><i style="background:#4a90d9"></i>0–14 év</span><span><i style="background:#8fb98b"></i>15–64</span><span><i style="background:#d6604d"></i>65+</span><span><i style="background:none;border-left:2px solid currentColor;border-radius:0;width:2px"></i>2011</span></div>';
+}
+// 100%-os oszlopok évenként (a valódi évszámnál), a kijelölt év kiemelve
+function nepIdoGrafikon(sorok,szin,cim,kijelolt){
+  var W=300, H=130, bal=4, jobb=4, alj=16, e0=1850, e1=2021, bw=9, o='', van={};
+  var x=function(ev){ return bal+(W-bal-jobb-bw)*(ev-e0)/(e1-e0); };
+  sorok.forEach(function(r){ var v=r.slice(1,r.length-1), s=nepOssz(v,0,v.length), y=H-alj; if (!s) return;
+    var tt=r[0]+': '+v.map(function(z,i){ return z/s>=0.005?cim[i]+' '+szamT(Math.round(z/s*1000)/10)+'%':null; }).filter(Boolean).join(', ');
+    v.forEach(function(z,i){ var h=(H-alj-6)*z/s; if (h<=0) return; van[i]=1; y-=h; o+='<rect x="'+x(r[0])+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+szin[i]+'"><title>'+tt+'</title></rect>'; });
+    if (r[0]===kijelolt) o+='<rect x="'+(x(r[0])-1.5)+'" y="4.5" width="'+(bw+3)+'" height="'+(H-alj-4)+'" fill="none" stroke="currentColor" stroke-width="1.5"/>'; });
+  [1850,1900,1950,2000].forEach(function(ev){ o+='<text x="'+(x(ev)+bw/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="8" fill="currentColor" opacity=".7">'+ev+'</text>'; });
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block;margin-top:4px" role="img" aria-label="Arányok népszámlálásonként">'+o+'</svg>'+
+    '<div class="nepkat">'+cim.slice(0,cim.length-1).map(function(c,i){ return van[i]?'<span><i style="background:'+szin[i]+'"></i>'+c+'</span>':''; }).join('')+'</div>'+
+    '<div class="hint" style="margin:0">Az oszlopok a népszámlálások événél állnak (a hiányzó évekről a mai községre nincs teljes adat). Rámutatva: a pontos arányok.</div>';
 }
 function nepFaluHtml(q){
   var c=q.c!=null?(q.c>0?'+':'−')+szam(Math.abs(q.c))+'%':'–';
@@ -1476,7 +1585,7 @@ function nepFaluKattint(box){
   popup.remove(); utPopup.setLngLat(f[0].geometry.coordinates).setHTML(nepFaluHtml(f[0].properties)).addTo(map); return true;
 }
 function nepKattint(box){ return false; }
-document.querySelectorAll('[data-nm]').forEach(function(b){ b.addEventListener('click',function(){ nepAll.m=b.dataset.nm; utPopup.remove(); nepFrissit(); }); });
+document.querySelectorAll('[data-nm]').forEach(function(b){ b.addEventListener('click',function(){ nepJatszik(false); nepAll.m=b.dataset.nm; utPopup.remove(); nepFrissit(); }); });
 
 // ===== Iskolahálózat téma =====
 var ISK=null, iskAll={lsz:'Összesen',l0:2005,m:'halo',szint:{bol:1,ovo:1,ele:1,alt:1,lic:1,post:1,spec:1,fel:1},ev:null,sor:'atl'};

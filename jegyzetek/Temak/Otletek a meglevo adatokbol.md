@@ -46,6 +46,10 @@ Három hullám:
 12. **Közös idővonal 1850–2026:** minden időbeli téma ugyanazt az évet mutatja („Hargita 2010-ben”).
 13. **Adatok letöltése (CSV) községenként:** a diákok Excelben maguk elemezhetnek.
 
+## Elkészült (2026-12-04 este)
+- Nemzetiségek és felekezetek 1850–2021, születések és halálozások, korszerkezet és eltartottság: új nézetek a `nepesseg.html` Népesség témájában. Lásd [[Webes terkep]] 9–12.
+- Figyelem: a népességcsúcs-számok (fent) a Farkaslaka/Csíkcsicsó-javítás előtt készültek; újraszámolandók.
+
 ## Javasolt sorrend
 1. Népességcsúcs-térkép (1.)
 2. Hó × magasság diagram (2.)

@@ -213,6 +213,16 @@
 - **Szerkezet:** a kód közös (`web/lib/terkep.js`, `web/lib/terkep.css`), a HTML-váz a `terkep.html`-ben; a `szkriptek/web/lapok.py` gyártja belőle a `nepesseg.html`-t és állítja a témagombokat. Új téma: a gomb nevét a `lapok.py` `GOMB` táblájába, a lap listájába (`LAPOK`) felvenni, és futtatni.
 
 **Következő lépések (népességföldrajz):**
-- [ ] Születések évenként községenként (POP201D, már letöltve) külön nézetként a Népesség témában
-- [ ] Etnikai összetétel (2011, 2021) és felekezetek idősorban
+- [x] Születések évenként községenként (POP201D, már letöltve) külön nézetként a Népesség témában (2026-12-04 este)
+- [x] Etnikai összetétel (2011, 2021) és felekezetek idősorban (2026-12-04 este, 1850-től)
 - [ ] Óvodák száma és beíratottak idősorban községenként (SCL103D Óvoda szint, megvan)
+
+## 2026-12-04 este – Nemzetiségek, felekezetek, születések, korszerkezet
+
+**Elkészült** a népességföldrajzi térképen (`nepesseg.html`), négy új vagy bővített nézet a Népesség témában (részletek: [[Webes terkep]]):
+- **🗣 Nemzetiségek 1850–2021** és **⛪ Felekezetek 1850–2021**: a község legnagyobb csoportja évenként, évválasztó és ▶ lejátszás; a kártyán 100%-os oszlopok a népszámlálások valódi événél. Varga E. Árpád 1850–2002 + INS 2011, 2021.
+- **👶 Születések, halálozások** (2016–2025 átlaga ezer lakosra: különbség / születés / halálozás), a kártyán évenkénti grafikon 2005–2025 (INS TEMPO POP201D, POP206D, POP107D).
+- **👵 Korszerkezet, eltartottak**: eltartottsági ráta, öregedési index, nyugdíjas egy dolgozóra; a kártyán korfa 2021 (2011 vonallal).
+- Első számok: 10 év alatt (2016–2025) 30 139 születés és 38 636 halálozás; csak 11 községben több a születés (Csíkkozmás, Galambfalva, Kápolnásfalu, Székelyvarság, Korond, Etéd…). Az öregedési index a megyében 90 (2011) → 113 (2021); 38 községben több a 65 év feletti, mint a gyerek. Legnagyobb felekezet községszám szerint 1910: 42 r. kat., 8 ref., 7 unit., 5 g. kat., 1 ort.; 2021: 43 r. kat., 9 ort., 9 ref., 6 unit.
+- **Javítás:** a régi népességsorban Farkaslaka és Csíkcsicsó 1966 előtti évei hiányoztak, mert az utóbb kivált falvak (Kecsed, Szencsed, Csaracsó) rontották a lefedettséget. Most egy falu csak az első önálló évétől számít bele → mindkét község 1850-től teljes (a községlapon is). Az [[Otletek a meglevo adatokbol|ötletjegyzet]] népességcsúcs-számait emiatt érdemes újraszámolni.
+- Ellenőrzés: a 2011-es és 2021-es községi összegek = megyei végösszeg (310 867, 291 950); a Varga-idősor megyei összegei egyeznek Varga megyei soraival (pl. 1992: 348 335); Playwright-próba asztali és telefonos méretben, mind a négy nézet, évváltás, lejátszás, községkártya: 0 JS-hiba.

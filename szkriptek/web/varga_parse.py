@@ -32,7 +32,8 @@ def beolvas(fn, oszlopok=None):
         if m:
             ev = int(m.group(1)); szamok = sor.split()
             cel = akt['ossz'] if mod == 'ossz' else (telep['adat'] if telep else akt['ossz'])
-            if ev not in cel: cel[ev] = {'n': int(m.group(4)), 'zar': m.group(3) == '(', 'sor': szamok}
+            if ev not in cel: cel[ev] = {'n': int(m.group(4)), 'zar': m.group(3) == '(', 'sor': szamok, 'v': {}}
+            cel[ev]['v'].setdefault(m.group(2), szamok)   # minden változat: '' / a (anyanyelv) / b (kiigazított) / n (nemzetiség)
     return egysegek
 
 if __name__ == '__main__':

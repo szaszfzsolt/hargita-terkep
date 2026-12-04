@@ -104,6 +104,36 @@ for r in csv.reader(open(next((DEM / 'tempo').glob('POP107D_*.csv')), encoding='
         if k:
             kozseg[k]['dom22'] = int(float(r[6]))
 
+# TEMPO POP201D, POP206D: élveszületések, halálozások (lakcím szerint) 2005–2025; POP107D: lakcímes népesség jan. 1.
+# 2005-től, mert 2002–2004-ben 9 község vált ki, és előtte az anyaközség számaiban vannak.
+SZH_EV0, SZH_EV1 = 2005, 2025
+def tempo_ev(kod, ertekoszlop, szuro=lambda r: True):
+    ki = {}
+    for r in csv.reader(open(next((DEM / 'tempo').glob(kod + '_*.csv')), encoding='utf-8-sig'), skipinitialspace=True):
+        if len(r) <= ertekoszlop or not szuro(r): continue
+        ev = re.search(r'Anul (\d{4})', ','.join(r))
+        k = next((KOZ_RO.get(norm(re.sub(r'^\d+\s+', '', x))) for x in r if re.match(r'^\d{5,6}\s', x)), None)
+        if ev and k and SZH_EV0 <= int(ev.group(1)) <= SZH_EV1 + 1:
+            ki.setdefault(k, {})[int(ev.group(1))] = int(float(r[ertekoszlop]))
+    return ki
+SZUL = tempo_ev('POP201D', 4); HAL = tempo_ev('POP206D', 4)
+DOM = tempo_ev('POP107D', 6, lambda r: r[0] == 'Total' and r[1] == 'Total')
+for k in kozseg:
+    evek = range(SZH_EV0, SZH_EV1 + 1)
+    kozseg[k]['szh'] = {'ev0': SZH_EV0, 'sz': [SZUL[k].get(e) for e in evek], 'h': [HAL[k].get(e) for e in evek],
+                        'd': [DOM[k].get(e) for e in evek]}   # d: lakcímes népesség az év elején
+
+# népszámlálás: korcsoportok (0–4, 5–9, …, 80–84, 85+), 2011: Tab3 „Ambele sexe”, 2021: 1.3.2
+for k, r in kozseg_sor(N21 / 'tabel-1-03-1-3-1-si-1-03-2__tab-1-03-2-rpl2021.csv', 0).items():
+    kozseg[k]['kor21'] = [int(szam(x)) for x in r[2:20]]
+akt = None
+for r in sorok(N11 / 'sr-tab-3__sheet1.csv'):
+    if not r: continue
+    if r[0].strip() and not r[1].strip():
+        akt = KOZ_RO.get(norm(r[0]))
+    elif akt and r[0].strip() == 'Ambele sexe' and 'kor11' not in kozseg[akt]:
+        kozseg[akt]['kor11'] = [int(szam(x)) for x in r[2:20]]
+
 # 1.6.2: születési hely
 for k, r in kozseg_sor(N21 / '1-06-1-06-1-si-1-06-2__tab-1-6-2.csv', 0).items():
     kozseg[k]['szul'] = {'helyben': szam(r[2]), 'megye': szam(r[3]), 'mas_megye': szam(r[6]), 'kulfold': szam(r[9])}
@@ -158,6 +188,18 @@ for k, d in kozseg.items():
         v = {x: y for x, y in d['vallas'].items() if x not in ('nem válaszolt',)}
         fo = max(v, key=v.get); valaszolt = sum(v.values())
         m['vfo'] = fo; m['vszaz'] = round(v[fo] / valaszolt * 100, 1) if valaszolt else 0
+    if d.get('kor21'):
+        c = d['kor21']; gy, ak, id_ = sum(c[0:3]), sum(c[3:13]), sum(c[13:])
+        m['elt'] = round((gy + id_) / ak * 100, 1)        # eltartottsági ráta: (0–14 + 65+) / 15–64
+        m['idx'] = round(id_ / gy * 100) if gy else None  # öregedési index: 65+ / 0–14
+        m['id65'] = round(id_ / sum(c) * 100, 1)
+    if d.get('akt') and d['akt']['fogl']:
+        m['nyfo'] = round(d['akt']['nyugdij'] / d['akt']['fogl'], 2)   # nyugdíjas egy foglalkoztatottra
+    S = d.get('szh')
+    if S:   # 10 év átlaga (2016–2025), ezer lakcímes lakosra
+        i = [j for j in range(len(S['sz'])) if SZH_EV0 + j >= SZH_EV1 - 9 and S['sz'][j] is not None and S['h'][j] is not None and S['d'][j]]
+        sz = sum(S['sz'][j] for j in i); h = sum(S['h'][j] for j in i); dd = sum(S['d'][j] for j in i)
+        m['szr'] = round(sz / dd * 1000, 1); m['hr'] = round(h / dd * 1000, 1); m['ter'] = round((sz - h) / dd * 1000, 1)
     if d.get('n11') and n:
         m['valt'] = round((n - d['n11']) / d['n11'] * 100, 1)
     d['m'] = m
@@ -213,11 +255,18 @@ osszefugges = {
 ki = {
     'kozseg': {k: {'n11': d.get('n11'), 'n21': d.get('n21'), 'dom22': d.get('dom22'), 'm': d['m'],
                    'szul': d.get('szul'), 'vallas': d.get('vallas'), 'vallas11': d.get('vallas11'),
-                   'agazat': d.get('agazat'), 'akt': d.get('akt'), 'lakas': d.get('lakas')} for k, d in kozseg.items()},
+                   'agazat': d.get('agazat'), 'akt': d.get('akt'), 'lakas': d.get('lakas'),
+                   'szh': d.get('szh'), 'kor11': d.get('kor11'), 'kor21': d.get('kor21')} for k, d in kozseg.items()},
     'falvak': {'type': 'FeatureCollection', 'features': falvak},
     'osszefugges': osszefugges,
-    'megye': {'n11': 310867, 'n21': 291950, 'dom22': sum(d.get('dom22') or 0 for d in kozseg.values())},
+    'megye': {'n11': 310867, 'n21': 291950, 'dom22': sum(d.get('dom22') or 0 for d in kozseg.values()),
+              'szh': {x: [sum(d['szh'][x][j] or 0 for d in kozseg.values()) for j in range(SZH_EV1 - SZH_EV0 + 1)] for x in ('sz', 'h', 'd')} | {'ev0': SZH_EV0},
+              'kor11': [sum(d['kor11'][j] for d in kozseg.values()) for j in range(18)],
+              'kor21': [sum(d['kor21'][j] for d in kozseg.values()) for j in range(18)]},
 }
 KI.write_text('window.HARGITA_NEP=' + json.dumps(ki, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+M = ki['megye']; c = M['kor21']; S = M['szh']
+print(f'  megye: kor11 {sum(M["kor11"])}, kor21 {sum(c)}; eltartottság {round((sum(c[:3])+sum(c[13:]))/sum(c[3:13])*100,1)}%, öregedési index {round(sum(c[13:])/sum(c[:3])*100)}')
+print(f'  születések: {S["sz"]}\n  halálozások: {S["h"]}')
 print(f'{KI}: {KI.stat().st_size/1024:.0f} KB')
 print('  összefüggés:', json.dumps(osszefugges, ensure_ascii=False))
