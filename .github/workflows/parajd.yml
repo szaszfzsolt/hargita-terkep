@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       lepesek:
-        description: 'Lépések (s2 osm probak), szóközzel'
-        default: 's2 osm probak'
+        description: 'Lépések (s2 osm tempo), szóközzel'
+        default: 's2 osm tempo'
   push:
     branches: [main]
     paths: ['szkriptek/parajd/**', '.github/workflows/parajd.yml']
@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install rasterio pystac-client numpy pillow requests
-      - run: python3 -u szkriptek/parajd/parajd_letolt.py ${{ inputs.lepesek || 's2 osm probak' }}
+      - run: python3 -u szkriptek/parajd/parajd_letolt.py ${{ inputs.lepesek || 's2 osm tempo' }}
       - name: Eredmény feltöltése a repóba
         if: always()
         run: |

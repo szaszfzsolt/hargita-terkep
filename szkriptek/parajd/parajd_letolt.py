@@ -27,6 +27,7 @@ os.makedirs(KESZ, exist_ok=True)
 BBOX = (25.075, 46.528, 25.170, 46.578)  # nyugat, dél, kelet, észak (WGS84)
 # Szűkebb kör a felhőszámításhoz: a sóbánya és a szoros
 MAG = (25.108, 46.542, 25.135, 46.560)
+NYUJTAS = [3.9, 1.35]  # reflektancia-szorzó és gamma (minden képre ugyanaz, hogy összevethetők legyenek)
 UA = {"User-Agent": "hargita-terkep (oktatasi projekt; github.com/szaszfzsolt/hargita-terkep)"}
 
 
@@ -63,8 +64,10 @@ def s2():
     regi = {}
     lp = os.path.join(KEP, "lista.json")
     if os.path.exists(lp):
-        for e in json.load(open(lp, encoding="utf-8"))["kepek"]:
-            regi[e["datum"]] = e
+        r = json.load(open(lp, encoding="utf-8"))
+        if r.get("nyujtas") == NYUJTAS:  # ha a színezés változott, mindent újra
+            for e in r["kepek"]:
+                regi[e["datum"]] = e
 
     def olvas(href, resamp=Resampling.bilinear):
         with rasterio.open(href) as src:
@@ -106,7 +109,7 @@ def s2():
         eltol = 1000.0 if (pb >= 4.0 and not it.properties.get("earthsearch:boa_offset_applied", False)) else 0.0
         rgb = np.dstack([np.clip((b - eltol) / 10000.0, 0, 1) for b in sav])
         # egységes nyújtás minden képre (összevethetők), enyhe gamma
-        rgb = np.clip(rgb * 3.2, 0, 1) ** (1 / 1.25)
+        rgb = np.clip(rgb * NYUJTAS[0], 0, 1) ** (1 / NYUJTAS[1])
         img = Image.fromarray((rgb * 255).astype("uint8"))
         fn = nap + ".jpg"
         img.save(os.path.join(KEP, fn), quality=84, optimize=True, progressive=True)
@@ -119,7 +122,7 @@ def s2():
     xs, ys = wtr("EPSG:3857", "EPSG:4326", [xmin, xmax], [ymax, ymin])
     ki = {"bbox_wgs84": [xs[0], ys[1], xs[1], ys[0]],
           "sarkok": [[xs[0], ys[0]], [xs[1], ys[0]], [xs[1], ys[1]], [xs[0], ys[1]]],
-          "meret": [W, H], "felbontas_m": res,
+          "meret": [W, H], "felbontas_m": res, "nyujtas": NYUJTAS,
           "forras": "Copernicus Sentinel-2 L2A (ESA), AWS Earth Search (Element 84)",
           "kepek": sorted(kesz.values(), key=lambda e: e["datum"])}
     json.dump(ki, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -198,6 +201,40 @@ out tags;"""
     geojson(overpass(q_tel), "osm_telepulesek.geojson")
 
 
+# ---------------------------------------------------------------- INS TEMPO
+TEMPO = "http://statistici.insse.ro:8077/tempo-ins/"
+TELEP = {"PRAID": "Parajd", "CORUND": "Korond", "SOVATA": "Szováta"}
+
+
+def tempo_tabla(kod):
+    meta = requests.get(TEMPO + "matrix/" + kod, headers=UA, timeout=90).json()
+    dims = meta["dimensionsMap"]
+    valaszt = []
+    for d in dims:
+        o = d["options"]
+        lab = d["label"].lower()
+        if "structuri" in lab:
+            o = [x for x in o if x["label"].strip().lower() == "total"]
+        elif lab.startswith("judete"):
+            o = [x for x in o if x["label"].strip() in ("Harghita", "Mures")]
+        elif lab.startswith("localitati"):
+            o = [x for x in o if any(x["label"].upper().endswith(" " + t) for t in TELEP)]
+        valaszt.append(o)
+    body = {"language": "ro", "arr": valaszt, "matrixName": meta["matrixName"], "matrixDetails": meta["details"]}
+    r = requests.post(TEMPO + "pivot", json=body, headers=dict(UA, **{"Content-Type": "application/json"}), timeout=180)
+    naplo(kod, "pivot", r.status_code, len(r.text))
+    open(os.path.join(KESZ, "tempo_%s.csv" % kod), "w", encoding="utf-8").write(r.text)
+
+
+def tempo():
+    for kod in ("TUR104E", "TUR105H"):
+        try:
+            tempo_tabla(kod)
+        except Exception as e:  # noqa
+            naplo("TEMPO hiba", kod, repr(e))
+        time.sleep(3)
+
+
 # ---------------------------------------------------------------- próbák
 def probak():
     ki = {}
@@ -221,10 +258,10 @@ def probak():
 
 
 if __name__ == "__main__":
-    lepesek = sys.argv[1:] or ["s2", "osm", "probak"]
+    lepesek = sys.argv[1:] or ["s2", "osm", "tempo"]
     for l in lepesek:
         try:
-            {"s2": s2, "osm": osm, "probak": probak}[l]()
+            {"s2": s2, "osm": osm, "tempo": tempo, "probak": probak}[l]()
         except Exception as e:  # noqa
             naplo("HIBA a(z)", l, "lépésben:", repr(e))
             if l == "s2":
