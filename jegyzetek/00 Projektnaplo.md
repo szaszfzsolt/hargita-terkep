@@ -226,3 +226,9 @@
 - Első számok: 10 év alatt (2016–2025) 30 139 születés és 38 636 halálozás; csak 11 községben több a születés (Csíkkozmás, Galambfalva, Kápolnásfalu, Székelyvarság, Korond, Etéd…). Az öregedési index a megyében 90 (2011) → 113 (2021); 38 községben több a 65 év feletti, mint a gyerek. Legnagyobb felekezet községszám szerint 1910: 42 r. kat., 8 ref., 7 unit., 5 g. kat., 1 ort.; 2021: 43 r. kat., 9 ort., 9 ref., 6 unit.
 - **Javítás:** a régi népességsorban Farkaslaka és Csíkcsicsó 1966 előtti évei hiányoztak, mert az utóbb kivált falvak (Kecsed, Szencsed, Csaracsó) rontották a lefedettséget. Most egy falu csak az első önálló évétől számít bele → mindkét község 1850-től teljes (a községlapon is). Az [[Otletek a meglevo adatokbol|ötletjegyzet]] népességcsúcs-számait emiatt érdemes újraszámolni.
 - Ellenőrzés: a 2011-es és 2021-es községi összegek = megyei végösszeg (310 867, 291 950); a Varga-idősor megyei összegei egyeznek Varga megyei soraival (pl. 1992: 348 335); Playwright-próba asztali és telefonos méretben, mind a négy nézet, évváltás, lejátszás, községkártya: 0 JS-hiba.
+
+## 2026-12-04 este – Kétoldalas községlap a népességföldrajzi térképen
+
+- A `nepesseg.html` nyomtatható községlapja **2 oldalas** (a `terkep.html`-é marad 1 oldal). 2. oldal: nemzetiségek és felekezetek 1850–2021 (oszlopok + táblázat 5 kiemelt évvel, legfeljebb 4 csoport, a többi „többi”), születések és halálozások 2005–2025, korfa 2011/2021, „A község a megyéhez mérve” (12 mutató, a megye a községek összegéből), miből élnek, hol születtek, végül kérdések a diákoknak válaszvonalakkal (ami nem fér ki, lemarad; általában 3 fér el).
+- Nyomtatás: oldaltörés a 2. oldal előtt; ⬇ Mentés PDF-be: kétoldalas PDF (oldalanként html2canvas). Kód: `lapRajz2`, `lapMutatok`, `lapMegye`, `lapIdoTabla` (`web/lib/terkep.js`), stílus `#lap2` (`terkep.css`).
+- Ellenőrzés: Bögöz, Csíkszereda, Siménfalva, Maroshévíz: nyomtatás → 2 oldal, PDF-gomb → 2 oldal, a 2. oldal nem lóg ki, 0 JS-hiba.
