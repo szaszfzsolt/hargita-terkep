@@ -232,6 +232,7 @@
 - A `nepesseg.html` nyomtatható községlapja **2 oldalas** (a `terkep.html`-é marad 1 oldal). 2. oldal: nemzetiségek és felekezetek 1850–2021 (oszlopok + táblázat 5 kiemelt évvel, legfeljebb 4 csoport, a többi „többi”), születések és halálozások 2005–2025, korfa 2011/2021, „A község a megyéhez mérve” (12 mutató, a megye a községek összegéből), miből élnek, hol születtek, végül kérdések a diákoknak válaszvonalakkal (ami nem fér ki, lemarad; általában 3 fér el).
 - Nyomtatás: oldaltörés a 2. oldal előtt; ⬇ Mentés PDF-be: kétoldalas PDF (oldalanként html2canvas). Kód: `lapRajz2`, `lapMutatok`, `lapMegye`, `lapIdoTabla` (`web/lib/terkep.js`), stílus `#lap2` (`terkep.css`).
 - Ellenőrzés: Bögöz, Csíkszereda, Siménfalva, Maroshévíz: nyomtatás → 2 oldal, PDF-gomb → 2 oldal, a 2. oldal nem lóg ki, 0 JS-hiba.
+
 ## 2026-12-04 este – Parajd-esettanulmány (E01), v1
 - Új, görgethető történetmesélő lap: **`web/parajd.html`** („Parajd: mi történt a sóval?”), 10 fejezet, a térkép követi a szöveget; kezdőlapon új kategória: Esettanulmány. Részletek: [[E01 Parajd]].
 - Adatok GitHub Actionből (`Parajd adatok`, havonta is fut): 61 felhőmentes Sentinel-2 kivágat 2023–2026 (AWS Earth Search), OSM-vizek és -létesítmények, **INS TEMPO turizmus (TUR104E, TUR105H) – a TEMPO a GitHub-gépről elérhető**.
