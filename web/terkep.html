@@ -2216,7 +2216,7 @@ function iskFrissit(){
       return '<li data-i="'+p.i+'"><b class="h">'+(j+1)+'.</b><span>'+esc(p.n)+'<small>'+esc(p.t)+'</small></span><span class="e">'+jobb+'</span></li>'; }).join('')+'</ol>';
   }
   $('#iskValaszt').innerHTML=va; $('#iskSzoveg').textContent=sz; $('#iskExtra').innerHTML=ex;
-  $('#iskForras').innerHTML='Források: az oktatási egységek listája a Hargita Megyei Katasztrófavédelmi Bizottság 19/2021-es határozatának melléklete (a tanfelügyelőség adatai, 423 egység; a 2025-ös összevonások még nincsenek benne); vizsgaeredmények: Oktatási Minisztérium, jelöltenkénti érettségi (2014–2026) és képességvizsga-eredmények (2015–2026, 2017 nélkül), data.gov.ro, saját összesítés; felvételi átlagok, címek: <a href="https://bacplus.ro/top-licee/harghita" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus</a>; helyek: OpenStreetMap; egyetemek: az intézmények honlapja'+(ISK.kozseg?'; iskolánkénti létszám 2015–2025: Oktatási Minisztérium, SIIIR („Elevi înmatriculați”, data.gov.ro); létszámok községenként: INS TEMPO (SCL103D, 1992–'+ISK.megye.evek[ISK.megye.evek.length-1]+')':'')+'.';
+  $('#iskForras').innerHTML='Források: az oktatási egységek listája a Hargita Megyei Katasztrófavédelmi Bizottság 19/2021-es határozatának melléklete (a tanfelügyelőség adatai, 423 egység; a 2025-ös összevonások még nincsenek benne); vizsgaeredmények: Oktatási Minisztérium, jelöltenkénti érettségi (2014–2026) és képességvizsga-eredmények (2015–2026, 2017 nélkül), data.gov.ro, saját összesítés; felvételi átlagok, címek: <a href="https://bacplus.ro/top-licee/harghita" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus</a>; helyek: OpenStreetMap; egyetemek: az intézmények honlapja'+(ISK.kozseg?'; iskolánkénti létszám 2015–2025: Oktatási Minisztérium, SIIIR („Elevi înmatriculați”, data.gov.ro); létszámok községenként: INS TEMPO (SCL103D, 1992–'+ISK.megye.evek[ISK.megye.evek.length-1]+')':'')+(ISK.utan?'; óvodai utánpótlás: INS TEMPO (POP107D, 0–6 évesek lakcím szerint '+ISK.utan.kor_ev+'. jan. 1-jén; POP201D, születések '+ISK.utan.szul_evek[0]+'–'+ISK.utan.szul_evek[ISK.utan.szul_evek.length-1]+')':'')+'.';
   var sl=$('#iskLsz'); if (sl) sl.addEventListener('change',function(){ iskAll.lsz=this.value; iskFrissit(); });
   var s0=$('#iskL0'); if (s0) s0.addEventListener('change',function(){ iskAll.l0=+this.value; iskFrissit(); });
   var se=$('#iskEv'); if (se) se.addEventListener('change',function(){ iskAll.ev=+this.value; iskFrissit(); });
@@ -2261,6 +2261,7 @@ function iskHtml(p){
   if (p.uj) o+='<div class="meta">A 2021-es hivatalos listában nem szerepelt ezen a néven (új vagy átnevezett intézmény).</div>';
   if (p.megj) o+='<div style="margin:4px 0">'+esc(p.megj)+'</div>';
   if (p.fh) o+='<div>Férőhely: <b>'+p.fh+'</b></div>';
+  if ((p.sz==='ovo'||p.sz==='bol') && p.k) o+=iskUtan(p.k,true);
   if (p.hallg) o+='<div>'+(p.sz==='bol'?'Beíratott gyerekek a községben (INS TEMPO): ':'Hallgatók: ')+p.hallg.map(function(x){ return '<b>'+szam(x[1])+'</b> ('+x[0]+(p.sz==='bol'?'':'/'+String(x[0]+1).slice(2))+')'; }).join(', ')+'</div>';
   if (p.obac||p.bac) o+='<div style="font-weight:600;margin-top:6px">🎓 Érettségi (nyári vizsgaidőszak) és felvételi</div>'+iskTablaBac(p);
   if (p.spec) o+='<div class="meta">Felvételi '+(p.bac?p.bac[p.bac.length-1][0]:'')+', szakonként (utolsó felvett átlaga, felvettek): '+p.spec.map(function(x){ return esc(x[0])+': '+szamT(x[1])+' ('+x[2]+')'; }).join('; ')+'</div>';
@@ -2269,6 +2270,26 @@ function iskHtml(p){
   if (!p.obac && !p.bac && !p.oen && !p.en && (p.sz==='alt'||p.sz==='lic')) o+='<div class="meta">Ehhez az egységhez nincs külön vizsgaeredmény (a vizsgázók rendszerint az anyaiskolánál szerepelnek).</div>';
   o+='<div class="meta" style="margin-top:6px">Hely: '+ISK_HELY[p.h]+'.'+(p.bp?' <a href="https://bacplus.ro/i/'+esc(p.bp)+'" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus-oldal →</a>':'')+(p.forras?' <a href="'+esc(p.forras)+'" target="_blank" rel="noopener" style="color:var(--acc)">Forrás →</a>':'')+'</div>';
   return o+'</div>';
+}
+/* Óvodai utánpótlás (INS TEMPO POP107D: 0–6 évesek lakcím szerint jan. 1-jén; POP201D: születések az anya lakhelye szerint).
+   Aki jan. 1-jén a évesen van a nyilvántartásban, az (Y−1−a)-ben született, és (Y+2−a) őszén lesz 3 éves: akkor kezdhet óvodát. */
+function iskUtan(kozseg,rovid){
+  var U=ISK.utan, k=U&&U.kozseg[kozseg]; if (!k) return '';
+  var Y=U.kor_ev, tv=function(e){ return e+'/'+String(e+1).slice(2); }, sz=function(v){ return v==null?'–':szam(v); };
+  var uj=[2,1,0].map(function(a){ return [Y+2-a,k.kor[a],Y-1-a]; });
+  if (rovid) return '<div style="font-weight:600;margin-top:6px">🧒 Várható új óvodások a községben</div><div>'+uj.map(function(x){ return tv(x[0])+': <b>'+sz(x[1])+'</b>'; }).join(' · ')+'</div><div class="meta">Lakcím szerint, INS TEMPO ('+Y+'. jan. 1.). Részletek a községkártyán.</div>';
+  var j=U.szul_evek.indexOf(Y-3), szul23=j>=0?k.szul[j]:null, marad=szul23&&k.kor[2]!=null?Math.round(k.kor[2]/szul23*100):null;
+  var ovkor=[3,4,5].reduce(function(s,a){ return s+(k.kor[a]||0); },0);
+  var K=ISK.kozseg&&ISK.kozseg[kozseg], ov=K&&K.szint['Óvoda'], ovE=ov&&K.evek[K.evek.length-1], ovN=ov&&ov[ov.length-1];
+  var o='<h4>🧒 Óvodai utánpótlás</h4><table class="isktab"><tr><th>Tanév</th><th>Új óvodás</th><th>Született</th></tr>'+
+    uj.map(function(x){ return '<tr><td>'+tv(x[0])+'</td><td><b>'+sz(x[1])+'</b></td><td>'+x[2]+'</td></tr>'; }).join('')+'</table>';
+  o+='<div class="nepkat" style="margin-top:4px"><span>Most óvodás korú (3–5 évesek): <b>'+szam(ovkor)+'</b></span>'+
+    (ov?'<span>Beíratott óvodás a községben ('+tv(ovE)+'): <b>'+sz(ovN)+'</b></span>':'')+
+    '<span>Előkészítő osztályba '+Y+' őszén (5 évesek): <b>'+sz(k.kor[5])+'</b></span>'+
+    (marad!=null?'<span title="A '+(Y-3)+'-ban itt lakó anyáktól született gyerekek közül hány van ma is ide bejelentve. 100% fölött: beköltözés, alatta: elköltözés.">Helyben maradt a '+(Y-3)+'-as évjáratból: <b>'+marad+'%</b></span>':'')+'</div>';
+  o+='<div style="overflow-x:auto"><table class="isktab" style="white-space:nowrap"><tr><th>Született</th>'+U.szul_evek.map(function(e){ return '<th>'+e+'</th>'; }).join('')+'</tr><tr><td>fő</td>'+k.szul.map(function(v){ return '<td>'+sz(v)+'</td>'; }).join('')+'</tr></table></div>';
+  o+='<p class="hint" style="color:var(--ink)">Új óvodás: a '+Y+'. január 1-jén ide bejelentett 2, 1 és 0 évesek, vagyis akik az adott ősszel lesznek 3 évesek. Lakcím szerint, nem a tényleges lakóhely szerint; a falvakra külön nincs adat. Születések: az anya lakhelye szerint (a '+U.szul_evek[U.szul_evek.length-1]+'-ös adat félvégleges). Forrás: INS TEMPO, POP107D és POP201D.</p>';
+  return o;
 }
 function iskSor(l,rovid){
   var v=l.map(function(x){ return x[1]; }), mx=Math.max.apply(null,v)||1, w=Math.min(300,l.length*26);
@@ -2325,6 +2346,7 @@ function iskInfo(){
     var ob=p.obac&&p.obac[p.obac.length-1], oe=p.oen&&p.oen[p.oen.length-1];
     var e=ob?' · érettségi '+ob[0]+': '+szamT(ob[5]):p.bac?' · érettségi '+p.bac[p.bac.length-1][0]+': '+szamT(p.bac[p.bac.length-1][1]):oe?' · képességvizsga '+oe[0]+': '+szamT(oe[3]):p.en?' · képességvizsga '+p.en[p.en.length-1][0]+': '+szamT(p.en[p.en.length-1][1]):'';
     return '<button type="button" data-i="'+p.i+'"><i style="background:'+ISK_SZIN[p.sz]+'"></i>'+esc(p.n)+' <small style="color:var(--mut)">'+esc(p.t)+e+'</small></button>'; }).join('')+'</div>';
+  o+=iskUtan(allapot.kozseg,false);
   var K=ISK.kozseg&&ISK.kozseg[allapot.kozseg];
   if (K) o+='<h4>📈 Diáklétszám (INS TEMPO)</h4>'+iskIdosor(K);
   el.innerHTML=o; el.hidden=false;

@@ -652,6 +652,9 @@ def epit():
     tempo = tempo_adat()
     if tempo:
         ki["kozseg"], ki["megye"] = tempo
+    utan = utanpotlas()
+    if utan:
+        ki["utan"] = utan
     with open(KI, "w", encoding="utf-8") as f:
         f.write("window.HARGITA_ISK=" + json.dumps(ki, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print("kész:", KI, os.path.getsize(KI) // 1024, "KB")
@@ -750,6 +753,47 @@ def tempo_adat():
     print("TEMPO: ", len(kozseg), "község,", evek[0], "–", evek[-1])
     megye = {h: megye[h] for h in TEMPO_SORREND if h in megye}
     return kozseg, {"evek": evek, "szint": megye}
+
+
+def tempo_uat(loc, uat):
+    """'85127 MUGENI' / '83320 MUNICIPIUL MIERCUREA CIUC' -> magyar községnév (FALVAK kozseg_hu)."""
+    loc = norm(re.sub(r"^\s*\d+\s*", "", loc))
+    loc = re.sub(r"^(municipiul|orasul|oras|comuna) ", "", loc)
+    return uat.get(loc) or next((v for kk, v in uat.items() if kk.replace(" ", "") == loc.replace(" ", "")), None)
+
+
+def utanpotlas():
+    """Óvodai utánpótlás községenként (INS TEMPO):
+    POP201D: élveszületések az anya lakhelye szerint, évenként;
+    POP107D: a 0–6 évesek száma lakcím szerint, január 1-jén (a legutóbbi év).
+    Kimenet: {"szul_evek": [...], "kor_ev": 2026, "kozseg": {név: {"szul": [...], "kor": [0..6 évesek]}}, "megye": {...}}"""
+    fb = glob.glob(os.path.join(BE, "tempo", "POP201D_*.csv"))
+    fk = glob.glob(os.path.join(BE, "tempo", "POP107D_*.csv"))
+    if not fb or not fk:
+        return None
+    uat = {norm(f["kozseg_ro"]): f["kozseg_hu"] for f in FALVAK}
+    szul, evek = {}, set()
+    for r in csv.DictReader(open(fb[0], encoding="utf-8-sig")):
+        k = tempo_uat(r["Localitati"], uat)
+        if not k:
+            continue
+        ev = int(re.sub(r"\D", "", r["Ani"]))
+        evek.add(ev)
+        szul.setdefault(k, {})[ev] = int(float(r["Valoare"]))
+    kor, kor_ev = {}, None
+    for r in csv.DictReader(open(fk[0], encoding="utf-8-sig")):
+        k = tempo_uat(r["Localitati"], uat)
+        m = re.match(r"\s*(\d+) ani", r["Varste si grupe de varsta"])
+        if not k or not m or r["Sexe"].strip() != "Total":
+            continue
+        kor_ev = int(re.sub(r"\D", "", r["Ani"]))
+        kor.setdefault(k, [None] * 7)[int(m.group(1))] = int(float(r["Valoare"]))
+    evek = sorted(evek)
+    kozseg = {k: {"szul": [szul.get(k, {}).get(e) for e in evek], "kor": kor.get(k, [None] * 7)} for k in sorted(set(szul) | set(kor))}
+    megye = {"szul": [sum(v["szul"][j] or 0 for v in kozseg.values()) for j in range(len(evek))],
+             "kor": [sum(v["kor"][a] or 0 for v in kozseg.values()) for a in range(7)]}
+    print("utánpótlás:", len(kozseg), "község; születések", evek[0], "–", evek[-1], "; életkor", kor_ev, "jan. 1.")
+    return {"szul_evek": evek, "kor_ev": kor_ev, "kozseg": kozseg, "megye": megye}
 
 
 if __name__ == "__main__":
