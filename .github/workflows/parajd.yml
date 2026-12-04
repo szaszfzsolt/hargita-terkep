@@ -1,0 +1,45 @@
+# Parajd-esettanulmány adatai: Sentinel-2 kivágatok, OSM-vizek, próbák → web/kepek/parajd/, adatok/kesz/parajd/
+# Lefut, ha a szkript változik, kézzel (Actions → „Parajd adatok” → Run workflow), és havonta egyszer
+# (az új felhőmentes műholdképek miatt). Fiók nem kell.
+name: Parajd adatok
+on:
+  workflow_dispatch:
+    inputs:
+      lepesek:
+        description: 'Lépések (s2 osm probak), szóközzel'
+        default: 's2 osm probak'
+  push:
+    branches: [main]
+    paths: ['szkriptek/parajd/**', '.github/workflows/parajd.yml']
+  schedule:
+    - cron: '17 4 3 * *'
+permissions:
+  contents: write
+concurrency:
+  group: parajd
+  cancel-in-progress: false
+jobs:
+  letoltes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      AWS_NO_SIGN_REQUEST: 'YES'
+      GDAL_DISABLE_READDIR_ON_OPEN: EMPTY_DIR
+      CPL_VSIL_CURL_ALLOWED_EXTENSIONS: .tif
+      GDAL_HTTP_MULTIRANGE: 'YES'
+      GDAL_HTTP_MERGE_CONSECUTIVE_RANGES: 'YES'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install rasterio pystac-client numpy pillow requests
+      - run: python3 -u szkriptek/parajd/parajd_letolt.py ${{ inputs.lepesek || 's2 osm probak' }}
+      - name: Eredmény feltöltése a repóba
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add web/kepek/parajd adatok/kesz/parajd
+          git commit -m "Parajd: Sentinel-2 kivágatok és OSM-adatok frissítve ($(date +%F))" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
