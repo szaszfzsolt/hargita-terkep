@@ -20,7 +20,7 @@
 - **Projektmappa a gépen:** `C:\Users\Zsolt\hargita-terkep` (GitHub: szaszfzsolt/hargita-terkep). Munka előtt mindig: GitHub Desktop → Fetch origin → Pull origin.
 
 ### ▶ Innen folytatjuk
-1. **Élővilág: kész** (2026-12-08). IUCN-kategóriák: a „GBIF IUCN-kategóriák” Action tölti le és gyártja újra a térképadatot – **ellenőrizni, hogy lefutott-e** (Actions fül; ha időkorláttal megállt, Run workflow → folytatja). Hátra: a még név nélküli ritkább fajok (főleg tegzesek, bagolylepkék, Alopia-csigák) magyar neve.
+1. **Élővilág: kész** (2026-12-08). IUCN-kategóriák fent vannak (44 faj kapott címkét). Hátra: a még név nélküli ritkább fajok (főleg tegzesek, bagolylepkék, Alopia-csigák) magyar neve.
 2. Választani: [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] (népességcsúcs, hó × magasság stb.) vagy a többi új adatforrás.
 
 ### Nyitott apróságok
@@ -253,4 +253,6 @@
 - `elovilag_adat.py` beolvassa a `gbif_iucn.csv`-t (LC, NE, DD nem jelenik meg). A térképen a piros IUCN-címke fölé víve kiírja magyarul: kritikusan veszélyeztetett / veszélyeztetett / sérülékeny / mérsékelten fenyegetett.
 - Magyar fajnevek: `NEV_POTLAS` – 128 gyakoribb vagy Natura-védett faj kapott kézzel nevet (pl. közönséges lucfenyő, Boldogasszony papucsa, éti csiga, tompa folyamkagyló, nagyfülű denevér, ízletes vargánya). Most **2358/3977** fajnak van magyar neve. Csak biztos neveket vettem fel; név nélkül maradt pl. *Saxifraga hirculus*, *Campanula serrata*, *Carabus hampei*, *Leptidea morsei*, *Sabanejewia balcanica* – ezeket Zsolt nézze meg.
 - A romániai (nemzeti) vörös lista nincs benne; ha kell, külön forrás kell hozzá.
+- Az Action lefutott (18:34): 4076 fajkulcs, ebből NT 31, VU 16, EN 4, CR 2; a térképen 44 faj kap piros címkét (pl. tompa folyamkagyló EN, kék vércse, fekete sas, parlagi sas, foltos szalamandra, vadgerle VU).
+- **Vigyázat, világszintű besorolás:** az amerikai kőris (CR), az üregi nyúl (EN) és a vadgesztenye (VU) az őshazájában veszélyeztetett, itt behurcolt vagy ültetett – órán jó beszélgetésindító, de nem helyi veszélyeztetettség.
 
