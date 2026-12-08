@@ -281,3 +281,8 @@
 ## 2026-12-08 éjjel – Hiányzó évfolyamok (v2.5)
 - Új nézet az Iskolahálózat témában: **🕳 Hiányzó évfolyamok** (Zsolt ötlete): SIIIR 2025/26 osztályonként; 48 településen hiányzik legalább egy évfolyam. Részletek: [[Oktatasi terkep]].
 - Javítva: Vágás iskolája új SIIIR-kódot kapott; a feldolgozó név szerint összefűzi a régi és az új kódot. A községi listák kattintása (óvodák, vizsgák, felvételi) hibát dobott: javítva.
+
+## 2026-12-09 hajnal – Településpontok javítása
+- Zsolt jelezte: Felsőboldogfalva felirata Székelylengyelfalvára „telepedett”. Ok: a falupont (hargita_falvak.csv) rossz koordinátát kapott. Javítva az OSM-pont szerint (46,27447; 25,28040), ugyanott van a falu iskolája is.
+- Ellenőrzés mind a 264 településre az OpenStreetMap helységpontjaival (Overpass, Zsolt Chrome-jából): 45 pont 1 km-nél messzebb volt; a 2 km-nél nagyobb eltérésű **24 pontot javítottam** az OSM szerint (pl. Tusnád: Tusnádfürdő helyén volt, Csíkszentgyörgy 7 km, Gyimesközéplok 9 km, Kápolnásfalu 6 km, Homoródszentmárton 6 km, Gyergyóholló 6 km, Gyergyótölgyes 5 km). A javítás az adat.js-ben, nepesseg.js-ben, telepulesek.geojson-ban, a CSV-ben és a két EE-szkriptben is megtörtént (az EE-appokat Zsoltnak újra kell közzétennie, ha ott is kell). Gyürke (9 km eltérés) maradt: az OSM-pont kétes.
+- Az 1–2 km-es eltérések (21 db) a falu kiterjedéséből is adódhatnak, ezeket nem bántottam.
