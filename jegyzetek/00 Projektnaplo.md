@@ -13,15 +13,16 @@
 ## Jelenlegi állapot (2026-12-08)
 
 - **Kész, közzétett Earth Engine-appok:** T01 alaptérkép (v3), T02 erdőváltozás (v2.5), T03 hőmérsékleti inverzió (v1, 2026-11-07) – linkek a [README](../README.md)-ben.
-- **Saját webes térkép (GitHub Pages, `web/terkep.html`): v2.0.** Témák: fogyó hó, erdőkivágás, hőkép/inverzió, földrajzi nevek és látnivalók, közlekedés, népesség, iskolahálózat, védett területek; 3D, mérés, metszet, nyomtatható községlap (v2). Részletek: [[Webes terkep|Webes térkép]].
+- **Saját webes térkép (GitHub Pages, `web/terkep.html` + `web/nepesseg.html`): v2.2.** Témák: fogyó hó, erdőkivágás, hőkép/inverzió, földrajzi nevek és látnivalók, közlekedés, népesség, iskolahálózat, védett területek; 3D, mérés, metszet, nyomtatható községlap (v2). Részletek: [[Webes terkep|Webes térkép]].
 - **Önálló weboldal:** T04 fogyó hó ([[T04 Hoboritottsag|T04]]), kezdőlap https://szaszfzsolt.github.io/hargita-terkep/
 - **Lezárva app nélkül:** T07 árvíz ([[T07 Arviz|T07]]).
 - **Earth Engine:** projekt `tidal-velocity-494919-e2`, felhasználó `szaszfzsolt`.
 - **Projektmappa a gépen:** `C:\Users\Zsolt\hargita-terkep` (GitHub: szaszfzsolt/hargita-terkep). Munka előtt mindig: GitHub Desktop → Fetch origin → Pull origin.
 
 ### ▶ Innen folytatjuk
-1. **Élővilág: kész** (2026-12-08). IUCN-kategóriák fent vannak (44 faj kapott címkét). Hátra: a még név nélküli ritkább fajok (főleg tegzesek, bagolylepkék, Alopia-csigák) magyar neve.
-2. Választani: [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] (népességcsúcs, hó × magasság stb.) vagy a többi új adatforrás.
+1. **Népességcsúcs-térkép: kész** (2026-12-08 este). Zsolt nézze meg élesben: `nepesseg.html` → ⛰ Népességcsúcs, főleg az ▶ Évről évre lejátszást.
+2. Következő az ötletlistából: **Hó × magasság diagram**, aztán **Hasonló községek** ([[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]]).
+3. Élővilág-maradék: a még név nélküli ritkább fajok (tegzesek, bagolylepkék, Alopia-csigák) magyar neve.
 
 ### Nyitott apróságok
 - Balánbánya (1,4 km²) és Tusnádfürdő (1,9 km²) területe a forrásadatban gyanúsan kicsi – ellenőrizni.
@@ -256,3 +257,9 @@
 - Az Action lefutott (18:34): 4076 fajkulcs, ebből NT 31, VU 16, EN 4, CR 2; a térképen 44 faj kap piros címkét (pl. tompa folyamkagyló EN, kék vércse, fekete sas, parlagi sas, foltos szalamandra, vadgerle VU).
 - **Vigyázat, világszintű besorolás:** az amerikai kőris (CR), az üregi nyúl (EN) és a vadgesztenye (VU) az őshazájában veszélyeztetett, itt behurcolt vagy ültetett – órán jó beszélgetésindító, de nem helyi veszélyeztetettség.
 
+## 2026-12-08 késő este – Népességcsúcs-térkép (v2.2)
+- Új nézet a `nepesseg.html` Népesség témájában: **⛰ Népességcsúcs 1850–2021**, négy alnézettel: mikor éltek itt a legtöbben (6 korszak), 1910 → 2021, ma a csúcshoz képest, évről évre lejátszással (minden község a saját csúcsa %-ában). Kártya: népességgörbe kiemelt csúccsal. Részletek: [[Webes terkep]] 13.
+- Újraszámolva: 1941-ben 19, 1977-ben 14, 1992-ben 10 község volt a legnépesebb; 2021-ben 3 (Korond, Fenyéd, Csíkszentlélek) most a legnépesebb. **37 község** kisebb, mint 1910-ben. Számok: [[Otletek a meglevo adatokbol]].
+- Az évválasztó és a lejátszás közös lett (`nepEvek`), így más alnézet is kaphat évgombokat.
+- Ellenőrzés: html-ellenőrző mindkét lapon 4 méretben: csak a tesztkörnyezetben elérhetetlen csempék; célzott Playwright-próba táblán és telefonon (mind a 4 alnézet, évgomb, lejátszás, községgomb → kártya): 0 JS-hiba.
+- **Zsolt:** Fenyéd és Csíkszentlélek 2002 → 2011 közti +17–20%-a valódi-e.

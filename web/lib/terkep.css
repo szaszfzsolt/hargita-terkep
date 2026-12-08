@@ -113,6 +113,10 @@ h2:first-child{margin-top:4px}
 #nepAl button{flex:1 1 auto;font:inherit;font-size:13px;min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:2px 6px}
 #nepAl button[aria-pressed=true]{border:2px solid var(--acc);color:var(--acc);font-weight:700}
 #nepAl:empty{display:none}
+#nepAl .nepsortor{flex:0 0 100%;height:0}
+.cskor{display:grid;grid-template-columns:16px 1fr auto;gap:4px 6px;align-items:center;font-size:13px;margin:4px 0}
+.cskor i{width:14px;height:14px;border-radius:3px}
+.cskor small{color:var(--mut)}
 #nepAl button.nepev{flex:0 0 auto;min-width:46px;font-size:12.5px;min-height:32px;padding:2px 4px}
 #nepAl button.nepjatszik{flex:1 1 100%}
 .nepsor{display:grid;grid-template-columns:118px 1fr 46px;gap:6px;align-items:center;font-size:13px;margin:2px 0}

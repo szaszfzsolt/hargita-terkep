@@ -50,8 +50,15 @@ Három hullám:
 - Nemzetiségek és felekezetek 1850–2021, születések és halálozások, korszerkezet és eltartottság: új nézetek a `nepesseg.html` Népesség témájában. Lásd [[Webes terkep]] 9–12.
 - Figyelem: a népességcsúcs-számok (fent) a Farkaslaka/Csíkcsicsó-javítás előtt készültek; újraszámolandók.
 
+## Elkészült (2026-12-08): népességcsúcs-térkép (1.)
+A `nepesseg.html` Népesség témájában: **⛰ Népességcsúcs 1850–2021** (lásd [[Webes terkep]] 13.). Újraszámolt számok (a Farkaslaka/Csíkcsicsó-javítás után, 2011 és 2021 is beleszámítva):
+- csúcsév: 1850–1910: 11 · 1920–1941: 21 (ebből 1941: 19) · 1956–1966: 8 · 1977: 14 · 1992: 10 · 2002–2021: 3 község (Korond, Fenyéd, Csíkszentlélek – mind 2021-ben).
+- **37 község** lakossága ma kisebb, mint 1910-ben (64 községről van 1910-es adat).
+- Legnagyobb fogyás 1910 óta: Székelyandrásfalva −66%, Székelyderzs −65%, Kányád −62%, Etéd −56%, Kászonaltíz −56%; legnagyobb növekedés: Tusnádfürdő, Csíkszereda, Szentegyháza, Székelyudvarhely.
+- Ellenőrizni (Zsolt): Fenyéd (+20%) és Csíkszentlélek (+17%) népessége 2002 és 2011 között feltűnően nőtt – valódi kiköltözés a város mellé, vagy határ-/számlálási eltérés?
+
 ## Javasolt sorrend
-1. Népességcsúcs-térkép (1.)
+1. ~~Népességcsúcs-térkép (1.)~~ kész
 2. Hó × magasság diagram (2.)
 3. Hasonló községek (6.)
 
