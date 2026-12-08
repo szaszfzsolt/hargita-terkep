@@ -14,6 +14,15 @@ Indult: 2026-12-08. A népességföldrajzi térkép Iskolahálózat-témájának
   2. oldal: létszám szintenként (vonal), évjáratok és óvodai utánpótlás (oszlop), képességvizsga (vonal + táblázat), érettségi vagy nyolcadikosok száma, „A község a megyéhez mérve” (13 mutató), létszám intézményenként (oszlop), kérdések a diákoknak (ami nem fér ki, lemarad; nagy városoknál nincs hely kérdésre).
 - Kód: `web/lib/terkep.js` (`iskFalvak`, `iskOvodAllit`, `iskEnkAllit`, `dgVonal`/`dgOszlop`/`dgKor`, `lapRajzOkt`, `lapRajzOkt2`), lap: `szkriptek/web/lapok.py` (`oktatas.html`).
 
+## Frissítés 2026-12-08 késő este: felvételi és a 2025/26-os tényleges szintek
+- **🎒 Hova mennek tovább?** (új nézet): a 2025-ös és 2026-os líceumi felvételi, jelöltenként, név nélkül (static.admitere.edu.ro, számítógépes elosztás, 1. kör; Zsolt Chrome-jából). Mutatók községenként: milyen messze van a líceum (légvonal, km), elméleti (reál, humán) osztályba jutók aránya, felvételi átlag, a saját községben maradók aránya. Vonalak: megyei nézetben községből líceumvárosba (≥3 fő), kiválasztott községnél iskolából líceumba. Líceum felugró ablaka: honnan jöttek a kilencedikesek; iskola: hova kerültek a nyolcadikosai. A községlap 2. oldalán „Hova mentek tovább?” sávdiagram.
+  - 2026: 2027 hargitai nyolcadikos az elosztásban; átlagosan 9,5 km-re került a líceum; 59-en más megyébe, 64-en jöttek más megyéből. Legmesszebb: Borszék (47,7 km), Tusnádfürdő, Siménfalva.
+  - A szakiskolába (profesional, dual) jelentkezők nincsenek benne (külön eljárás).
+  - Nyers adat: műhely `adatok/iskolak/hargita/admitere/`; feldolgozás: `szkriptek/web/felveteli_adat.py` → `web/adat/felveteli.js`. A régebbi évek (2024 előtt) más címen vannak: következő lépés.
+- **Legmagasabb szint 2025/26 szerint:** a falvak betűje mostantól a SIIIR 2025/26-os tényleges osztályai szerint (13 egység változott, pl. több „elemi iskola” ma már csak óvoda, Korond és Sántatelek általános iskolájában már csak I–IV. osztály van). Új mezők az `iskolak.js`-ben: `c` (SIIIR-kód), `n25` (szintenkénti létszám 2025/26), `ny` (tannyelv).
+- **2026/27-es hálózat:** intézményszintű nyílt lista nincs. A tanfelügyelőség (portal.eduhr.ro) csak az önálló intézményeket sorolja fel (130), a tagintézményeket nem; a prefektúra szerint a hálózat 436 egység és más típusú egység (2026. 09. 01.). A SIIIR 2026/27-es adata a data.gov.ro-n 2027 elején várható; addig a 2025/26-os a legfrissebb.
+- 21 egység nem szerepel a 2025/26-os SIIIR-ben (pl. Vágás, Városfalva, Barackospatak elemi iskolája): megszűnt, vagy a létszámát az anyaiskolánál számolják. **Zsolt nézze át** (Vágás!).
+
 ## Amit Zsolt nézzen át
 - A „legmagasabb szint” a 2021-es egységlistán alapul (a 2025-ös összevonások nélkül). Ahol egy tagintézmény létszáma már az anyaiskolánál szerepel (pl. Vágás 2023 óta), a táblázatban „–” áll.
 - Az óvodába járók aránya lakcím szerinti gyerekszámmal számol: a külföldön élő, de itt bejelentett gyerekek lefelé húzzák.

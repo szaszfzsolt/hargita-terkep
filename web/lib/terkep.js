@@ -817,7 +817,7 @@ function lapRajzOkt(nev,p,tk){
      (O.uj?'<span>Új óvodás várható: <b>'+O.uj.map(function(v){ return v==null?'–':szam(v); }).join(' → ')+'</b> ('+tv2(Y)+'–'+tv2(Y+2).slice(-5)+')</span>':'')+'</div>';
   // 1. hasáb: települések; 2. hasáb: kördiagram, településenkénti oszlopdiagram, QR
   o+='<div class="also"><div><h2>Települések és iskoláik</h2>'+iskFaluTabla(nev,true)+
-     '<div class="kicsi" style="margin-top:1mm">Egységek: F egyetem · L líceum · P posztliceális · Á általános iskola (I–VIII.) · E elemi iskola (I–IV.) · S speciális · Ó óvoda · B bölcsőde; ×2 = két ilyen egység. Gyerek, diák: beíratottak '+tv2(ISK.lEv)+' (SIIIR), az épület helye szerint; – = nincs külön létszám (az anyaiskolánál szerepel). A még nem működő új bölcsődék nélkül.</div></div>';
+     '<div class="kicsi" style="margin-top:1mm">Egységek: F egyetem · L líceum · P posztliceális · Á általános iskola (I–VIII.) · E elemi iskola (I–IV.) · S speciális · Ó óvoda · B bölcsőde; ×2 = két ilyen egység. Gyerek, diák: beíratottak '+tv2(ISK.lEv)+' (SIIIR), az épület helye szerint; – = nincs külön létszám (az anyaiskolánál szerepel). A szint a '+tv2(ISK.lEv)+'-os tanév tényleges osztályai szerint. A még nem működő új bölcsődék nélkül.</div></div>';
   var fl=(falvakKozseg[nev]||[]).map(function(f){ var x=FV.adat[nev+'|'+f.properties.n]; return [f.properties.n,x?x.ln:0,x?ISK_SZIN[x.lv]:'#ccc']; }).filter(function(x){ return x[1]>0; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,10);
   o+='<div><h2>Kik tanulnak a községben? <small style="font-weight:400;color:#4d6178;font-size:8pt">'+(K?tv2(K.evek[K.evek.length-1]):'')+'</small></h2>'+(K?iskKorDg(nev):'<p class="kicsi">Nincs adat.</p>')+
      '<div class="kicsi">INS TEMPO (SCL103D), a tanintézmény helye szerint. Felső tagozat: V–VIII. osztály; elemi: előkészítő–IV.</div>';
@@ -854,8 +854,8 @@ function lapRajzOkt2(nev,p,km){
         return '<tr><td>'+e+'</td><td class="sz">'+x.n+'</td><td class="sz"><b>'+f('atl')+'</b></td><td class="sz">'+f('ro')+'</td><td class="sz">'+f('ma')+'</td><td class="sz">'+f('an')+'</td><td class="sz">'+f('p5',0)+'%</td><td class="sz">'+szamT(iskKerek(vkEv(M.en,e,'atl')))+'</td></tr>'; }).join('')+'</tbody></table>'; }
   o+='<div class="ket"><div><h2>Képességvizsga (VIII. osztály) <small>a község iskolái és a megye</small></h2>'+(en?en+enTabla:'<p class="kicsi">A községben nincs felső tagozat, ezért képességvizsga sincs: a nyolcadikosok máshol vizsgáznak.</p>')+'</div><div>';
   if(ba) o+='<h2>Érettségi <small>a község líceumai és a megye</small></h2><div class="ketbe"><div>'+iskBacDg(nev,200,120)+'</div><div>'+iskBacDg(nev,200,120,'pr')+'</div></div><div class="kicsi">Bal: átlag (a megjelent vizsgázóké), jobb: hány százalékuk tett sikeres érettségit. Nyári vizsgaidőszak.</div>';
-  var ny=iskNyolcDg(nev,330,ba?95:118);
-  if(ny) o+='<h2'+(ba?' style="margin-top:2mm"':'')+'>Nyolcadikosok a képességvizsgán</h2>'+ny;
+  var fd=iskFelvDg(nev,330,ba?100:125), ny=fd||iskNyolcDg(nev,330,ba?95:118);
+  if(ny) o+='<h2'+(ba?' style="margin-top:2mm"':'')+'>'+(fd?'Hova mentek tovább a nyolcadikosok? <small>'+ISK.felv.evek[ISK.felv.evek.length-1]+', líceumi felvételi</small>':'Nyolcadikosok a képességvizsgán')+'</h2>'+ny;
   if(!ba && !ny) o+='<h2>Iskolák</h2><p class="kicsi">Vizsgaeredmény ehhez a községhez nincs.</p>';
   o+='</div></div>';
   // 3. sor: a megyéhez mérve és intézményenként
@@ -875,8 +875,9 @@ function lapRajzOkt2(nev,p,km){
     'Hány új óvodás várható '+(Y+2)+' őszén? Mi következhet ebből az óvodai csoportokra?',
     'Jobb vagy gyengébb a község képességvizsga-átlaga a megyeinél? Melyik tantárgyból a legjobb az eredmény?',
     'Keress két mutatót, amelyben a község eltér a megyétől! Mi lehet az oka?'];
+  if(ISK.felv) q.splice(4,0,'Melyik líceumba ment tovább a legtöbb nyolcadikos? Milyen messze van a községtől, és hogyan jutnak el oda?');
   o+='<div class="kerdes"><h2>Kérdések, feladatok</h2><ol>'+q.map(function(x){ return '<li>'+x+'<div class="v"></div></li>'; }).join('')+'</ol></div>';
-  o+='<div class="lab"><span>Források: INS TEMPO (SCL103D: beíratottak a tanintézmény helye szerint; POP107D: 0–6 évesek lakcím szerint; POP201D: születések); Oktatási Minisztérium, data.gov.ro: SIIIR-létszámok 2015–2025, jelöltenkénti érettségi (2014–2026) és képességvizsga-eredmények (2015–2026, 2017 nélkül), saját összesítés.</span><span style="white-space:nowrap">szaszfzsolt.github.io/hargita-terkep/'+LAP.lap+'</span></div>';
+  o+='<div class="lab"><span>Források: INS TEMPO (SCL103D: beíratottak a tanintézmény helye szerint; POP107D: 0–6 évesek lakcím szerint; POP201D: születések); Oktatási Minisztérium, data.gov.ro: SIIIR-létszámok 2015–2025, jelöltenkénti érettségi (2014–2026) és képességvizsga-eredmények (2015–2026, 2017 nélkül), saját összesítés'+(ISK.felv?'; líceumi felvételi: admitere.edu.ro (számítógépes elosztás, név nélkül)':'')+'.</span><span style="white-space:nowrap">szaszfzsolt.github.io/hargita-terkep/'+LAP.lap+'</span></div>';
   el.className='okt'; el.innerHTML=o; el.hidden=false;
   var k=el.querySelector('.kerdes'), ol=k&&k.querySelector('ol');
   requestAnimationFrame(function(){ while(ol && ol.children.length>1 && ol.lastElementChild.getBoundingClientRect().bottom>k.getBoundingClientRect().bottom) ol.lastElementChild.remove();
@@ -1884,7 +1885,8 @@ var ISK_SZINT=[
 ];
 var ISK_SZIN={}, ISK_NEV={}; ISK_SZINT.forEach(function(x){ ISK_SZIN[x[0]]=x[2]; ISK_NEV[x[0]]=x[1]; });
 var ISK_HELY=['közelítő hely (a település pontja mellett)','pontos hely','valószínű hely (a település egyetlen ilyen épülete az OpenStreetMapen)','kézzel megadott hely (helyismeret alapján)'];
-function iskBetolt(kesz){ scriptBetolt('adat/iskolak.js','HARGITA_ISK',function(){ ISK=window.HARGITA_ISK; iskElokeszit(); kesz(); }); }
+function iskBetolt(kesz){ scriptBetolt('adat/iskolak.js','HARGITA_ISK',function(){ ISK=window.HARGITA_ISK; iskElokeszit();
+  var tovabb=function(){ ISK.felv=window.HARGITA_FELV||null; kesz(); }; scriptBetolt('adat/felveteli.js','HARGITA_FELV',tovabb,tovabb); }); }
 function iskElokeszit(){
   if (ISK._kesz) return; ISK._kesz=true;
   ISK.f=ISK.egysegek.features.map(function(f){ return f.properties; });
@@ -1910,6 +1912,11 @@ function iskReteg(){
     'circle-opacity':['case',['>=',['coalesce',['get','all'],1],2],0.4,['==',['get','h'],0],0.8,0.95]}},'falu-pont');
   map.addLayer({id:'isk-nev',type:'symbol',source:'isk',minzoom:12.5,layout:{visibility:'none','text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':12,'text-offset':[0,1],'text-anchor':'top','text-max-width':12,'text-optional':true,'symbol-sort-key':['match',['get','sz'],'fel',0,'lic',1,'alt',2,3]},
     paint:{'text-color':'#fff','text-halo-color':'#0d1824','text-halo-width':1.4}});
+  // Felvételi: vonalak a nyolcadikosok iskolájától (vagy községétől) a líceumig
+  map.addSource('iskfelv',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  map.addLayer({id:'isk-felv-vonal',type:'line',source:'iskfelv',filter:['==',['geometry-type'],'LineString'],layout:{visibility:'none','line-cap':'round'},paint:{'line-color':'#ffd43b','line-opacity':0.85,'line-width':['interpolate',['linear'],['get','n'],1,1.2,10,3.5,50,8,200,14]}});
+  map.addLayer({id:'isk-felv-cel',type:'circle',source:'iskfelv',filter:['==',['geometry-type'],'Point'],layout:{visibility:'none'},paint:{'circle-color':'#339af0','circle-stroke-color':'#fff','circle-stroke-width':1.6,'circle-radius':['interpolate',['linear'],['sqrt',['get','n']],1,4,15,18]}});
+  map.addLayer({id:'isk-felv-szam',type:'symbol',source:'iskfelv',filter:['==',['geometry-type'],'Point'],layout:{visibility:'none','text-field':['get','t'],'text-font':['Noto Sans Medium'],'text-size':12,'text-offset':[0,1.4],'text-anchor':'top','text-max-width':14},paint:{'text-color':'#fff','text-halo-color':'#0d1824','text-halo-width':1.6}});
   // Falvak legmagasabb szintű intézménye: kör a település pontján, benne a szint betűje
   map.addSource('iskfalu',{type:'geojson',data:iskFalvak().geo});
   map.addLayer({id:'isk-falu',type:'circle',source:'iskfalu',layout:{visibility:'none','circle-sort-key':['get','rr']},paint:{
@@ -1925,7 +1932,11 @@ var ISK_RANG={fel:7,lic:6,post:5,alt:4,ele:3,spec:2,ovo:1,bol:0.5};
 var ISK_BETU={fel:'F',lic:'L',post:'P',alt:'Á',ele:'E',spec:'S',ovo:'Ó',bol:'B'};
 var ISK_FALU_NEV={fel:'egyetem, főiskola',lic:'líceum (IX–XII. osztály)',post:'posztliceális iskola',alt:'általános iskola (I–VIII.)',ele:'elemi iskola (I–IV.)',spec:'speciális iskola',ovo:'csak óvoda',bol:'csak bölcsőde',nincs:'nincs oktatási intézmény'};
 var ISK_FALU_SOR=['fel','lic','post','alt','ele','spec','ovo','bol'];
-function iskSzintje(p){ var a=p.sz, b=p.sz2; return (b && (ISK_RANG[b]||0)>(ISK_RANG[a]||0))?b:a; }
+// A legmagasabb szint: a legutóbbi tanév (2025/26, SIIIR) tényleges szintjei szerint, ha van ilyen adat; különben a hivatalos típus
+function iskSzintje(p){
+  if (p.n25 && p.sz!=='spec' && p.sz!=='fel') { var l=null; Object.keys(p.n25).forEach(function(k){ var kk=k==='pro'?'lic':k; if (p.n25[k]>0 && ISK_RANG[kk]!=null && (!l || ISK_RANG[kk]>ISK_RANG[l])) l=kk; }); if (l) return l; }
+  var a=p.sz, b=p.sz2; return (b && (ISK_RANG[b]||0)>(ISK_RANG[a]||0))?b:a; }
+var ISK_NY={h:'magyar',r:'román',n:'német',hr:'magyar és román'};
 function iskLn(p){ var u=p.l&&p.l[p.l.length-1]; return u&&u[0]===ISK.lEv?u[1]:null; } // csak a legutóbbi tanév létszáma
 function iskMukodik(p){ return (p.all||1)<2; } // all = 2: átadva, de még nem fogad gyereket; 3: épül
 function iskFalvak(){
@@ -1947,7 +1958,7 @@ function iskFaluHtml(k,n){
   var x=iskFalvak().adat[k+'|'+n], kf=kozsegNev[k], varos=kf&&kf.properties.tipus==='város';
   var o='<div class="utp"><b class="c">'+iskBetuJel(x?x.lv:'nincs')+' '+esc(n)+'</b><div class="meta">'+(n!==k?esc(k)+(varos?' város':' község')+' · ':'')+'legmagasabb szint: '+esc(ISK_FALU_NEV[x?x.lv:'nincs'])+'</div>';
   if (!x) return o+'<div>Ezen a településen nincs működő óvoda vagy iskola. '+(varos?'A városrész gyerekei a város óvodáiba, iskoláiba járnak.':'A gyerekek a községközpontba vagy egy szomszédos faluba járnak.')+'</div></div>';
-  o+='<div class="iskfl">'+x.isk.map(function(p){ return '<button type="button" data-i="'+p.i+'"><i style="background:'+ISK_SZIN[p.sz]+'"></i>'+esc(p.n)+' <small>'+esc(ISK_NEV[p.sz])+(iskLn(p)?' · '+szam(iskLn(p))+' gyerek, diák':'')+'</small></button>'; }).join('')+'</div>';
+  o+='<div class="iskfl">'+x.isk.map(function(p){ return '<button type="button" data-i="'+p.i+'"><i style="background:'+ISK_SZIN[p.sz]+'"></i>'+esc(p.n)+' <small>'+esc(ISK_NEV[p.sz])+(iskLn(p)?' · '+szam(iskLn(p))+' gyerek, diák':' · '+tv2(ISK.lEv)+'-ban nincs külön létszáma')+(p.ny?' · '+ISK_NY[p.ny]+' tannyelv':'')+'</small></button>'; }).join('')+'</div>';
   if (x.ln) o+='<div class="meta">Összesen '+szam(x.ln)+' beíratott gyerek, diák a 2025/26-os tanévben (SIIIR). Kattints egy intézményre: létszám, vizsgaeredmények.</div>';
   return o+'</div>';
 }
@@ -2126,6 +2137,16 @@ function iskBacDg(nev,W,H,mit){
   var o=k==='pr'?{min:0,max:100,lepes:25,egyseg:'%'}:{min:5,max:10,lepes:1};
   return dgVonal(Object.assign({evek:ev,sorok:sorok,W:W||320,H:H||130,cimke:1,cim:k==='pr'?'Érettségi: átmenési arány':'Érettségi átlaga'},o))+dgJm(sorok);
 }
+// Oszlopdiagram: melyik líceumba hányan kerültek a község nyolcadikosai közül (a legutóbbi év)
+function iskFelvDg(nev,W,H){
+  if (!ISK.felv) return ''; var ev=ISK.felv.evek[ISK.felv.evek.length-1], sor=iskFelvKozsegSorok(nev,[ev]); if (sor.length<3) return '';
+  var m=iskFelvMut(sor), h=Object.keys(m.hova).map(function(k){ return [k,m.hova[k]]; }).sort(function(a,b){ return b[1]-a[1]; }), fo=h.slice(0,7), tobbi=h.slice(7).reduce(function(a,x){ return a+x[1]; },0);
+  var nv=function(k){ if (/^m:/.test(k)) return 'más megye ('+k.slice(2)+')'; var d=ISK.f[+k], n=d.n+', '+d.t; return n.length>46?n.slice(0,45)+'…':n; };
+  var c=fo.map(function(x){ return nv(x[0]); }), v=fo.map(function(x){ return x[1]; }); if (tobbi){ c.push('többi líceum'); v.push(tobbi); }
+  var mx=Math.max.apply(null,v);
+  return '<div class="dgsav">'+c.map(function(x,j){ return '<span>'+esc(x)+'</span><i style="width:'+Math.max(2,v[j]/mx*100)+'%"></i><b>'+v[j]+'</b>'; }).join('')+'</div>'+
+    '<div class="kicsi">'+m.n+' jelölt; '+(m.helyA!=null?m.helyA+'% a saját községében maradt, ':'')+'átlagosan '+szamT(m.tav)+' km-re a líceum; '+m.elmA+'% elméleti (reál, humán) osztályba került. Szakiskola nélkül (admitere.edu.ro).</div>';
+}
 // Nyolcadikosok a képességvizsgán (jelentkezett, megjelent)
 function iskNyolcDg(nev,W,H){
   var V=iskVizsga(nev); if (!V || !Object.keys(V.en).length) return '';
@@ -2158,7 +2179,8 @@ function iskRangLista(){
 function iskFrissit(){
   var be=allapot.tema==='isk' && ISK;
   if (!map.getLayer('isk-pont')) { iskInfo(); return; }
-  var KOZ={letsz:1,ovod:1,enk:1};
+  var KOZ={letsz:1,ovod:1,enk:1,felv:1};
+  ['isk-felv-vonal','isk-felv-cel','isk-felv-szam'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='felv'?'visible':'none'); });
   ['isk-pont','isk-nev'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be&&!KOZ[iskAll.m]&&iskAll.m!=='falu'?'visible':'none'); });
   ['isk-falu','isk-falu-betu'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be&&iskAll.m==='falu'?'visible':'none'); });
   // a falvak iskolái nézetben a kiemelt településnevek a kör alá kerülnek, hogy ne takarják el
@@ -2169,12 +2191,12 @@ function iskFrissit(){
   if (!be) { iskInfo(); return; }
   var m=iskAll.m, sz='', ex='', va='';
   $('#iskSzint').hidden = (m!=='halo');
-  if (m==='letsz' || m==='ovod' || m==='enk') {
-    var L=(m==='letsz'?iskLetszAllit:m==='ovod'?iskOvodAllit:iskEnkAllit)(); va=L.va; sz=L.sz; ex=L.ex;
+  if (m==='letsz' || m==='ovod' || m==='enk' || m==='felv') {
+    var L=(m==='letsz'?iskLetszAllit:m==='ovod'?iskOvodAllit:m==='felv'?iskFelvAllit:iskEnkAllit)(); va=L.va; sz=L.sz; ex=L.ex;
   } else if (m==='falu') {
     var FV=iskFalvak(), db={}, nep={}; FV.geo.features.forEach(function(f){ var q=f.properties; db[q.lv]=(db[q.lv]||0)+1; nep[q.lv]=(nep[q.lv]||0)+q.p; });
     var n=function(l){ return db[l]||0; };
-    sz='Minden település a legmagasabb szintű működő oktatási intézményével. A megye '+FV.geo.features.length+' településéből '+(n('lic')+n('fel'))+' településen van líceum, '+n('alt')+' településen általános iskola (I–VIII. osztály) a legmagasabb, '+n('ele')+' településen csak elemi iskola (I–IV.), '+(n('ovo')+n('bol'))+' településen csak óvoda; '+n('nincs')+' településen (a városrészekkel együtt, kb. '+szam(Math.round((nep.nincs||0)/100)*100)+' lakos) nincs óvoda és iskola sem. A betű és a szín a szintet mutatja. Kattints egy településre: kiírja az óvodáit, iskoláit és a létszámukat.';
+    sz='Minden település a legmagasabb szintű működő oktatási intézményével, a '+tv2(ISK.lEv)+'-os tanév tényleges osztályai szerint (SIIIR): ha egy általános iskolában már csak I–IV. osztály van, elemi iskolának számít. A megye '+FV.geo.features.length+' településéből '+(n('lic')+n('fel'))+' településen van líceum, '+n('alt')+' településen általános iskola (I–VIII. osztály) a legmagasabb, '+n('ele')+' településen csak elemi iskola (I–IV.), '+(n('ovo')+n('bol'))+' településen csak óvoda; '+n('nincs')+' településen (a városrészekkel együtt, kb. '+szam(Math.round((nep.nincs||0)/100)*100)+' lakos) nincs óvoda és iskola sem. A betű és a szín a szintet mutatja. Kattints egy településre: kiírja az óvodáit, iskoláit és a létszámukat.';
     ex=iskFaluJm(ISK_FALU_SOR.filter(function(l){ return db[l]; }).concat(['nincs']));
   } else if (m==='halo') {
     map.setFilter('isk-pont',iskSzintSzuro()); map.setFilter('isk-nev',iskSzintSzuro());
@@ -2213,6 +2235,8 @@ function iskFrissit(){
   var sv=$('#iskOvAl'); if (sv) sv.addEventListener('change',function(){ iskAll.ov=this.value; iskFrissit(); });
   var sk=$('#iskEk'); if (sk) sk.addEventListener('change',function(){ iskAll.ek=this.value; iskFrissit(); });
   var sm=$('#iskEm'); if (sm) sm.addEventListener('change',function(){ iskAll.em=this.value; iskFrissit(); });
+  var sfe=$('#iskFe'); if (sfe) sfe.addEventListener('change',function(){ iskAll.fe=this.value; iskFrissit(); });
+  var sfa=$('#iskFa'); if (sfa) sfa.addEventListener('change',function(){ iskAll.fa=this.value; iskFrissit(); });
   document.querySelectorAll('.iskklista li').forEach(function(li){ li.addEventListener('click',function(){ valaszt(li.dataset.k); }); });
   var se=$('#iskEv'); if (se) se.addEventListener('change',function(){ iskAll.ev=+this.value; iskFrissit(); });
   var so=$('#iskSor'); if (so) so.addEventListener('change',function(){ iskAll.sor=this.value; iskFrissit(); });
@@ -2251,6 +2275,7 @@ function iskHtml(p){
   if (p.st==='PJ') { var tag=ISK.f.filter(function(q){ return q.pj===p.i; }); o+='<div>Önálló intézmény'+(tag.length?', '+tag.length+' tagintézménnyel: '+tag.map(function(q){ return esc(q.n)+' ('+esc(q.t)+')'; }).join(', '):'')+'.</div>'; }
   else if (p.st==='AR' && p.pj!=null) o+='<div>Tagintézmény, anyaiskolája: <b>'+esc(ISK.f[p.pj].n)+'</b> ('+esc(ISK.f[p.pj].t)+').</div>';
   if (p.cim) o+='<div class="meta">📍 '+esc(p.cim)+'</div>';
+  if (p.ny || p.n25) o+='<div class="meta">'+(p.ny?'Tannyelv: <b>'+ISK_NY[p.ny]+'</b>':'')+(p.n25?(p.ny?' · ':'')+tv2(ISK.lEv)+': '+['bol','ovo','ele','alt','lic','pro','post'].filter(function(k){ return p.n25[k]; }).map(function(k){ return {bol:'bölcsőde',ovo:'óvoda',ele:'elemi',alt:'felső tagozat',lic:'líceum',pro:'szakiskola',post:'posztliceális'}[k]+' '+p.n25[k]; }).join(', '):'')+'</div>';
   if (p.l) o+='<div style="font-weight:600;margin-top:6px">👧 Beíratott gyerekek, tanulók ebben az épületben (SIIIR)</div>'+iskSor(p.l);
   if (p.lpj && p.lpj.length) o+='<div class="meta">Az egész intézmény a tagintézményekkel: '+iskSor(p.lpj,true)+'</div>';
   if (p.uj) o+='<div class="meta">A 2021-es hivatalos listában nem szerepelt ezen a néven (új vagy átnevezett intézmény).</div>';
@@ -2260,7 +2285,9 @@ function iskHtml(p){
   if (p.hallg) o+='<div>'+(p.sz==='bol'?'Beíratott gyerekek a községben (INS TEMPO): ':'Hallgatók: ')+p.hallg.map(function(x){ return '<b>'+szam(x[1])+'</b> ('+x[0]+(p.sz==='bol'?'':'/'+String(x[0]+1).slice(2))+')'; }).join(', ')+'</div>';
   if (p.obac||p.bac) o+='<div style="font-weight:600;margin-top:6px">🎓 Érettségi (nyári vizsgaidőszak) és felvételi</div>'+iskTablaBac(p);
   if (p.spec) o+='<div class="meta">Felvételi '+(p.bac?p.bac[p.bac.length-1][0]:'')+', szakonként (utolsó felvett átlaga, felvettek): '+p.spec.map(function(x){ return esc(x[0])+': '+szamT(x[1])+' ('+x[2]+')'; }).join('; ')+'</div>';
+  var fh=iskFelvHonnan(p.i); if (fh) o+=fh;
   if (p.oen||p.en) o+='<div style="font-weight:600;margin-top:6px">📝 Képességvizsga (VIII. osztály)</div>'+iskTablaEn(p);
+  var fv=iskFelvHova([p.i],5); if (fv) o+='<div style="font-weight:600;margin-top:6px">🎒 Hova kerültek a nyolcadikosai ('+ISK.felv.evek[ISK.felv.evek.length-1]+', líceumi felvételi)</div>'+fv;
   if (p.obac||p.oen) o+='<div class="meta">Vizsgaeredmények: Oktatási Minisztérium, jelöltenkénti adatok (data.gov.ro), saját összesítés; az átlag a megjelent vizsgázóké.</div>';
   if (!p.obac && !p.bac && !p.oen && !p.en && (p.sz==='alt'||p.sz==='lic')) o+='<div class="meta">Ehhez az egységhez nincs külön vizsgaeredmény (a vizsgázók rendszerint az anyaiskolánál szerepelnek).</div>';
   o+='<div class="meta" style="margin-top:6px">Hely: '+ISK_HELY[p.h]+'.'+(p.bp?' <a href="https://bacplus.ro/i/'+esc(p.bp)+'" target="_blank" rel="noopener" style="color:var(--acc)">BacPlus-oldal →</a>':'')+(p.forras?' <a href="'+esc(p.forras)+'" target="_blank" rel="noopener" style="color:var(--acc)">Forrás →</a>':'')+'</div>';
@@ -2383,8 +2410,92 @@ function iskEnkAllit(){
   var ex=iskSkalaJm(st,km==='p5'?'%':'','nincs felső tagozat, vagy 5-nél kevesebb vizsgázó')+iskKozsegLista(lista,function(v){ return szamT(v)+(km==='p5'?'%':''); });
   return {va:va,sz:sz,ex:ex};
 }
+/* ---------- Líceumi felvételi: hova mennek tovább a nyolcadikosok (admitere.edu.ro, számítógépes elosztás) ---------- */
+var FELV_SZIN=['#339af0','#f06595','#495057','#fab005','#40c057'];
+function iskKoord(i){ return ISK.egysegek.features[i].geometry.coordinates; }
+function iskKm(a,b){ return tavolsag({lng:a[0],lat:a[1]},{lng:b[0],lat:b[1]})/1000; }
+function iskFelvEvek(){ var F=ISK.felv; if (!F) return []; return iskAll.fe==='mind'?F.evek:[+(iskAll.fe||F.evek[F.evek.length-1])]; }
+function iskFelvSorok(evek){ var F=ISK.felv; if (!F) return []; return F.s.filter(function(r){ return evek.indexOf(r[0])>=0; }); }
+// Egy község (vagy iskolák) nyolcadikosainak mutatói: r = [év, honnan, hova, átlag×100, profil, nyelv, megye]
+function iskFelvMut(sorok){
+  var m={n:0,el:0,helyben:0,kulso:0,nincs:0,km:0,kmn:0,elm:0,prn:0,atl:0,atln:0,hova:{},prof:[0,0,0,0,0],ny:{h:0,r:0}};
+  sorok.forEach(function(r){ m.n++;
+    if (r[2]===-2) { m.nincs++; return; } m.el++;
+    if (r[2]===-1) { m.kulso++; m.hova['m:'+r[6]]=(m.hova['m:'+r[6]]||0)+1; }
+    else { var o=ISK.f[r[1]], d=ISK.f[r[2]]; if (o && d && o.k===d.k) m.helyben++; if (o) { m.km+=iskKm(iskKoord(r[1]),iskKoord(r[2])); m.kmn++; } m.hova[r[2]]=(m.hova[r[2]]||0)+1; }
+    if (r[4]<5) { m.prof[r[4]]++; m.prn++; if (r[4]<2) m.elm++; }
+    if (r[3]!=null) { m.atl+=r[3]/100; m.atln++; }
+    if (r[5]) m.ny[r[5]]=(m.ny[r[5]]||0)+1; });
+  m.tav=m.kmn?Math.round(m.km/m.kmn*10)/10:null; m.atlag=m.atln?Math.round(m.atl/m.atln*100)/100:null;
+  m.elmA=m.prn?Math.round(m.elm/m.prn*100):null; m.helyA=m.el?Math.round(m.helyben/m.el*100):null;
+  return m;
+}
+function iskFelvKozsegSorok(nev,evek){ return iskFelvSorok(evek).filter(function(r){ return r[1]>=0 && (!nev || ISK.f[r[1]].k===nev); }); }
+// táblázat: hova kerültek (iskolák listája alapján)
+function iskFelvHova(ids,max,evek){
+  if (!ISK.felv) return ''; evek=evek||[ISK.felv.evek[ISK.felv.evek.length-1]];
+  var sor=iskFelvSorok(evek).filter(function(r){ return ids.indexOf(r[1])>=0; }); if (!sor.length) return '';
+  var m=iskFelvMut(sor), h=Object.keys(m.hova).map(function(k){ return [k,m.hova[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
+  var nev=function(k){ if (/^m:/.test(k)) return 'más megyében ('+k.slice(2)+')'; var d=ISK.f[+k]; return esc(d.n)+' <small>'+esc(d.t)+'</small>'; };
+  var o='<table class="isktab iskfalu"><tr><th>Líceum</th><th class="sz">fő</th></tr>'+h.slice(0,max||8).map(function(x){ return '<tr><td>'+nev(x[0])+'</td><td class="sz">'+x[1]+'</td></tr>'; }).join('')+(h.length>(max||8)?'<tr><td colspan="2"><small>… és még '+(h.length-(max||8))+' líceum</small></td></tr>':'')+'</table>';
+  return o+'<div class="meta">'+m.n+' jelölt'+(m.nincs?', '+m.nincs+' nem kapott helyet az 1. körben':'')+(m.atlag!=null?' · átlagos felvételi jegy: '+szamT(m.atlag):'')+'. Csak a líceumi (nappali) számítógépes elosztás; a szakiskolába (profesional, dual) jelentkezők nincsenek benne.</div>';
+}
+// líceum: honnan jöttek a kilencedikesek
+function iskFelvHonnan(i){
+  if (!ISK.felv) return ''; var ev=ISK.felv.evek[ISK.felv.evek.length-1], sor=iskFelvSorok([ev]).filter(function(r){ return r[2]===i; }); if (!sor.length) return '';
+  var k={}; sor.forEach(function(r){ var x=r[1]>=0?ISK.f[r[1]].k:'más megye ('+r[6]+')'; k[x]=(k[x]||0)+1; });
+  var l=Object.keys(k).map(function(x){ return [x,k[x]]; }).sort(function(a,b){ return b[1]-a[1]; });
+  var hely=l.filter(function(x){ return x[0]===ISK.f[i].k; }).map(function(x){ return x[1]; })[0]||0;
+  return '<div style="font-weight:600;margin-top:6px">🎒 Honnan jöttek a kilencedikesek ('+ev+', '+sor.length+' fő)</div><div>'+l.slice(0,10).map(function(x){ return esc(x[0])+': <b>'+x[1]+'</b>'; }).join(' · ')+(l.length>10?' · és még '+(l.length-10)+' helyről':'')+'</div><div class="meta">'+Math.round(hely/sor.length*100)+'% a líceum községéből, a többiek bejárók vagy kollégisták. Líceumi felvételi, számítógépes elosztás (admitere.edu.ro).</div>';
+}
+var FELV_ST={tav:[0,'#fff5eb',5,'#fdd0a2',10,'#fdae6b',20,'#f16913',35,'#8c2d04'],elm:[20,'#c92a2a',35,'#f08c00',50,'#fcc419',65,'#69db7c',80,'#2b8a3e'],atl:ISK_EN_ST,hely:[0,'#f7fbff',25,'#c6dbef',50,'#6baed6',75,'#2171b5',100,'#08306b']};
+var FELV_MUT=[['tav','Milyen messze van a líceum? (km)'],['elm','Elméleti (reál, humán) osztályba jutók aránya'],['atl','Felvételi átlag'],['hely','Saját községében marad']];
+function iskFelvAllit(){
+  var F=ISK.felv; if (!F) return {va:'',sz:'A felvételi adatok nem töltődtek be.',ex:''};
+  if (!iskAll.fe) iskAll.fe=String(F.evek[F.evek.length-1]); if (!iskAll.fa) iskAll.fa='tav';
+  var evek=iskFelvEvek(), al=iskAll.fa, st=FELV_ST[al], lista=[];
+  kozsegek.forEach(function(f){ var nev=f.properties.nev_hu, m=iskFelvMut(iskFelvKozsegSorok(nev,evek)), v=m.n>=5?{tav:m.tav,elm:m.elmA,atl:m.atlag,hely:m.helyA}[al]:null; if (v===undefined) v=null;
+    map.setFeatureState({source:'kozsegek',id:f.properties.id},{isk_fv:v}); if (v!=null) lista.push([nev,v,m.n+' jelölt']); });
+  map.setPaintProperty('isk-kozseg','fill-color',['case',['==',['feature-state','isk_fv'],null],'#cfcfcf',['interpolate',['linear'],['feature-state','isk_fv']].concat(st)]);
+  var M=iskFelvMut(iskFelvKozsegSorok(null,evek)), ido=evek.length>1?evek.join(' és '):String(evek[0]);
+  var va='<label>Év: <select id="iskFe">'+F.evek.slice().reverse().map(function(e){ return '<option value="'+e+'"'+(iskAll.fe===String(e)?' selected':'')+'>'+e+'</option>'; }).join('')+'<option value="mind"'+(iskAll.fe==='mind'?' selected':'')+'>'+F.evek.join(' + ')+'</option></select></label>'+
+    '<label>Mutató: <select id="iskFa">'+FELV_MUT.map(function(x){ return '<option value="'+x[0]+'"'+(x[0]===al?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select></label>';
+  var sz={tav:'Átlagosan hány km-re (légvonalban) van a líceum, ahová a község nyolcadikosai bekerültek. A megyében: '+szamT(M.tav)+' km.',
+    elm:'A felvett nyolcadikosok hány százaléka került elméleti (reál vagy humán) osztályba; a többiek műszaki, szolgáltatási vagy természeti erőforrás (mezőgazdaság, környezetvédelem) szakra. A megyében: '+M.elmA+'%.',
+    atl:'A község nyolcadikosainak átlagos felvételi jegye (80% képességvizsga + 20% az V–VIII. osztály átlaga). A megyében: '+szamT(M.atlag)+'.',
+    hely:'A felvett nyolcadikosok hány százaléka maradt a saját községében (ott van líceum). A megyében: '+M.helyA+'%.'}[al];
+  sz='Líceumi felvételi '+ido+': '+szam(M.n)+' hargitai nyolcadikos, számítógépes elosztás (az 1. kör). '+sz+' A vonalak: '+(allapot.kozseg?esc(allapot.kozseg)+' iskoláiból melyik líceumba hányan kerültek.':'a községekből a líceumvárosokba (legalább 3 fő); válassz községet a részletekért.')+' Szürke: 5-nél kevesebb jelölt.';
+  lista.sort(function(a,b){ return b[1]-a[1]; });
+  var ex=iskSkalaJm(st,al==='tav'?' km':al==='atl'?'':'%','5-nél kevesebb jelölt')+iskKozsegLista(lista,function(v){ return szamT(v)+(al==='tav'?' km':al==='atl'?'':'%'); });
+  ex+='<p class="hint" style="color:var(--ink)">Forrás: Oktatási Minisztérium, admitere.edu.ro (név nélküli, jelöltenkénti elosztás). A szakiskolába (profesional, dual) és a vizsga nélkül jelentkezők nincsenek benne. Más megyébe '+M.kulso+' hargitai nyolcadikos került, más megyékből '+iskFelvSorok(evek).filter(function(r){ return r[1]<0; }).length+' jött Hargitára.</p>';
+  iskFelvVonalak();
+  return {va:va,sz:sz,ex:ex};
+}
+function iskFelvVonalak(){
+  var src=map.getSource('iskfelv'); if (!src || !ISK.felv) return;
+  var evek=iskFelvEvek(), nev=allapot.kozseg, fe=[];
+  if (iskAll.m!=='felv' || allapot.tema!=='isk') { src.setData({type:'FeatureCollection',features:[]}); return; }
+  var kp=function(k){ var f=(falvakKozseg[k]||[])[0]; return f?f.geometry.coordinates:null; };
+  var agg={};
+  iskFelvKozsegSorok(nev,evek).forEach(function(r){ if (r[2]<0) return; var o=ISK.f[r[1]], d=ISK.f[r[2]];
+    var k=nev?r[1]+'>'+r[2]:o.k+'>'+d.k+'|'+d.t; if (!nev && o.k===d.k) return;
+    var x=agg[k]=agg[k]||{n:0,a:nev?iskKoord(r[1]):kp(o.k),b:nev?iskKoord(r[2]):((falvak.filter(function(f){ return f.properties.k===d.k && f.properties.n===d.t; })[0]||{geometry:{coordinates:iskKoord(r[2])}}).geometry.coordinates),c:nev?d.n:d.t}; x.n++; });
+  var cel={};
+  Object.keys(agg).forEach(function(k){ var x=agg[k]; if (!x.a || (!nev && x.n<3)) return;
+    fe.push({type:'Feature',geometry:{type:'LineString',coordinates:[x.a,x.b]},properties:{n:x.n}});
+    var ck=x.b.join(','); cel[ck]=cel[ck]||{n:0,b:x.b,c:x.c}; cel[ck].n+=x.n; });
+  Object.keys(cel).forEach(function(k){ var c=cel[k]; fe.push({type:'Feature',geometry:{type:'Point',coordinates:c.b},properties:{n:c.n,c:c.c,t:nev?c.n+' · '+c.c:String(c.n)}}); });
+  src.setData({type:'FeatureCollection',features:fe});
+  // a kiválasztott községnél a térkép a célliceumokat is mutassa
+  if (nev && fe.length && iskFelvVonalak.utolso!==nev) { iskFelvVonalak.utolso=nev;
+    var bb=[180,90,-180,-90]; fe.forEach(function(f){ (f.geometry.type==='Point'?[f.geometry.coordinates]:f.geometry.coordinates).forEach(function(c){ bb=[Math.min(bb[0],c[0]),Math.min(bb[1],c[1]),Math.max(bb[2],c[0]),Math.max(bb[3],c[1])]; }); });
+    var kb=bbox(kozsegNev[nev].geometry); bb=[Math.min(bb[0],kb[0][0]),Math.min(bb[1],kb[0][1]),Math.max(bb[2],kb[1][0]),Math.max(bb[3],kb[1][1])];
+    setTimeout(function(){ map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{padding:panelPadding(),maxZoom:12,duration:1200}); },1500); }
+  if (!nev) iskFelvVonalak.utolso=null;
+}
 function iskInfo(){
   var el=$('#iIsk');
+  if (allapot.tema==='isk' && ISK && ISK.felv && iskAll.m==='felv' && map.getSource('iskfelv') && iskInfo.utolso!==allapot.kozseg) { iskInfo.utolso=allapot.kozseg; iskFrissitCsakSzoveg(); }
   if (allapot.tema!=='isk' || !ISK || !allapot.kozseg) { el.hidden=true; return; }
   var nev=allapot.kozseg, l=ISK.f.filter(function(p){ return p.k===nev; });
   var db={}; l.forEach(function(p){ db[p.sz]=(db[p.sz]||0)+1; });
@@ -2404,9 +2515,14 @@ function iskInfo(){
     o+='<h4>📝 Képességvizsga: a község iskolái és a megye</h4>'+en+'<table class="isktab"><tr><th>'+e3[0]+'–'+e3[2]+'</th><th>Átlag</th><th>Román</th><th>Matek</th><th>Anyany.</th><th>≥5</th></tr>'+
       '<tr><td>község</td><td><b>'+r('atl',V)+'</b></td><td>'+r('ro',V)+'</td><td>'+r('ma',V)+'</td><td>'+r('an',V)+'</td><td>'+r('p5',V)+'</td></tr><tr><td>megye</td><td>'+r('atl',M)+'</td><td>'+r('ro',M)+'</td><td>'+r('ma',M)+'</td><td>'+r('an',M)+'</td><td>'+r('p5',M)+'</td></tr></table>'; }
   var ba=iskBacDg(nev); if (ba) o+='<h4>🎓 Érettségi: a község líceumai és a megye</h4>'+ba+iskBacDg(nev,320,120,'pr');
+  if (ISK.felv) { var fel=iskFelvKozsegSorok(nev,[ISK.felv.evek[ISK.felv.evek.length-1]]);
+    if (fel.length) { var fm=iskFelvMut(fel), ids=l.map(function(p){ return p.i; });
+      o+='<h4>🎒 Hova mentek tovább a nyolcadikosok? ('+ISK.felv.evek[ISK.felv.evek.length-1]+')</h4>'+iskFelvHova(ids,10)+iskFelvProfDg(fm); } }
   el.innerHTML=o; el.hidden=false;
   el.querySelectorAll('.lst button').forEach(function(b){ b.addEventListener('click',function(){ iskMutat(+b.dataset.i); }); });
 }
+function iskFrissitCsakSzoveg(){ var L=iskFelvAllit(); $('#iskSzoveg').textContent=L.sz; }
+function iskFelvProfDg(fm){ var P=ISK.felv.profil; return dgKor(fm.prof.map(function(v,j){ return [P[j],v,FELV_SZIN[j]]; }).filter(function(t){ return t[1]>0; }),'Profilok','fő'); }
 document.querySelectorAll('[data-im]').forEach(function(b){ b.addEventListener('click',function(){ iskAll.m=b.dataset.im; utPopup.remove(); iskFrissit(); }); });
 
 /* ---------- Védett területek téma: Natura 2000 és hazai védettség ---------- */

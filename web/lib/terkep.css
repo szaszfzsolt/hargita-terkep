@@ -428,6 +428,9 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
 .iskfl button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;padding:5px 0;font:inherit;cursor:pointer;min-height:32px}
 .iskfl button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .iskfl small{color:var(--mut)}
+.dgsav{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:2px 6px;align-items:center;font-size:12px;margin:3px 0}
+.dgsav span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dgsav i{display:block;height:9px;border-radius:2px;background:#339af0}
+#lap2 .dgsav{font-size:7.6pt;gap:0.4mm 2mm;margin:0.5mm 0 1mm}#lap2 .dgsav i{height:2.4mm}
 .iskreszl summary{cursor:pointer;color:var(--acc);font-size:13px;margin:2px 0}
 /* a tanügyi községlap (oktatas.html) */
 #lap.okt .also{grid-template-columns:110mm 74mm}

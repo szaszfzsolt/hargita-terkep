@@ -271,3 +271,9 @@
 - Első számok: 264 településből 17-ben líceum, 80-ban általános iskola, 62-ben csak elemi, 4-ben csak óvoda, 101-ben semmi. Megye: 110 óvodás 100 helyi 3–5 évesre; a születések 2023–25-ben 19%-kal kevesebbek, mint 2017–19-ben.
 - Ellenőrzés: html-ellenőrző mindhárom lapon 4 méretben (csak a tesztkörnyezetben elérhetetlen csempék); Playwright: minden nézet, községlap Bögöz, Siménfalva, Csíkszereda, Korond: 0 JS-hiba, a lapok nem lógnak ki.
 - **Zsolt:** élesben nézze meg a betűs köröket a műholdképen; a „legmagasabb szint” a 2021-es listából jön.
+
+## 2026-12-08 késő este – Oktatási térkép v2.4: felvételi, 2025/26-os szintek
+- Új nézet: **🎒 Hova mennek tovább?** – líceumi felvételi 2025, 2026 (admitere.edu.ro, Zsolt Chrome-jából: 3853 jelölt, név nélkül). Részletek: [[Oktatasi terkep]].
+- A falvak legmagasabb szintje a 2025/26-os SIIIR tényleges osztályai szerint; tannyelv az intézményeknél.
+- 2026/27-es intézményszintű hálózat nyíltan nem érhető el (csak az önálló intézmények listája a tanfelügyelőségen); a SIIIR 2026/27 2027 elején várható.
+- Ellenőrzés: html-ellenőrző kattintós bejárással (oktatas, nepesseg), Playwright: felvételi nézet megyei és községi, községlap Bögöz, Csíkszereda: 0 JS-hiba.

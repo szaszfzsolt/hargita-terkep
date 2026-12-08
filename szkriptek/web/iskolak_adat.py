@@ -467,7 +467,15 @@ def siiir_letszam():
         if ev != 2020:
             e = egyseg.setdefault(r["cod_unitate"], {}).setdefault(ev, {})
             e[r["nivel"]] = e.get(r["nivel"], 0) + n
+            if n:
+                NYELV.setdefault(r["cod_unitate"], {}).setdefault(ev, set()).add(r["limba_predare"])
     return egyseg, pj
+
+
+NYELV = {}  # egység -> {év: tannyelvek} (SIIIR)
+# a SIIIR szintjei a térkép rövid kódjaival (a legutóbbi tanév tényleges szintjeihez)
+SZINT25 = {"Antepreşcolar": "bol", "Antepreșcolar": "bol", "Preșcolar": "ovo", "Preşcolar": "ovo", "Primar": "ele", "Gimnazial": "alt",
+           "Liceal": "lic", "Profesional": "pro", "Postliceal": "post"}
 
 
 # 2017–2019 között a Tamási Áron Gimnázium általános iskolai tagozata külön SIIIR-kódot kapott
@@ -538,13 +546,25 @@ def epit():
         nev_hu = e.get("osm_hu") if e.get("osm_hu") and e["h"] == 1 and len(e["osm_hu"]) > 8 else magyar_nev(e["ro"], e["sz"], "")
         # az OSM-név néha egy épületrészé (pl. „... I-VIII. osztályok”): a líceumnál ezt levágjuk
         nev_hu = re.sub(r"\s+I-VIII\.? osztályok$", "", nev_hu) if e["sz"] == "lic" else nev_hu
-        p = {"i": i, "n": nev_hu, "r": e["ro"], "sz": e["sz"], "st": e["statut"], "t": f["nev_hu"], "k": f["kozseg_hu"], "h": h, "m": e["mediu"][:1]}
+        p = {"i": i, "n": nev_hu, "r": e["ro"], "sz": e["sz"], "st": e["statut"], "t": f["nev_hu"], "k": f["kozseg_hu"], "h": h, "m": e["mediu"][:1], "c": e["cod"]}
         if e["pj"] is not None and e["pj"] in kod2id:
             p["pj"] = kod2id[e["pj"]]
         if e["cod"] in sl_egys:
             ss = sl_egys[e["cod"]]
             p["l"] = [[ev, sum(ss[ev].values())] for ev in sorted(ss)]
             p["ln"] = p["l"][-1][1] if p["l"][-1][0] == max(sl_egys[e["cod"]]) else 0
+            # a legutóbbi tanév (2025/26) tényleges szintjei: hány gyerek, diák szintenként, és a tannyelv
+            ev25 = max(max(v) for v in sl_egys.values())
+            if ev25 in ss:
+                n25 = {}
+                for niv, db in ss[ev25].items():
+                    k = SZINT25.get(niv)
+                    if k and db:
+                        n25[k] = n25.get(k, 0) + db
+                if n25:
+                    p["n25"] = n25
+                ny = NYELV.get(e["cod"], {}).get(ev25, set())
+                p["ny"] = ("h" if any("maghiar" in x for x in ny) else "") + ("r" if any("român" in x for x in ny) else "") + ("n" if any("german" in x for x in ny) else "")
         if e["statut"] == "PJ" and e["cod"] in sl_pj:
             p["lpj"] = [[ev, v] for ev, v in sorted(sl_pj[e["cod"]].items())]
         if str(e["cod"]) in hv:
