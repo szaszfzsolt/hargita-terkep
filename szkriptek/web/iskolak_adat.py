@@ -469,10 +469,16 @@ def siiir_letszam():
             e[r["nivel"]] = e.get(r["nivel"], 0) + n
             if n:
                 NYELV.setdefault(r["cod_unitate"], {}).setdefault(ev, set()).add(r["limba_predare"])
+            SIIIR_NEV.setdefault(nev_kulcs(r["denumire_unitate"]), set()).add(r["cod_unitate"])
     return egyseg, pj
 
 
 NYELV = {}  # egység -> {év: tannyelvek} (SIIIR)
+SIIIR_NEV = {}  # normalizált hivatalos név -> SIIIR-kódok
+
+
+def nev_kulcs(s):
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", norm(s)).split())
 # a SIIIR szintjei a térkép rövid kódjaival (a legutóbbi tanév tényleges szintjeihez)
 SZINT25 = {"Antepreşcolar": "bol", "Antepreșcolar": "bol", "Preșcolar": "ovo", "Preşcolar": "ovo", "Primar": "ele", "Gimnazial": "alt",
            "Liceal": "lic", "Profesional": "pro", "Postliceal": "post"}
@@ -529,6 +535,21 @@ KEZI_HELY = {
 def epit():
     egys, osm, bp = main()
     sl_egys, sl_pj = siiir_letszam()
+    # Ha egy egység SIIIR-kódja közben megváltozott (pl. Vágás 2023 után), a régi és az új kód adatait
+    # a hivatalos név egyezése alapján összefűzzük; az új kódot csak egy egységhez kötjük.
+    ev_max = max(max(v) for v in sl_egys.values())
+    kodok = {e["cod"] for e in egys}
+    for e in egys:
+        c = e["cod"]
+        if c in sl_egys and ev_max in sl_egys[c]:
+            continue
+        for uj in SIIIR_NEV.get(nev_kulcs(e["ro"]), set()):
+            if uj != c and uj not in kodok and uj in sl_egys:
+                regi = sl_egys.get(c, {})
+                sl_egys[c] = {**regi, **sl_egys[uj]}
+                NYELV.setdefault(c, {}).update(NYELV.get(uj, {}))
+                print("kódváltás:", e["ro"], c, "->", uj)
+                break
     hv = hivatalos_vizsgak()
     kod2id = {}
     feats = []
