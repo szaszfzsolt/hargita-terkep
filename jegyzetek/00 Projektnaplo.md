@@ -263,3 +263,11 @@
 - Az évválasztó és a lejátszás közös lett (`nepEvek`), így más alnézet is kaphat évgombokat.
 - Ellenőrzés: html-ellenőrző mindkét lapon 4 méretben: csak a tesztkörnyezetben elérhetetlen csempék; célzott Playwright-próba táblán és telefonon (mind a 4 alnézet, évgomb, lejátszás, községgomb → kártya): 0 JS-hiba.
 - **Zsolt:** Fenyéd és Csíkszentlélek 2002 → 2011 közti +17–20%-a valódi-e.
+
+## 2026-12-08 éjjel – Oktatási térkép (v2.3, `oktatas.html`)
+- Új, harmadik térképlap: **Hargita megye oktatási térképe** (a `lapok.py` gyártja, Iskolahálózat témával nyit; a kezdőlapon új kategória: Oktatás). Részletek és ötletek: [[Oktatasi terkep]].
+- Új nézetek az Iskolahálózat témában (a népességföldrajzi lapon is): **🏘 Falvak iskolái** (minden falu a legmagasabb szintű működő intézményével, betűs körökkel), **🧒 Óvodák** (beíratottság, várható új óvodások, születések, óvodások 2015 óta), **📊 Képességvizsga községenként** (3/5 éves vagy éves átlag, 5 mutató).
+- Községkártya diagramokkal (kör, vonal, oszlop); **kétoldalas tanügyi községlap** nyomtatásra és PDF-be.
+- Első számok: 264 településből 17-ben líceum, 80-ban általános iskola, 62-ben csak elemi, 4-ben csak óvoda, 101-ben semmi. Megye: 110 óvodás 100 helyi 3–5 évesre; a születések 2023–25-ben 19%-kal kevesebbek, mint 2017–19-ben.
+- Ellenőrzés: html-ellenőrző mindhárom lapon 4 méretben (csak a tesztkörnyezetben elérhetetlen csempék); Playwright: minden nézet, községlap Bögöz, Siménfalva, Csíkszereda, Korond: 0 JS-hiba, a lapok nem lógnak ki.
+- **Zsolt:** élesben nézze meg a betűs köröket a műholdképen; a „legmagasabb szint” a 2021-es listából jön.
