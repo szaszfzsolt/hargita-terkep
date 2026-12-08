@@ -1,8 +1,8 @@
-"""A két térképlap közös forrásból.
+"""A térképlapok közös forrásból.
 
 A térkép kódja és stílusa közös: web/lib/terkep.js és web/lib/terkep.css.
 A lapok HTML-váza (panel, források, gombok) a web/terkep.html-ben van; ebből a szkript
-elkészíti a web/nepesseg.html-t, és mindkét lapon beállítja a címet és a témagombokat.
+elkészíti a web/nepesseg.html-t és a web/oktatas.html-t, és mindkét lapon beállítja a címet és a témagombokat.
 
 Ha a terkep.html vázán változtatsz (új panel, új gomb, forrás), utána futtasd:
     python3 szkriptek/web/lapok.py
@@ -31,7 +31,7 @@ LAPOK = {
         "alcim": 'Műholdkép, domborzat, községek · <a href="index.html">← a többi térkép</a>',
         "temak": ["", "ho", "vag", "inv", "ut", "ved", "elo"],
         "tema": None,
-        "masik": '<p class="lapvalto">👥 Népesség, felekezetek, iskolák, óvodák: <a href="nepesseg.html" data-hash>a népességföldrajzi térképen →</a></p>',
+        "masik": '<p class="lapvalto">👥 Népesség, felekezetek, iskolák, óvodák: <a href="nepesseg.html" data-hash>a népességföldrajzi térképen →</a><br>🎓 Falvak iskolái, vizsgák, tanügyi községlap: <a href="oktatas.html" data-hash>az oktatási térképen →</a></p>',
     },
     "nepesseg.html": {
         "cim": "Hargita megye népességföldrajza",
@@ -39,7 +39,15 @@ LAPOK = {
         "alcim": 'Népesség, felekezetek, iskolák, óvodák · <a href="index.html">← a többi térkép</a>',
         "temak": ["", "nep", "isk"],
         "tema": "nep",
-        "masik": '<p class="lapvalto">⛰ Hó, erdő, hőkép, közlekedés, élővilág: <a href="terkep.html" data-hash>a természetföldrajzi térképen →</a></p>',
+        "masik": '<p class="lapvalto">⛰ Hó, erdő, hőkép, közlekedés, élővilág: <a href="terkep.html" data-hash>a természetföldrajzi térképen →</a><br>🎓 Falvak iskolái, óvodák, vizsgák, kétoldalas tanügyi községlap: <a href="oktatas.html" data-hash>az oktatási térképen →</a></p>',
+    },
+    "oktatas.html": {
+        "cim": "Hargita megye oktatási térképe",
+        "title": "Hargita megye – oktatási térkép",
+        "alcim": 'Óvodák, iskolák, diákok, érettségi, képességvizsga · <a href="index.html">← a többi térkép</a>',
+        "temak": ["", "isk", "nep"],
+        "tema": "isk",
+        "masik": '<p class="lapvalto">👥 Népesség, felekezetek, korfa: <a href="nepesseg.html" data-hash>a népességföldrajzi térképen →</a><br>⛰ Hó, erdő, hőkép, közlekedés: <a href="terkep.html" data-hash>a természetföldrajzi térképen →</a></p>',
     },
 }
 

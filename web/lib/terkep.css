@@ -409,5 +409,45 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
   #lap{box-shadow:none!important;margin:0!important;width:210mm;height:296mm}
   #lap2{box-shadow:none!important;margin:0!important;width:210mm;height:296mm;break-before:page;page-break-before:always}
 }
+/* Tanügyi diagramok és a falvak legmagasabb iskolája (v2.3) */
+.dg{width:100%;height:auto;display:block;overflow:visible;--dg-hatter:light-dark(#eef7f0,#1d2e24)}
+.dgjm{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;margin:2px 0 6px;color:var(--mut)}
+.dgjm i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:4px;vertical-align:2px}
+.dgkordoboz{display:flex;gap:10px;align-items:center;margin:4px 0}
+.dgkor{width:104px;height:104px;flex:none}
+.dgkorjm{display:grid;grid-template-columns:10px 1fr auto auto;gap:1px 6px;font-size:12.5px;align-items:center;flex:1;min-width:0}
+.dgkorjm i{width:10px;height:10px;border-radius:2px}
+.dgkorjm b,.dgkorjm small{text-align:right}.dgkorjm small{color:var(--mut)}
+.ikb{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:800;border:1.5px solid #fff;box-shadow:0 0 0 1px #0d182455;margin-right:5px;vertical-align:-4px;flex:none;line-height:1}
+.ikb.nincs{background:#fff;border:1.5px solid #5c6b7a;width:10px;height:10px;margin:0 9px 0 4px;vertical-align:-1px;box-shadow:none}
+.ikb.k{width:15px;height:15px;font-size:9.5px;vertical-align:-3px;margin-right:4px}.ikb.nincs.k{width:8px;height:8px;margin:0 7px 0 3px}
+.iskfjm{flex-direction:column;gap:5px}
+.iskfalu{font-size:12px}.iskfalu td,.iskfalu th{text-align:left!important;vertical-align:top}.iskfalu td.sz,.iskfalu th.sz{text-align:right!important}
+.iskfalu tr.nincs td{color:var(--mut)}.iskfalu td:first-child{white-space:nowrap}
+.iskdb{display:inline-block;font-size:11px;font-weight:700;padding:0 3px;border-radius:3px;background:light-dark(#dfe7ef,#2a3b4c);white-space:nowrap}
+.iskfl button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;padding:5px 0;font:inherit;cursor:pointer;min-height:32px}
+.iskfl button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.iskfl small{color:var(--mut)}
+.iskreszl summary{cursor:pointer;color:var(--acc);font-size:13px;margin:2px 0}
+/* a tanügyi községlap (oktatas.html) */
+#lap.okt .also{grid-template-columns:110mm 74mm}
+#lap.okt .also table{font-size:8pt}
+#lap.okt .also td,#lap.okt .also th{white-space:normal;padding:0.5mm 0.8mm;vertical-align:top}
+#lap.okt .iskfalu td:first-child{white-space:nowrap}
+#lap .ikb{width:3.8mm;height:3.8mm;font-size:6.5pt;border-width:0.6pt;margin-right:1mm;vertical-align:-0.9mm;box-shadow:0 0 0 0.3pt #0d1824}
+#lap .ikb.nincs{width:2.2mm;height:2.2mm;margin:0 1.8mm 0 0.8mm;vertical-align:-0.2mm;box-shadow:none;border-width:0.6pt}
+#lap .iskdb{font-size:6.8pt;padding:0 0.6mm;background:#e6edf4}
+#lap .dg,#lap2 .dg{--dg-hatter:#fff;color:#14202c}
+#lap .dgjm,#lap2 .dgjm{font-size:7pt;gap:0.3mm 3mm;margin:0.3mm 0 1mm;color:#4d6178}
+#lap .dgjm i,#lap2 .dgjm i{width:4mm;height:1.2mm;vertical-align:0.4mm}
+#lap svg.dgkor,#lap2 svg.dgkor{width:27mm!important;height:27mm!important}
+#lap .dgkorjm,#lap2 .dgkorjm{font-size:7.5pt;gap:0.2mm 1.5mm;grid-template-columns:2.6mm 1fr auto auto}
+#lap .dgkorjm i,#lap2 .dgkorjm i{width:2.6mm;height:2.6mm}
+#lap .dgkordoboz,#lap2 .dgkordoboz{gap:3mm}
+#lap2.okt .ket{margin-bottom:1.5mm}
+#lap2.okt td,#lap2.okt th{padding:0.25mm 0.8mm;font-size:7.6pt}
+#lap2.okt .szoveg{font-size:8pt}
+#lap2.okt .ket>div>h2{margin-top:0}
+#lap2 .ketbe{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 .lapvalto{font-size:14px;color:var(--mut);margin:-2px 0 10px}
 .lapvalto a{color:var(--acc)}

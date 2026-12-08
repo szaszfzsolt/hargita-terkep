@@ -90,7 +90,7 @@ setTimeout(rejt,800);
         <button data-tema="nep" aria-pressed="true">👥 Népesség</button>
         <button data-tema="isk" aria-pressed="false">🏫 Iskolahálózat</button>
       </div>
-      <p class="lapvalto">⛰ Hó, erdő, hőkép, közlekedés, élővilág: <a href="terkep.html" data-hash>a természetföldrajzi térképen →</a></p>
+      <p class="lapvalto">⛰ Hó, erdő, hőkép, közlekedés, élővilág: <a href="terkep.html" data-hash>a természetföldrajzi térképen →</a><br>🎓 Falvak iskolái, óvodák, vizsgák, kétoldalas tanügyi községlap: <a href="oktatas.html" data-hash>az oktatási térképen →</a></p>
       <div id="hoPanel" hidden>
         <div class="szeg" role="group" aria-label="Mit mutasson">
           <button data-hom="valt" aria-pressed="true">Változás</button>
@@ -160,10 +160,13 @@ setTimeout(rejt,800);
 
       <div id="iskPanel" hidden>
         <div class="nepmut" role="group" aria-label="Mit mutasson">
+          <button data-im="falu" aria-pressed="false">🏘 Falvak iskolái</button>
           <button data-im="halo" aria-pressed="true">🏫 Intézmények</button>
+          <button data-im="letsz" aria-pressed="false" id="iskLetszGomb" hidden>📈 Diáklétszám</button>
+          <button data-im="ovod" aria-pressed="false">🧒 Óvodák</button>
+          <button data-im="enk" aria-pressed="false">📊 Képességvizsga községenként</button>
           <button data-im="bac" aria-pressed="false">🏆 Rangsor: érettségi</button>
           <button data-im="en" aria-pressed="false">📝 Rangsor: képességvizsga</button>
-          <button data-im="letsz" aria-pressed="false" id="iskLetszGomb" hidden>📈 Diáklétszám</button>
         </div>
         <div class="iskszint" id="iskSzint" role="group" aria-label="Szintek"></div>
         <div class="iskvalaszt" id="iskValaszt"></div>
