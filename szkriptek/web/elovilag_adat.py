@@ -73,6 +73,28 @@ def nagybetu(s):
     return s[:1].upper() + s[1:] if s else s
 
 
+# A GBIF magyar köznapi neveinek javítása, pótlása (a leggyakoribb fajoknál átnézve, 2026-12-08).
+# A régi kódolású forrásokból û, õ érkezik ű, ő helyett: ezt minden névben javítjuk.
+NEV_JAVITAS = {
+    'Streptopelia decaocto': 'Balkáni gerle', 'Phaseolus vulgaris': 'Veteménybab',
+    'Erigeron canadensis': 'Kanadai betyárkóró', 'Bassia scoparia': 'Seprűparéj',
+    'Xanthium orientale': 'Keleti szerbtövis', 'Reynoutria bohemica': 'Cseh óriáskeserűfű',
+    'Lonicera xylosteum': 'Ükörkelonc', 'Lycium barbarum': 'Közönséges ördögcérna',
+    'Geranium pratense': 'Réti gólyaorr', 'Harmonia axyridis': 'Harlekinkatica',
+    'Ambrosia artemisiifolia': 'Ürömlevelű parlagfű', 'Decticus verrucivorus': 'Szemölcsevő szöcske',
+    'Digitalis grandiflora': 'Sárga gyűszűvirág', 'Carlina acaulis': 'Szártalan bábakalács',
+    'Zootoca vivipara': 'Elevenszülő gyík', 'Polyommatus icarus': 'Közönséges boglárka',
+    'Vaccinium myrtillus': 'Fekete áfonya', 'Chamaenerion angustifolium': 'Erdei deréce',
+    'Urtica dioica': 'Nagy csalán', 'Leucanthemum rotundifolium': 'Kereklevelű margitvirág',
+}
+
+
+def nev_javit(sci, hu):
+    if sci in NEV_JAVITAS:
+        return NEV_JAVITAS[sci]
+    return (hu or '').replace('û', 'ű').replace('õ', 'ő').replace('Û', 'Ű').replace('Õ', 'Ő')
+
+
 # ---------- közös ----------
 KOZSEGEK = [(f['properties']['nev_hu'], prep(shape(f['geometry'])), shape(f['geometry']))
             for f in json.load(open('web/adat/kozsegek.geojson', encoding='utf-8'))['features']]
@@ -155,7 +177,7 @@ def gbif():
     # fajok indexe gyakoriság szerint
     fajlista = sorted(faj_n, key=lambda s: -faj_n[s])
     idx = {s: i for i, s in enumerate(fajlista)}
-    fajok = [[s, nagybetu(hu.get(s, '')), faj_cs[s], faj_n[s], faj_ev.get(s, 0), faj_iucn.get(s, ''),
+    fajok = [[s, nagybetu(nev_javit(s, hu.get(s, ''))), faj_cs[s], faj_n[s], faj_ev.get(s, 0), faj_iucn.get(s, ''),
               1 if s in VEDETT_NEVEK else 0] for s in fajlista]
     feats, cfajok = [], []
     for ci, c in enumerate(sorted(cell_n)):

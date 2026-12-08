@@ -2062,7 +2062,18 @@ function vedSor(ll){
 var ELO=null, ELO_VED=null, eloAll={m:'megye', cs:''};
 var ELO_SKALA={megye:[1,'#fff3b0',5,'#c7e9a0',20,'#7fcf8f',60,'#36a98a',150,'#1d7a85',400,'#24466e'],
                bogoz:[1,'#fff3b0',3,'#c7e9a0',8,'#7fcf8f',20,'#36a98a',45,'#1d7a85',90,'#24466e']};
-var eloPopup=new maplibregl.Popup({closeButton:true,closeOnClick:false,maxWidth:'360px',offset:10});
+var eloPopup=new maplibregl.Popup({closeButton:true,closeOnClick:false,maxWidth:'360px',offset:10,focusAfterOpen:false});
+// ha a felugró ablak kilóg a térképről (alacsony telefonképernyő), a térkép annyit csúszik, hogy beférjen
+function popupBefer(pp){
+  requestAnimationFrame(function(){
+    var el=pp.getElement(); if (!el) return;
+    el.querySelectorAll('.vedp').forEach(function(v){ v.scrollTop=0; });
+    var r=el.getBoundingClientRect(), m=map.getContainer().getBoundingClientRect(), dx=0, dy=0;
+    if (r.top<m.top+6) dy=r.top-m.top-6; else if (r.bottom>m.bottom-6) dy=r.bottom-m.bottom+6;
+    if (r.left<m.left+6) dx=r.left-m.left-6; else if (r.right>m.right-6) dx=r.right-m.right+6;
+    if (dx||dy) map.panBy([dx,dy],{duration:300});
+  });
+}
 function eloBetolt(kesz){
   scriptBetolt('adat/elovilag.js','HARGITA_ELO',function(){
     ELO=window.HARGITA_ELO; ELO.CS={}; ELO.csoportok.forEach(function(c){ ELO.CS[c[0]]={e:c[1],n:c[2]}; });
@@ -2171,6 +2182,7 @@ function eloKattint(e){
   }
   var nev=kozsegItt(e.lngLat), gomb=nev&&nev!==allapot.kozseg?'<button class="pGomb" data-k="'+esc(nev)+'">→ '+esc(nev)+' kiválasztása</button>':'';
   eloPopup.setLngLat(e.lngLat).setHTML(h+'</div>'+gomb).addTo(map);
+  popupBefer(eloPopup);
   var b=eloPopup.getElement().querySelector('.pGomb'); if (b) b.addEventListener('click',function(){ eloPopup.remove(); valaszt(b.dataset.k); });
   return true;
 }

@@ -10,7 +10,7 @@
 - **Témák:** [[Temak attekintese|Témák áttekintése]] → [[T01 Felhomentes mozaik|T01]] alaptérkép · [[T02 Erdovaltozas|T02]] erdőváltozás · [[T03 Homersekleti inverzio|T03]] hőmérsékleti inverzió · [[T04 Hoboritottsag|T04]] fogyó hó · [[T07 Arviz|T07]] árvíz
 - **Útmutatók:** [[U01 Regisztraciok es telepites|U01 Telepítés]] · [[U02 Earth Engine szkript futtatasa|U02 EE-szkript]]
 
-## Jelenlegi állapot (2026-12-03)
+## Jelenlegi állapot (2026-12-08)
 
 - **Kész, közzétett Earth Engine-appok:** T01 alaptérkép (v3), T02 erdőváltozás (v2.5), T03 hőmérsékleti inverzió (v1, 2026-11-07) – linkek a [README](../README.md)-ben.
 - **Saját webes térkép (GitHub Pages, `web/terkep.html`): v2.0.** Témák: fogyó hó, erdőkivágás, hőkép/inverzió, földrajzi nevek és látnivalók, közlekedés, népesség, iskolahálózat, védett területek; 3D, mérés, metszet, nyomtatható községlap (v2). Részletek: [[Webes terkep|Webes térkép]].
@@ -20,8 +20,8 @@
 - **Projektmappa a gépen:** `C:\Users\Zsolt\hargita-terkep` (GitHub: szaszfzsolt/hargita-terkep). Munka előtt mindig: GitHub Desktop → Fetch origin → Pull origin.
 
 ### ▶ Innen folytatjuk
-1. **Fajmegfigyelések (GBIF, iNaturalist – Bögöz élővilága):** folyamatban, a letöltők GitHub Actions-ben futnak ([[Uj adatforrasok|Új adatforrások]]).
-2. Utána választani: [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] (népességcsúcs, hó × magasság stb.) vagy a többi új adatforrás.
+1. **Élővilág: kész** (2026-12-08), a GBIF-megfigyelések fent vannak a térképen. Hátra: IUCN-kategóriák pótlása (a Simple CSV nem hozza), a ritkább fajok magyar neveinek átnézése.
+2. Választani: [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] (népességcsúcs, hó × magasság stb.) vagy a többi új adatforrás.
 
 ### Nyitott apróságok
 - Balánbánya (1,4 km²) és Tusnádfürdő (1,9 km²) területe a forrásadatban gyanúsan kicsi – ellenőrizni.
@@ -238,4 +238,13 @@
 - Adatok GitHub Actionből (`Parajd adatok`, havonta is fut): 61 felhőmentes Sentinel-2 kivágat 2023–2026 (AWS Earth Search), OSM-vizek és -létesítmények, **INS TEMPO turizmus (TUR104E, TUR105H) – a TEMPO a GitHub-gépről elérhető**.
 - Ellenőrzés: saját Playwright-bejárás (minden fejezet táblán és telefonon), 0 JS-hiba; a csempehibák a munkakörnyezet hálózati tiltása miatt vannak.
 - **Hiányzik: EGMS talajmozgás** (EU Login kell). **Zsolt:** bejelentkezés az EGMS Explorerbe, vagy a letöltött csempe elküldése.
+
+## 2026-12-08 – Élővilág: a megyei GBIF-megfigyelések a térképen
+- A GBIF-letöltés még 2026-12-04-én lefutott (DOI: 10.15468/dl.czp23w), de a térképadat nem készült el belőle (`"gbif": null`, a „Mit véd?” fajsora üres volt). Most: `python3 szkriptek/web/elovilag_adat.py`.
+- Eredmény: **44 948 megfigyelés, 3977 faj, 168 adatkészlet**, 1283 db 2 × 2 km-es négyzet; 1029 pontatlan helyű (5 km-nél bizonytalanabb) rekord kimaradt. Csoportok: madarak 19 443, növények 12 452, rovarok 9360 megfigyelés. Fajgazdagabb községek: Gyergyószentmiklós 921, Gyergyóújfalu 782, Zetelaka 696, Bögöz 665 faj. A 25 fajlistás védett területnél a „Mit véd?” ablak megmutatja, mely védett fajokat figyelték meg a területen (pl. békászó sas, haris, sárgahasú unka).
+- Magyar fajnevek: 2212/3977 fajnak van (GBIF). Javítva a feldolgozóban (`NEV_JAVITAS`): kódolási hibák (û, õ → ű, ő), „Bálkani gerle” → Balkáni gerle, és 19 gyakori, név nélküli faj (nagy csalán, fekete áfonya, ürömlevelű parlagfű, harlekinkatica…).
+- **IUCN-kategória nincs:** a GBIF Simple CSV-je ezt a mezőt üresen adja. Pótlás később: a `gbif_nevek.py` mellé fajonkénti `/species/{key}/iucnRedListCategory` lekérés (GitHub Actionsben).
+- Telefonon a négyzet felugró ablaka kilógott a képernyő tetején: új `popupBefer()` (a térkép annyit csúszik, hogy beférjen), és az ablak a lista elejével nyílik (`focusAfterOpen:false`).
+- Ellenőrzés: html-ellenőrző 4 méretben 0 JS-hiba (csak a tesztkörnyezetben elérhetetlen csempék); célzott Playwright-próba táblán és telefonon (téma, csoportszűrő, négyzet-popup, községkártya, Védett területek): 0 hiba.
+- Érdekesség: a legfajgazdagabb négyzet (523 faj) a megye nyugati szélén nagyrészt 1914–1938-as múzeumi csigagyűjtésekből (Alopia-fajok) áll: jó példa arra, hogy a térkép a gyűjtők munkáját is mutatja, nem csak az élővilágot.
 

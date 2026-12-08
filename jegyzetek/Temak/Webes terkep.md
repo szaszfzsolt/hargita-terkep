@@ -135,6 +135,7 @@ A projekt saját térképe: https://szaszfzsolt.github.io/hargita-terkep/terkep.
 - **Tanulság (2026-12-03):** a GBIF keresési API-ja tömeges letöltésre nem jó: 73 215 rekordnál 4 próbálkozás akadt el (párhuzamos kérésekre HTTP 429, egy szálon a mély lapozás óránként kb. 36 000 rekord). A GBIF maga is a letöltő szolgáltatást kéri tömeges letöltéshez; ehhez ingyenes fiók kell.
 - **Zsolt teendője (egyszer, kb. 5 perc):** 1) gbif.org → jobbra fent Login → Register: ingyenes fiók. 2) GitHub → a hargita-terkep repó → Settings → Secrets and variables → Actions → New repository secret, háromszor: `GBIF_USER` (a GBIF-felhasználónév), `GBIF_PWD` (a jelszó), `GBIF_EMAIL` (az e-mail-cím). 3) Actions → „GBIF letöltés” → Run workflow (vagy szólj Claude-nak, ő elindítja). A jelszó így senkihez nem kerül, a repóban sem látszik.
 - **Idézés:** „GBIF.org (dátum) GBIF Occurrence Download https://doi.org/…” (a letöltés DOI-ja a `gbif_meta.json`-ban) + a felhasznált adatkészletek listája (`gbif_adatkeszletek.csv`).
+- **2026-12-08: a megyei GBIF-réteg élesítve:** 44 948 megfigyelés, 3977 faj, 1283 négyzet (DOI 10.15468/dl.czp23w). Magyar fajnév-javítások: `NEV_JAVITAS` az `elovilag_adat.py`-ban. IUCN-kategória még nincs (a Simple CSV nem tartalmazza). Részletek: [[00 Projektnaplo|Projektnapló]].
 - **Zsolt nézze át:** megfelel-e így a diákok adatainak kezelése (250 m-es négyzetek, név nélkül); az iskolai projektleírás első mondata jelenik meg a panelen.
 
 ## Következő lépések (javaslat)
