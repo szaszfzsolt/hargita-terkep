@@ -431,6 +431,8 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
 .dgsav{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:2px 6px;align-items:center;font-size:12px;margin:3px 0}
 .dgsav span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dgsav i{display:block;height:9px;border-radius:2px;background:#339af0}
 #lap2 .dgsav{font-size:7.6pt;gap:0.4mm 2mm;margin:0.5mm 0 1mm}#lap2 .dgsav i{height:2.4mm}
+.evftab td,.evftab th{text-align:center!important;padding:1px 2px}.evftab td.evf0{background:#e8590c;color:#fff;font-weight:700;border-radius:3px}.evftab td.evfsz{box-shadow:inset 0 -3px 0 #fcc419}
+.evfdb{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 10px;font-size:12.5px;margin:6px 0 2px}.evfdb span{display:flex;justify-content:space-between}
 .iskreszl summary{cursor:pointer;color:var(--acc);font-size:13px;margin:2px 0}
 /* a tanügyi községlap (oktatas.html) */
 #lap.okt .also{grid-template-columns:110mm 74mm}

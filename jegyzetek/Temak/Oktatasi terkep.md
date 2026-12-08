@@ -23,7 +23,12 @@ Indult: 2026-12-08. A népességföldrajzi térkép Iskolahálózat-témájának
 - **2026/27-es hálózat:** intézményszintű nyílt lista nincs. A tanfelügyelőség (portal.eduhr.ro) csak az önálló intézményeket sorolja fel (130), a tagintézményeket nem; a prefektúra szerint a hálózat 436 egység és más típusú egység (2026. 09. 01.). A SIIIR 2026/27-es adata a data.gov.ro-n 2027 elején várható; addig a 2025/26-os a legfrissebb.
 - 21 egység nem szerepelt a 2025/26-os SIIIR-ben a régi kódján. Vágás iskolája új SIIIR-kódot kapott (1962106945, 2025/26: 12 felső tagozatos): a feldolgozó most név szerint összefűzi a régi és az új kód adatait. A többi 20 (pl. Városfalva, Barackospatak elemi iskolája, több tagóvoda) valószínűleg az anyaiskolánál szerepel; Zsolt jelzése: attól, hogy nincs nyolcadik osztálya vagy külön létszáma, az iskola nem szűnt meg.
 
-## Amit Zsolt nézzen át
+## Hiányzó évfolyamok (2026-12-08 éjjel, Zsolt kérése)
+- Új nézet: **🕳 Hiányzó évfolyamok**. Csak azok a települések, ahol 2025/26-ban valamelyik évfolyamban nincs diák (felső tagozatos iskolánál előkészítő–VIII., elemi iskolánál előkészítő–IV.); a kör fölött a hiányzó évfolyamok, kattintásra osztályonkénti létszám, az összevont (szimultán) osztályok sárgával. A községkártyán településenként ugyanez a táblázat.
+- Adat: data.gov.ro „elevi-inmatriculati-2025” (SIIIR), osztályonként („Tip formatiune studiu”), Hargita, csak tömegoktatás: műhely `adatok/iskolak/hargita/datagov/elevi_hargita_osztalyonkent_2025.json` (Zsolt Chrome-jából). Feldolgozás: `iskolak_adat.py` → `evf`, `szim` mező.
+- Első számok: 149 iskolás településből 48-ban hiányzik legalább egy évfolyam; leggyakrabban a IV. (28 településen), a III. (19) és a II. (16). Vágáson 2025/26-ban csak V. osztály van (12 diák), Dobóban csak I. (14), Bétán csak III. (15).
+- A régebbi évek XLSX-fájljai más oszlopnevekkel vannak; idősorhoz külön kell feldolgozni.
+
 - A „legmagasabb szint” a 2021-es egységlistán alapul (a 2025-ös összevonások nélkül). Ahol egy tagintézmény létszáma már az anyaiskolánál szerepel (pl. Vágás 2023 óta), a táblázatban „–” áll.
 - Az óvodába járók aránya lakcím szerinti gyerekszámmal számol: a külföldön élő, de itt bejelentett gyerekek lefelé húzzák.
 

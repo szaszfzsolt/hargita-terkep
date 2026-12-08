@@ -475,6 +475,27 @@ def siiir_letszam():
 
 NYELV = {}  # egység -> {év: tannyelvek} (SIIIR)
 SIIIR_NEV = {}  # normalizált hivatalos név -> SIIIR-kódok
+ALIAS = {}  # régi SIIIR-kód -> új kód
+EVF = ["Clasa pregătitoare", "Clasa I", "Clasa a II-a", "Clasa a III-a", "Clasa a IV-a", "Clasa a V-a", "Clasa a VI-a", "Clasa a VII-a", "Clasa a VIII-a"]
+
+
+def evfolyamok():
+    """SIIIR 2025/26, osztályonként (data.gov.ro elevi-inmatriculati-2025, a hargitai sorok; Zsolt Chrome-jából):
+    egység -> {"e": [előkészítő, I, …, VIII. osztály tanulói], "s": [összevont (simultán) osztályban tanuló évfolyamok]}.
+    Csak a tömegoktatás (Masă), a speciális osztályok nélkül."""
+    fn = os.path.join(BE, "datagov", "elevi_hargita_osztalyonkent_2025.json")
+    if not os.path.exists(fn):
+        return {}
+    ki = {}
+    for r in json.load(open(fn, encoding="utf-8"))["sorok"]:
+        if r[7] not in EVF or r[8] != "Masă":
+            continue
+        x = ki.setdefault(r[2], {"e": [0] * 9, "s": set()})
+        i = EVF.index(r[7])
+        x["e"][i] += int(r[14] or 0)
+        if r[11] == "Simultan" or r[12]:
+            x["s"].add(i)
+    return ki
 
 
 def nev_kulcs(s):
@@ -549,7 +570,9 @@ def epit():
                 sl_egys[c] = {**regi, **sl_egys[uj]}
                 NYELV.setdefault(c, {}).update(NYELV.get(uj, {}))
                 print("kódváltás:", e["ro"], c, "->", uj)
+                ALIAS[c] = uj
                 break
+    evf = evfolyamok()
     hv = hivatalos_vizsgak()
     kod2id = {}
     feats = []
@@ -588,6 +611,11 @@ def epit():
                 p["ny"] = ("h" if any("maghiar" in x for x in ny) else "") + ("r" if any("român" in x for x in ny) else "") + ("n" if any("german" in x for x in ny) else "")
         if e["statut"] == "PJ" and e["cod"] in sl_pj:
             p["lpj"] = [[ev, v] for ev, v in sorted(sl_pj[e["cod"]].items())]
+        ev_ = evf.get(ALIAS.get(e["cod"], e["cod"]))
+        if ev_ and any(ev_["e"]):
+            p["evf"] = ev_["e"]
+            if ev_["s"]:
+                p["szim"] = sorted(ev_["s"])
         if str(e["cod"]) in hv:
             h_ = hv[str(e["cod"])]
             if "bac" in h_:

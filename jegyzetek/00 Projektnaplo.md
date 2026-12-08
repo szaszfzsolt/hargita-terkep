@@ -277,3 +277,7 @@
 - A falvak legmagasabb szintje a 2025/26-os SIIIR tényleges osztályai szerint; tannyelv az intézményeknél.
 - 2026/27-es intézményszintű hálózat nyíltan nem érhető el (csak az önálló intézmények listája a tanfelügyelőségen); a SIIIR 2026/27 2027 elején várható.
 - Ellenőrzés: html-ellenőrző kattintós bejárással (oktatas, nepesseg), Playwright: felvételi nézet megyei és községi, községlap Bögöz, Csíkszereda: 0 JS-hiba.
+
+## 2026-12-08 éjjel – Hiányzó évfolyamok (v2.5)
+- Új nézet az Iskolahálózat témában: **🕳 Hiányzó évfolyamok** (Zsolt ötlete): SIIIR 2025/26 osztályonként; 48 településen hiányzik legalább egy évfolyam. Részletek: [[Oktatasi terkep]].
+- Javítva: Vágás iskolája új SIIIR-kódot kapott; a feldolgozó név szerint összefűzi a régi és az új kódot. A községi listák kattintása (óvodák, vizsgák, felvételi) hibát dobott: javítva.
