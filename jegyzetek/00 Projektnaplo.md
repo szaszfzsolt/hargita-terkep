@@ -20,7 +20,7 @@
 - **Projektmappa a gépen:** `C:\Users\Zsolt\hargita-terkep` (GitHub: szaszfzsolt/hargita-terkep). Munka előtt mindig: GitHub Desktop → Fetch origin → Pull origin.
 
 ### ▶ Innen folytatjuk
-1. **Élővilág: kész** (2026-12-08), a GBIF-megfigyelések fent vannak a térképen. Hátra: IUCN-kategóriák pótlása (a Simple CSV nem hozza), a ritkább fajok magyar neveinek átnézése.
+1. **Élővilág: kész** (2026-12-08). IUCN-kategóriák: a „GBIF IUCN-kategóriák” Action tölti le és gyártja újra a térképadatot – **ellenőrizni, hogy lefutott-e** (Actions fül; ha időkorláttal megállt, Run workflow → folytatja). Hátra: a még név nélküli ritkább fajok (főleg tegzesek, bagolylepkék, Alopia-csigák) magyar neve.
 2. Választani: [[Otletek a meglevo adatokbol|Ötletek a meglévő adatokból]] (népességcsúcs, hó × magasság stb.) vagy a többi új adatforrás.
 
 ### Nyitott apróságok
@@ -247,4 +247,10 @@
 - Telefonon a négyzet felugró ablaka kilógott a képernyő tetején: új `popupBefer()` (a térkép annyit csúszik, hogy beférjen), és az ablak a lista elejével nyílik (`focusAfterOpen:false`).
 - Ellenőrzés: html-ellenőrző 4 méretben 0 JS-hiba (csak a tesztkörnyezetben elérhetetlen csempék); célzott Playwright-próba táblán és telefonon (téma, csoportszűrő, négyzet-popup, községkártya, Védett területek): 0 hiba.
 - Érdekesség: a legfajgazdagabb négyzet (523 faj) a megye nyugati szélén nagyrészt 1914–1938-as múzeumi csigagyűjtésekből (Alopia-fajok) áll: jó példa arra, hogy a térkép a gyűjtők munkáját is mutatja, nem csak az élővilágot.
+
+## 2026-12-08 este – IUCN-kategóriák és magyar fajnevek
+- Új: `szkriptek/gbif/gbif_iucn.py` + `.github/workflows/gbif_iucn.yml` – fajonként lekéri a GBIF-től a **világszintű** IUCN-kategóriát (`/species/{key}/iucnRedListCategory`) → `adatok/kesz/elovilag/gbif_iucn.csv`, majd újragyártja a `web/adat/elovilag.js`-t. Lefut, ha a szkript változik, vagy kézzel; időkorláttal, újraindítva folytatja. (A munkakörnyezetből a GBIF API nem érhető el, ezért Action.)
+- `elovilag_adat.py` beolvassa a `gbif_iucn.csv`-t (LC, NE, DD nem jelenik meg). A térképen a piros IUCN-címke fölé víve kiírja magyarul: kritikusan veszélyeztetett / veszélyeztetett / sérülékeny / mérsékelten fenyegetett.
+- Magyar fajnevek: `NEV_POTLAS` – 128 gyakoribb vagy Natura-védett faj kapott kézzel nevet (pl. közönséges lucfenyő, Boldogasszony papucsa, éti csiga, tompa folyamkagyló, nagyfülű denevér, ízletes vargánya). Most **2358/3977** fajnak van magyar neve. Csak biztos neveket vettem fel; név nélkül maradt pl. *Saxifraga hirculus*, *Campanula serrata*, *Carabus hampei*, *Leptidea morsei*, *Sabanejewia balcanica* – ezeket Zsolt nézze meg.
+- A romániai (nemzeti) vörös lista nincs benne; ha kell, külön forrás kell hozzá.
 

@@ -1,0 +1,36 @@
+# IUCN vöröslistás kategóriák a GBIF-fajokhoz → adatok/kesz/elovilag/gbif_iucn.csv, és újragyártja a web/adat/elovilag.js-t
+# Lefut, ha a szkript változik, vagy kézzel (Actions → „GBIF IUCN-kategóriák” → Run workflow);
+# időkorláttal fut, újraindítva folytatja. Fiók nem kell.
+name: GBIF IUCN-kategóriák
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['szkriptek/gbif/gbif_iucn.py', '.github/workflows/gbif_iucn.yml']
+permissions:
+  contents: write
+concurrency:
+  group: gbif-iucn
+  cancel-in-progress: false
+jobs:
+  iucn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests shapely
+      - run: python3 -u szkriptek/gbif/gbif_iucn.py 45
+      - name: Térképadat újragyártása (web/adat/elovilag.js)
+        if: always()
+        run: python3 szkriptek/web/elovilag_adat.py
+      - name: Eredmény feltöltése a repóba
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add adatok/kesz/elovilag web/adat/elovilag.js web/adat/elovilag_ved.js
+          git commit -m "GBIF IUCN-kategóriák frissítve ($(date +%F))" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done

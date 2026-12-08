@@ -2132,6 +2132,7 @@ function eloCsSav(cs){
   var mx=p.length?p[0][1]:1;
   return '<div class="elosav">'+eloSav(p.map(function(x){ return [ELO.CS[x[0]].e+' '+esc(ELO.CS[x[0]].n),x[1]]; }),mx)+'</div>';
 }
+var IUCN_HU={CR:'kritikusan veszélyeztetett',EN:'veszélyeztetett',VU:'sérülékeny',NT:'mérsékelten fenyegetett',EW:'vadon kihalt',EX:'kihalt'};
 function eloFajNev(x){ return x[1]?'<b>'+esc(x[1])+'</b> <i>'+esc(x[0])+'</i>':'<i>'+esc(x[0])+'</i>'; }
 function eloMegyePanel(F){
   var M=F.meta, lista=F.fajok.filter(function(x){ return !eloAll.cs||x[2]===eloAll.cs; });
@@ -2175,7 +2176,7 @@ function eloKattint(e){
     if (l.length>9) h+='<details><summary>Mind a '+l.length+'</summary><p>'+l.map(function(x){ var t=faj[x[0]]; return esc(t[1]||t[0]); }).join(', ')+'</p></details>';
   } else {
     h+='<ol class="elolista">'+l.slice(0,15).map(function(x){ var t=faj[x[0]];
-      return '<li>'+ELO.CS[t[2]].e+' '+eloFajNev(t)+(t[6]?' <span class="elovt" title="Szerepel a Natura 2000-területek védett fajai között">védett</span>':'')+(t[5]?' <span class="elovt piros" title="IUCN vörös lista">'+esc(t[5])+'</span>':'')+' <small>'+x[1]+'×, utoljára '+(t[4]||'?')+'</small></li>'; }).join('')+'</ol>';
+      return '<li>'+ELO.CS[t[2]].e+' '+eloFajNev(t)+(t[6]?' <span class="elovt" title="Szerepel a Natura 2000-területek védett fajai között">védett</span>':'')+(t[5]?' <span class="elovt piros" title="IUCN világszintű vörös lista: '+(IUCN_HU[t[5]]||t[5])+'">'+esc(t[5])+'</span>':'')+' <small>'+x[1]+'×, utoljára '+(t[4]||'?')+'</small></li>'; }).join('')+'</ol>';
     if (l.length>15) h+='<details><summary>Mind a '+l.length+' faj</summary><p>'+l.slice(15).map(function(x){ var t=faj[x[0]]; return esc(t[1]||t[0]); }).join(', ')+'</p></details>';
     var c=cell.geometry.coordinates[0], wkt='POLYGON(('+c.map(function(p){ return p[0]+' '+p[1]; }).join(',')+'))';
     h+='<div class="m" style="margin-top:4px"><a href="https://www.gbif.org/occurrence/search?geometry='+encodeURIComponent(wkt)+'" target="_blank" rel="noopener">A megfigyelések a GBIF-en ↗</a></div>';

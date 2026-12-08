@@ -1,7 +1,7 @@
 """Élővilág téma a webes térképhez: GBIF-megfigyelések (megye) és az iNaturalist-projekt (Bögöz).
 
 Bemenet (adatok/kesz/elovilag/, a GitHub Actions tölti le, lásd szkriptek/gbif/):
-  gbif_hargita.csv.gz, gbif_fajnevek_hu.csv, gbif_adatkeszletek.csv, gbif_meta.json
+  gbif_hargita.csv.gz, gbif_fajnevek_hu.csv, gbif_iucn.csv, gbif_adatkeszletek.csv, gbif_meta.json
   inat_bogoz-kozseg-elovilaga.json
   + web/adat/vedett.js (a Natura 2000-területek és fajlistáik), web/adat/kozsegek.geojson
 Kimenet:
@@ -88,6 +88,139 @@ NEV_JAVITAS = {
     'Urtica dioica': 'Nagy csalán', 'Leucanthemum rotundifolium': 'Kereklevelű margitvirág',
 }
 
+# A GBIF-ből magyar név nélkül jött, gyakoribb vagy védett fajok (2026-12-08, kézi pótlás; csak biztos nevek)
+NEV_POTLAS = {
+    'Picea abies': 'Közönséges lucfenyő',
+    'Pinus sylvestris': 'Erdei fenyő',
+    'Pinus mugo': 'Törpefenyő',
+    'Juniperus communis': 'Közönséges boróka',
+    'Sambucus nigra': 'Fekete bodza',
+    'Plantago major': 'Nagy útifű',
+    'Lamium album': 'Fehér árvacsalán',
+    'Lamium galeobdolon': 'Sárga árvacsalán',
+    'Petasites albus': 'Fehér acsalapu',
+    'Filipendula vulgaris': 'Koloncos legyezőfű',
+    'Melampyrum sylvaticum': 'Erdei csormolya',
+    'Geranium phaeum': 'Fodros gólyaorr',
+    'Silene flos-cuculi': 'Kakukkszegfű',
+    'Bistorta officinalis': 'Kígyógyökerű keserűfű',
+    'Coronilla varia': 'Tarka koronafürt',
+    'Sorbus aucuparia': 'Madárberkenye',
+    'Epipactis atrorubens': 'Vörösbarna nőszőfű',
+    'Prunus padus': 'Zselnicemeggy',
+    'Lysimachia vulgaris': 'Közönséges lizinka',
+    'Astrantia major': 'Nagy völgycsillag',
+    'Viscaria vulgaris': 'Enyves szegfű',
+    'Scabiosa ochroleuca': 'Vajszínű ördögszem',
+    'Stellaria graminea': 'Pázsitos csillaghúr',
+    'Hypopitys monotropa': 'Fenyőspárga',
+    'Linaria vulgaris': 'Közönséges gyújtoványfű',
+    'Gentiana utriculosa': 'Hólyagos tárnics',
+    'Trifolium alpestre': 'Bérci here',
+    'Viburnum lantana': 'Ostorménfa',
+    'Mentha longifolia': 'Lómenta',
+    'Euphorbia amygdaloides': 'Erdei kutyatej',
+    'Neottia ovata': 'Tojásdad békakonty',
+    'Silene latifolia': 'Fehér mécsvirág',
+    'Aconitum lycoctonum': 'Farkasölő sisakvirág',
+    'Artemisia vulgaris': 'Fekete üröm',
+    'Trifolium montanum': 'Hegyi here',
+    'Viola tricolor': 'Vadárvácska',
+    'Epipactis palustris': 'Mocsári nőszőfű',
+    'Datura stramonium': 'Csattanó maszlag',
+    'Primula elatior': 'Sudár kankalin',
+    'Prunella grandiflora': 'Nagyvirágú gyíkfű',
+    'Prunus spinosa': 'Kökény',
+    'Cirsium rivulare': 'Csermelyaszat',
+    'Verbascum nigrum': 'Fekete ökörfarkkóró',
+    'Potentilla erecta': 'Vérontó pimpó',
+    'Aquilegia vulgaris': 'Közönséges harangláb',
+    'Cornus sanguinea': 'Veresgyűrű som',
+    'Rubus idaeus': 'Málna',
+    'Hepatica nobilis': 'Nemes májvirág',
+    'Polygala major': 'Nagy pacsirtafű',
+    'Vicia sylvatica': 'Erdei bükköny',
+    'Ribes alpinum': 'Havasi ribiszke',
+    'Dactylorhiza majalis': 'Széleslevelű ujjaskosbor',
+    'Epilobium hirsutum': 'Borzas füzike',
+    'Pteridium aquilinum': 'Saspáfrány',
+    'Myosotis scorpioides': 'Mocsári nefelejcs',
+    'Myosotis sylvatica': 'Erdei nefelejcs',
+    'Polygonum aviculare': 'Madárkeserűfű',
+    'Cirsium vulgare': 'Lándzsás aszat',
+    'Galium boreale': 'Északi galaj',
+    'Daphne cneorum': 'Henye boroszlán',
+    'Lycopus europaeus': 'Vízi peszérce',
+    'Impatiens noli-tangere': 'Erdei nebáncsvirág',
+    'Tragopogon orientalis': 'Keleti bakszakáll',
+    'Orchis militaris': 'Vitézkosbor',
+    'Viola odorata': 'Illatos ibolya',
+    'Viola hirta': 'Borzas ibolya',
+    'Hypericum maculatum': 'Pettyes orbáncfű',
+    'Calamagrostis epigejos': 'Siskanádtippan',
+    'Arctium lappa': 'Közönséges bojtorján',
+    'Rumex obtusifolius': 'Réti lórom',
+    'Artemisia absinthium': 'Fehér üröm',
+    'Scirpus sylvaticus': 'Erdei káka',
+    'Gymnocarpium dryopteris': 'Közönséges tölgyespáfrány',
+    'Asplenium viride': 'Zöld fodorka',
+    'Asplenium trichomanes': 'Aranyos fodorka',
+    'Saxifraga paniculata': 'Fürtös kőtörőfű',
+    'Homogyne alpina': 'Havasi papsapka',
+    'Humulus lupulus': 'Komló',
+    'Pilosella officinarum': 'Ezüstös hölgymál',
+    'Quercus robur': 'Kocsányos tölgy',
+    'Barbarea vulgaris': 'Közönséges borbálafű',
+    'Hedera helix': 'Közönséges borostyán',
+    'Anemone sylvestris': 'Erdei szellőrózsa',
+    'Gentiana pneumonanthe': 'Kornistárnics',
+    'Agrimonia eupatoria': 'Közönséges párlófű',
+    'Carduus acanthoides': 'Útszéli bogáncs',
+    'Huperzia selago': 'Részeg korpafű',
+    'Dipsacus fullonum': 'Erdei mácsonya',
+    'Orobanche lutea': 'Sárga vajvirág',
+    'Centaurea scabiosa': 'Vastövű imola',
+    'Urtica urens': 'Apró csalán',
+    'Tilia cordata': 'Kislevelű hárs',
+    'Solanum lycopersicum': 'Paradicsom',
+    'Chaerophyllum hirsutum': 'Szőrös baraboly',
+    'Cypripedium calceolus': 'Boldogasszony papucsa',
+    'Amanita rubescens': 'Piruló galóca',
+    'Amanita pantherina': 'Párducgalóca',
+    'Boletus edulis': 'Ízletes vargánya',
+    'Helix pomatia': 'Éti csiga',
+    'Unio crassus': 'Tompa folyamkagyló',
+    'Gryllus campestris': 'Mezei tücsök',
+    'Macroglossum stellatarum': 'Kacsafarkú szender',
+    'Coenonympha pamphilus': 'Kis ökörszemlepke',
+    'Lycaena phlaeas': 'Közönséges tűzlepke',
+    'Maculinea arion': 'Nagyfoltú hangyaboglárka',
+    'Maculinea alcon': 'Szürkés hangyaboglárka',
+    'Arctia caja': 'Közönséges medvelepke',
+    'Iphiclides podalirius': 'Kardoslepke',
+    'Ochlodes venata': 'Erdei busalepke',
+    'Deilephila elpenor': 'Szőlőszender',
+    'Phalera bucephala': 'Holdfoltos púposszövő',
+    'Ladoga camilla': 'Kis lonclepke',
+    'Melitaea athalia': 'Közönséges tarkalepke',
+    'Mellicta athalia': 'Közönséges tarkalepke',
+    'Lysandra coridon': 'Ezüstös boglárka',
+    'Lysandra bellargus': 'Csillogó boglárka',
+    'Cyaniris semiargus': 'Mezei boglárka',
+    'Erebia medusa': 'Tavaszi szerecsenlepke',
+    'Clossiana dia': 'Kis gyöngyházlepke',
+    'Fabriciana adippe': 'Ibolyás gyöngyházlepke',
+    'Platycnemis pennipes': 'Széleslábú szitakötő',
+    'Culex pipiens': 'Dalos szúnyog',
+    'Carabus coriaceus': 'Bőrfutrinka',
+    'Calliptamus italicus': 'Olasz sáska',
+    'Agrotis segetum': 'Vetési bagolylepke',
+    'Phylloscopus sibillatrix': 'Sisegő füzike',
+    'Lacerta viridis': 'Zöld gyík',
+    'Myotis bechsteinii': 'Nagyfülű denevér',
+}
+NEV_JAVITAS = {**NEV_POTLAS, **NEV_JAVITAS}
+
 
 def nev_javit(sci, hu):
     if sci in NEV_JAVITAS:
@@ -134,6 +267,11 @@ def gbif():
     if os.path.exists(os.path.join(E, 'gbif_fajnevek_hu.csv')):
         for r in csv.DictReader(open(os.path.join(E, 'gbif_fajnevek_hu.csv'), encoding='utf-8')):
             hu[r['species']] = r['hu']
+    iucn = {}   # globális IUCN-kategória fajonként (szkriptek/gbif/gbif_iucn.py)
+    if os.path.exists(os.path.join(E, 'gbif_iucn.csv')):
+        for r in csv.DictReader(open(os.path.join(E, 'gbif_iucn.csv'), encoding='utf-8')):
+            if r['iucn'] not in ('', 'LC', 'NE', 'DD', 'NA'):
+                iucn[r['species']] = r['iucn']
     meta = json.load(open(os.path.join(E, 'gbif_meta.json'), encoding='utf-8'))
     adatk = list(csv.DictReader(open(os.path.join(E, 'gbif_adatkeszletek.csv'), encoding='utf-8')))
 
@@ -164,7 +302,9 @@ def gbif():
         if sp:
             faj_n[sp] += 1
             faj_cs[sp] = cs
-            if r['iucnRedListCategory'] not in ('', 'LC', 'NE', 'DD', 'NA'):
+            if sp in iucn:
+                faj_iucn[sp] = iucn[sp]
+            elif r['iucnRedListCategory'] not in ('', 'LC', 'NE', 'DD', 'NA'):
                 faj_iucn[sp] = r['iucnRedListCategory']
             if ev:
                 faj_ev[sp] = max(faj_ev.get(sp, 0), ev)
