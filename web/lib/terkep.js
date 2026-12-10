@@ -1872,7 +1872,7 @@ function nepKattint(box){ return false; }
 document.querySelectorAll('[data-nm]').forEach(function(b){ b.addEventListener('click',function(){ nepJatszik(false); nepAll.m=b.dataset.nm; utPopup.remove(); nepFrissit(); }); });
 
 // ===== Iskolahálózat téma =====
-var ISK=null, iskAll={lsz:'Összesen',l0:2005,m:(LAP.lap==='oktatas.html'?'falu':'halo'),szint:{bol:1,ovo:1,ele:1,alt:1,lic:1,post:1,spec:1,fel:1},ev:null,sor:'atl',ov:'ar',ek:'3',em:'atl',jo:'el',jev:null,bsz:'fe',tm:'arany',tsz:'ia',tev:null};
+var ISK=null, iskAll={lsz:'Összesen',l0:2005,m:(LAP.lap==='oktatas.html'?'falu':'halo'),szint:{bol:1,ovo:1,ele:1,alt:1,lic:1,post:1,spec:1,fel:1},ev:null,sor:'atl',ov:'ar',ek:'3',em:'atl',jo:'el',jev:null,bsz:'fe',tm:'arany',tsz:'ia',tev:null,gm:'falu',gsz:'fe',gb:null};
 var ISK_SZINT=[
   ['bol','Bölcsőde','#f783ac','creșă, 0–3 év; halvány pont = új, még nem működő vagy épülő bölcsőde'],
   ['ovo','Óvoda','#ffa94d','grădiniță, 3–6 év'],
@@ -1886,7 +1886,7 @@ var ISK_SZINT=[
 var ISK_SZIN={}, ISK_NEV={}; ISK_SZINT.forEach(function(x){ ISK_SZIN[x[0]]=x[2]; ISK_NEV[x[0]]=x[1]; });
 var ISK_HELY=['közelítő hely (a település pontja mellett)','pontos hely','valószínű hely (a település egyetlen ilyen épülete az OpenStreetMapen)','kézzel megadott hely (helyismeret alapján)'];
 function iskBetolt(kesz){ scriptBetolt('adat/iskolak.js','HARGITA_ISK',function(){ ISK=window.HARGITA_ISK; iskElokeszit();
-  var tovabb=function(){ ISK.felv=window.HARGITA_FELV||null; var vege=function(){ ISK.jovo=window.HARGITA_JOVO||null; if (!ISK.jovo) { ['jovo','vesz'].forEach(function(m){ var g=document.querySelector('[data-im="'+m+'"]'); if (g) g.hidden=true; }); } var vege2=function(){ ISK.helyi=window.HARGITA_HELYI||null; var vege3=function(){ ISK.bejar=window.HARGITA_BEJAR||null; if (!ISK.bejar) { var g=document.querySelector('[data-im="bejar"]'); if (g) g.hidden=true; } var vege4=function(){ ISK.tny=window.HARGITA_TNY||null; if (!ISK.tny) { var g2=document.querySelector('[data-im="tny"]'); if (g2) g2.hidden=true; } kesz(); }; scriptBetolt('adat/tannyelv.js','HARGITA_TNY',vege4,vege4); }; scriptBetolt('adat/bejaras.js','HARGITA_BEJAR',vege3,vege3); }; scriptBetolt('adat/helyi_siiir.js','HARGITA_HELYI',vege2,vege2); }; scriptBetolt('adat/jovo.js','HARGITA_JOVO',vege,vege); }; scriptBetolt('adat/felveteli.js','HARGITA_FELV',tovabb,tovabb); }); }
+  var tovabb=function(){ ISK.felv=window.HARGITA_FELV||null; var vege=function(){ ISK.jovo=window.HARGITA_JOVO||null; if (!ISK.jovo) { ['jovo','vesz'].forEach(function(m){ var g=document.querySelector('[data-im="'+m+'"]'); if (g) g.hidden=true; }); } var vege2=function(){ ISK.helyi=window.HARGITA_HELYI||null; var vege3=function(){ ISK.bejar=window.HARGITA_BEJAR||null; if (!ISK.bejar) { var g=document.querySelector('[data-im="bejar"]'); if (g) g.hidden=true; } var vege4=function(){ ISK.tny=window.HARGITA_TNY||null; if (!ISK.tny) { var g2=document.querySelector('[data-im="tny"]'); if (g2) g2.hidden=true; } var vege5=function(){ ISK.tag=window.HARGITA_TAG||null; if (!ISK.tag) { var g3=document.querySelector('[data-im="tag"]'); if (g3) g3.hidden=true; } kesz(); }; scriptBetolt('adat/tagozat.js','HARGITA_TAG',vege5,vege5); }; scriptBetolt('adat/tannyelv.js','HARGITA_TNY',vege4,vege4); }; scriptBetolt('adat/bejaras.js','HARGITA_BEJAR',vege3,vege3); }; scriptBetolt('adat/helyi_siiir.js','HARGITA_HELYI',vege2,vege2); }; scriptBetolt('adat/jovo.js','HARGITA_JOVO',vege,vege); }; scriptBetolt('adat/felveteli.js','HARGITA_FELV',tovabb,tovabb); }); }
 function iskElokeszit(){
   if (ISK._kesz) return; ISK._kesz=true;
   ISK.f=ISK.egysegek.features.map(function(f){ return f.properties; });
@@ -1938,6 +1938,10 @@ function iskReteg(){
     map.addLayer({id:'isk-tny',type:'circle',source:'isktny',layout:{visibility:'none','circle-sort-key':['-',0,['get','n']]},paint:{'circle-color':['interpolate',['linear'],['get','a']].concat(TNY_ST),'circle-stroke-color':'#0d1824','circle-stroke-width':1.2,
       'circle-radius':['interpolate',['linear'],['zoom'],8,['interpolate',['linear'],['sqrt',['get','n']],1,3,60,16],12,['interpolate',['linear'],['sqrt',['get','n']],1,6,60,30]]}});
     map.addLayer({id:'isk-tny-szoveg',type:'symbol',source:'isktny',minzoom:9.6,filter:['all',['>',['get','a'],0],['<',['get','a'],100]],layout:{visibility:'none','text-field':['get','szoveg'],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],9.6,10,12,13],'text-anchor':'top','text-offset':[0,0.9],'text-padding':2},paint:{'text-color':'#fff','text-halo-color':'#0d1824','text-halo-width':1.6}}); }
+  // Megszűnő tagozatok: pont a falvakon, színe az esemény
+  if (ISK.tag) { map.addSource('isktag',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    map.addLayer({id:'isk-tag',type:'circle',source:'isktag',layout:{visibility:'none','circle-sort-key':['-',0,['get','kat']]},paint:{'circle-color':['match',['get','kat']].concat([].concat.apply([],TAG_KAT.map(function(x,i){ return [i,x[2]]; }))).concat(['#adb5bd']),'circle-stroke-color':'#fff','circle-stroke-width':1.8,'circle-radius':['interpolate',['linear'],['zoom'],8,6,12,11]}});
+    map.addLayer({id:'isk-tag-szoveg',type:'symbol',source:'isktag',minzoom:9,layout:{visibility:'none','text-field':['get','szoveg'],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],9,10,12,13],'text-anchor':'top','text-offset':[0,0.9],'text-padding':2},paint:{'text-color':'#fff','text-halo-color':'#0d1824','text-halo-width':1.6}}); }
   // Felvételi: vonalak a nyolcadikosok iskolájától (vagy községétől) a líceumig
   map.addSource('iskfelv',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   map.addLayer({id:'isk-felv-vonal',type:'line',source:'iskfelv',filter:['==',['geometry-type'],'LineString'],layout:{visibility:'none','line-cap':'round'},paint:{'line-color':'#ffd43b','line-opacity':0.85,'line-width':['interpolate',['linear'],['get','n'],1,1.2,10,3.5,50,8,200,14]}});
@@ -2205,14 +2209,15 @@ function iskRangLista(){
 function iskFrissit(){
   var be=allapot.tema==='isk' && ISK;
   if (!map.getLayer('isk-pont')) { iskInfo(); return; }
-  var KOZ={letsz:1,ovod:1,enk:1,felv:1,jovo:1,tny:(iskAll.tm||'arany')!=='telep'};
+  var KOZ={letsz:1,ovod:1,enk:1,felv:1,jovo:1,tny:(iskAll.tm||'arany')!=='telep',tag:iskAll.gm==='koz'};
   ['isk-jovo','isk-jovo-szoveg'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='jovo'?'visible':'none'); });
   ['isk-evf','isk-evf-szoveg'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='evf'?'visible':'none'); });
   ['isk-vesz','isk-vesz-szoveg'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='vesz'?'visible':'none'); });
+  ['isk-tag','isk-tag-szoveg'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='tag'&&iskAll.gm!=='koz'?'visible':'none'); });
   ['isk-tny','isk-tny-szoveg'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='tny'&&iskAll.tm==='telep'?'visible':'none'); });
   ['isk-bejar-ut','isk-bejar','isk-bejar-szoveg'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='bejar'?'visible':'none'); });
   ['isk-felv-vonal','isk-felv-cel','isk-felv-szam'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='felv'?'visible':'none'); });
-  ['isk-pont','isk-nev'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be&&!KOZ[iskAll.m]&&iskAll.m!=='falu'&&iskAll.m!=='evf'&&iskAll.m!=='vesz'&&iskAll.m!=='bejar'&&iskAll.m!=='tny'?'visible':'none'); });
+  ['isk-pont','isk-nev'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be&&!KOZ[iskAll.m]&&iskAll.m!=='falu'&&iskAll.m!=='evf'&&iskAll.m!=='vesz'&&iskAll.m!=='bejar'&&iskAll.m!=='tny'&&iskAll.m!=='tag'?'visible':'none'); });
   ['isk-falu','isk-falu-betu'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be&&iskAll.m==='falu'?'visible':'none'); });
   // a falvak iskolái nézetben a kiemelt településnevek a kör alá kerülnek, hogy ne takarják el
   var fb=be&&(iskAll.m==='falu'||iskAll.m==='bejar'); map.setLayoutProperty('nevek-kiemelt','text-anchor',fb?'top':'center'); map.setLayoutProperty('nevek-kiemelt','text-offset',fb?[0,0.85]:[0,0]);
@@ -2226,6 +2231,8 @@ function iskFrissit(){
     var L=(m==='letsz'?iskLetszAllit:m==='ovod'?iskOvodAllit:m==='felv'?iskFelvAllit:iskEnkAllit)(); va=L.va; sz=L.sz; ex=L.ex;
   } else if (m==='jovo' && ISK.jovo) {
     var L3=iskJovoAllit(); va=L3.va; sz=L3.sz; ex=L3.ex;
+  } else if (m==='tag' && ISK.tag) {
+    var L7=iskTagAllit(); va=L7.va; sz=L7.sz; ex=L7.ex;
   } else if (m==='tny' && ISK.tny) {
     var L6=iskTnyAllit(); va=L6.va; sz=L6.sz; ex=L6.ex;
   } else if (m==='bejar' && ISK.bejar) {
@@ -2283,6 +2290,10 @@ function iskFrissit(){
   document.querySelectorAll('.veszlista li').forEach(function(li){ li.addEventListener('click',function(){ var x=jovoTelep().filter(function(y){ return y.k===li.dataset.k && y.t===li.dataset.t; })[0]; if (!x) return; map.flyTo({center:x.ll,zoom:Math.max(map.getZoom(),12.5),duration:1200}); setTimeout(function(){ veszPopup(x.k,x.t); },900); }); });
   document.querySelectorAll('.bejlista li').forEach(function(li){ li.addEventListener('click',function(){ var f=falvak.filter(function(g){ return g.properties.k===li.dataset.k && g.properties.n===li.dataset.t; })[0]; if (!f) return; map.flyTo({center:f.geometry.coordinates,zoom:Math.max(map.getZoom(),11.5),duration:1200}); setTimeout(function(){ bejPopup(li.dataset.k,li.dataset.t); },900); }); });
   document.querySelectorAll('.tnylista li').forEach(function(li){ li.addEventListener('click',function(){ var f=falvak.filter(function(g){ return g.properties.k===li.dataset.k && g.properties.n===li.dataset.t; })[0]; if (!f) return; map.flyTo({center:f.geometry.coordinates,zoom:Math.max(map.getZoom(),11.5),duration:1200}); setTimeout(function(){ tnyPopup(li.dataset.k,li.dataset.t); },900); }); });
+  document.querySelectorAll('.taglista li').forEach(function(li){ li.addEventListener('click',function(){ var f=falvak.filter(function(g){ return g.properties.k===li.dataset.k && g.properties.n===li.dataset.t; })[0]; if (!f) return; map.flyTo({center:f.geometry.coordinates,zoom:Math.max(map.getZoom(),11.5),duration:1200}); setTimeout(function(){ tagPopup(li.dataset.k,li.dataset.t); },900); }); });
+  var sgm=$('#iskGm'); if (sgm) sgm.addEventListener('change',function(){ iskAll.gm=this.value; iskFrissit(); });
+  var sgs=$('#iskGsz'); if (sgs) sgs.addEventListener('change',function(){ iskAll.gsz=this.value; iskAll.gb=null; iskFrissit(); });
+  var sgb=$('#iskGb'); if (sgb) sgb.addEventListener('change',function(){ iskAll.gb=+this.value; iskFrissit(); });
   var stm=$('#iskTm'); if (stm) stm.addEventListener('change',function(){ iskAll.tm=this.value; iskFrissit(); });
   var sts=$('#iskTsz'); if (sts) sts.addEventListener('change',function(){ iskAll.tsz=this.value; iskFrissit(); });
   var stv=$('#iskTev'); if (stv) stv.addEventListener('change',function(){ iskAll.tev=+this.value; iskFrissit(); });
@@ -2373,6 +2384,8 @@ function iskSor(l,rovid){
   return (rovid?'':sv)+'<span>'+a[0]+'/'+String(a[0]+1).slice(2)+': <b>'+szam(a[1])+'</b> → '+b[0]+'/'+String(b[0]+1).slice(2)+': <b>'+szam(b[1])+'</b>'+(a[1]?' ('+(b[1]>=a[1]?'+':'−')+Math.abs(Math.round((b[1]-a[1])/a[1]*100))+'%)':'')+'</span>';
 }
 function iskKattint(box){
+  if (map.getLayer('isk-tag') && map.getLayoutProperty('isk-tag','visibility')==='visible') {
+    var fg=map.queryRenderedFeatures(box,{layers:['isk-tag','isk-tag-szoveg']}); if (fg.length) { tagPopup(fg[0].properties.k,fg[0].properties.t); return true; } return false; }
   if (map.getLayer('isk-tny') && map.getLayoutProperty('isk-tny','visibility')==='visible') {
     var ft=map.queryRenderedFeatures(box,{layers:['isk-tny','isk-tny-szoveg']}); if (ft.length) { tnyPopup(ft[0].properties.k,ft[0].properties.t); return true; } return false; }
   if (map.getLayer('isk-bejar') && map.getLayoutProperty('isk-bejar','visibility')==='visible') {
@@ -2840,6 +2853,62 @@ function tnyKartya(nev){
   var ia=tnyKoz(nev,u,[0,1,2]);
   if (N && A) o+='<div style="font-size:12.5px;margin-top:4px">Lakosság 2021: '+tnyPct(N.hu)+' magyar, '+tnyPct(N.ro)+' román'+(N.roma>=1?', '+tnyPct(N.roma)+' roma':'')+' nemzetiségű; '+tnyPct(A.hu)+' magyar anyanyelvű.'+(ia&&ia.n?' Óvodától VIII. osztályig '+tnyPct(ia.a)+' tanul magyarul.':'')+'</div>';
   return o;
+}
+/* ---------- 📉 Megszűnő tagozatok: falvanként (SIIIR 2016/17–2025/26) és községenként (INS TEMPO SCL103D) ---------- */
+var TAG_KAT=[['fe0','megszűnt a felső tagozat','#c92a2a'],['el0','megszűnt az elemi tagozat','#f76707'],['szun','szünetelt, újraindult','#fab005'],['uj','új tagozat','#37b24d']];
+var TAG_SZ=[['fe','Felső tagozat (V–VIII.)','Általános (V–VIII.)',[2005,2016],'a','felső tagozat (V–VIII.)'],['el','Elemi (előkészítő–IV.)','Elemi (I–IV.)',[2012,2016],'e','elemi tagozat (előkészítő–IV.)']];
+var TAG_ST=[-50,'#c92a2a',-25,'#ff8787',0,'#f1f3f5',25,'#74c0fc',50,'#1971c2'];
+function tagSz(){ return TAG_SZ.filter(function(x){ return x[0]===(iskAll.gsz||'fe'); })[0]; }
+function tagEvTv(e){ return tv2(e); }
+// egy település eseményei: [kategória, szint betű, év]
+function tagEsemeny(s){ var E=ISK.tag.evek, l=[];
+  [['a','fe'],['e','el']].forEach(function(z){ var v=s[z[0]], n=v.length, utolso=-1, elso=-1; v.forEach(function(x,i){ if (x>0) { if (elso<0) elso=i; utolso=i; } });
+    if (utolso<0) return;
+    if (v[0]>0 && v[n-1]===0) l.push([z[1]+'0',z[1],E[utolso]]);
+    else if (v[0]===0 && v[n-1]>0) l.push(['uj',z[1],E[elso]]);
+    else if (v.slice(elso,utolso+1).indexOf(0)>=0) l.push(['szun',z[1],E[v.indexOf(0,elso)]]); });
+  return l; }
+function tagLista(){ var T=ISK.tag, o=[]; Object.keys(T.telep).forEach(function(key){ var e=tagEsemeny(T.telep[key]); if (!e.length) return; var p=key.split('|'), f=falvak.filter(function(g){ return g.properties.k===p[0] && g.properties.n===p[1]; })[0]; if (!f) return;
+    e.sort(function(a,b){ return TAG_KAT.map(function(x){ return x[0]; }).indexOf(a[0])-TAG_KAT.map(function(x){ return x[0]; }).indexOf(b[0]); });
+    o.push({k:p[0],t:p[1],ll:f.geometry.coordinates,e:e,kat:TAG_KAT.map(function(x){ return x[0]; }).indexOf(e[0][0])}); }); return o.sort(function(a,b){ return a.kat-b.kat || a.e[0][2]-b.e[0][2]; }); }
+function tagEsSzoveg(x){ var nev={fe:'felső tagozat',el:'elemi tagozat'}[x[1]];
+  return x[0]==='uj'?'új: '+nev+' '+tv2(x[2])+'-tól':x[0]==='szun'?nev+': szünetelt '+tv2(x[2])+'-tól, újraindult':nev+': utoljára '+tv2(x[2])+'-ban'; }
+function tagHtml(k,t){
+  var T=ISK.tag, s=T.telep[k+'|'+t]; if (!s) return '';
+  var o='<div class="utp"><b class="c">'+esc(t)+'</b><div class="meta">'+(t!==k?esc(k)+' · ':'')+'beíratott tanulók a település iskoláiban (SIIIR)</div>';
+  o+=tagEsemeny(s).map(function(x){ var K=TAG_KAT.filter(function(z){ return z[0]===x[0]; })[0]; return '<div><b style="color:'+K[2]+'">●</b> '+tagEsSzoveg(x)+'</div>'; }).join('');
+  o+='<table class="isktab evftab"><tr><th></th>'+T.evek.map(function(e){ return '<th>'+String(e).slice(2)+'/'+String(e+1).slice(2)+'</th>'; }).join('')+'</tr>'+
+    [['e','elemi'],['a','felső']].map(function(z){ return '<tr><td>'+z[1]+'</td>'+s[z[0]].map(function(v){ return '<td class="'+(v?'':'evf0')+'">'+v+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>';
+  o+='<div class="meta" style="margin-top:4px">Ha egy tagozat „megszűnt”, a gyerekek a község másik iskolájába (anyaiskola) vagy a szomszéd faluba járnak; egy év kimaradása azt is jelentheti, hogy abban az évben nem volt ilyen korú gyerek. A 2020/21-es tanév hiányzik a forrásból.</div>';
+  return o+'</div>';
+}
+function tagPopup(k,t){ var f=falvak.filter(function(f){ return f.properties.k===k && f.properties.n===t; })[0]; if (!f) return; popup.remove(); utPopup.setLngLat(f.geometry.coordinates).setHTML(tagHtml(k,t)).addTo(map); }
+function tagValt(nev,S,b){ var K=nev?ISK.kozseg[nev]:ISK.megye; if (!K) return null; var s=K.szint[S[2]]; if (!s) return null; var a=s[K.evek.indexOf(b)], c=s[s.length-1]; return a?{a:a,c:c,v:Math.round((c-a)/a*1000)/10}:null; }
+function iskTagAllit(){
+  var m=iskAll.gm||'falu', S=tagSz(), b=S[3].indexOf(+iskAll.gb)>=0?+iskAll.gb:S[3][0]; iskAll.gb=b;
+  var L=tagLista(), src=map.getSource('isktag');
+  if (src) src.setData({type:'FeatureCollection',features:m==='falu'?L.map(function(x){ return {type:'Feature',geometry:{type:'Point',coordinates:x.ll},properties:{k:x.k,t:x.t,kat:x.kat,szoveg:x.t}}; }):[]});
+  var M=ISK.megye, mf=M.szint['Általános (V–VIII.)'], i95=M.evek.indexOf(1995), uev=M.evek[M.evek.length-1];
+  var megye='A megyében a felső tagozatosok száma '+uev+'-ig '+szam(mf[i95])+'-ről (1995) '+szam(mf[mf.length-1])+'-re csökkent ('+String(Math.round((mf[mf.length-1]-mf[i95])/mf[i95]*100)).replace('-','−')+'%, INS TEMPO). ';
+  var va='<label>Mit mutasson: <select id="iskGm"><option value="falu"'+(m==='falu'?' selected':'')+'>Falvak: hol szűnt meg tagozat (2016–2025)</option><option value="koz"'+(m==='koz'?' selected':'')+'>Községek: hány diák maradt</option></select></label>';
+  var sz, ex;
+  if (m==='falu') {
+    var db=[0,0,0,0]; L.forEach(function(x){ x.e.forEach(function(e){ db[TAG_KAT.map(function(z){ return z[0]; }).indexOf(e[0])]++; }); });
+    sz=megye+'Falvanként a minisztérium iskolai adatai (SIIIR) 2016/17-től '+tv2(ISK.tag.evek[ISK.tag.evek.length-1])+'-ig követhetők. Ennyi idő alatt '+db[0]+' faluban szűnt meg a felső tagozat és '+db[1]+' faluban az elemi tagozat; '+db[2]+' helyen szünetelt egy tagozat, '+db[3]+' helyen indult új. Korábbra (1992-től) falvankénti adat nincs, csak községenkénti: válts a „Községek” nézetre. Kattints egy pontra: évenkénti létszám.';
+    ex='<div class="hint" style="color:var(--ink);margin:4px 0">'+TAG_KAT.map(function(k,i){ return '<div><b style="color:'+k[2]+'">●</b> '+k[1]+': <b>'+db[i]+'</b></div>'; }).join('')+'</div>';
+    ex+='<ol class="isklista taglista">'+L.map(function(x,j){ var K=TAG_KAT[x.kat]; return '<li data-k="'+esc(x.k)+'" data-t="'+esc(x.t)+'"><b class="h" style="color:'+K[2]+'">'+(j+1)+'.</b><span>'+esc(x.t)+'<small>'+(x.t!==x.k?esc(x.k)+' · ':'')+x.e.map(tagEsSzoveg).join('; ')+'</small></span></li>'; }).join('')+'</ol>';
+  } else {
+    va+='<label>Szint: <select id="iskGsz">'+TAG_SZ.map(function(x){ return '<option value="'+x[0]+'"'+(x[0]===S[0]?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select></label>'+
+      '<label>Ehhez képest: <select id="iskGb">'+S[3].map(function(e){ return '<option value="'+e+'"'+(e===b?' selected':'')+'>'+tv2(e)+'</option>'; }).join('')+'</select></label>';
+    var lista=[];
+    kozsegek.forEach(function(f){ var nev=f.properties.nev_hu, r=tagValt(nev,S,b), v=r&&r.a>=10?r.v:null; map.setFeatureState({source:'kozsegek',id:f.properties.id},{isk_tag:v}); if (v!=null) lista.push([nev,v,r.a+' → '+r.c]); });
+    map.setPaintProperty('isk-kozseg','fill-color',['case',['==',['feature-state','isk_tag'],null],'#cfcfcf',['interpolate',['linear'],['feature-state','isk_tag']].concat(TAG_ST)]);
+    var R=tagValt(null,S,b); lista.sort(function(a,c){ return a[1]-c[1]; });
+    sz=megye+'A község színe: hány százalékkal változott a '+S[5]+' tanulóinak száma '+tv2(b)+' és '+tv2(uev)+' között a község összes iskolájában (INS TEMPO). A megyében: '+(R?(R.v>0?'+':'')+szamT(R.v).replace('-','−')+'%':'–')+'. '+(S[0]==='el'?'Az elemi 2012-től számít az előkészítő osztállyal együtt, ezért korábbi évvel nem vethető össze. ':'1995-ös községi összevetés nincs, mert 2002–2004-ben 9 község vált ki, és előtte az anyaközségben számolták őket. ')+'Kattints egy községre: a kártyán a teljes idősor.';
+    ex=iskSkalaJm(TAG_ST,'%','10-nél kevesebb diák '+tv2(b)+'-ban')+iskKozsegLista(lista,function(v){ return (v>0?'+':'')+szamT(v).replace('-','−')+'%'; },'Községek a változás szerint');
+  }
+  ex+='<p class="hint" style="color:var(--ink)">Források: Oktatási Minisztérium, SIIIR, beíratott tanulók egységenként és szintenként, 2016/17–'+tv2(ISK.tag.evek[ISK.tag.evek.length-1])+' (data.gov.ro; a 2015/16-os tanév kimarad, mert akkor több tagintézmény diákjai az anyaiskolánál szerepeltek, a 2020/21-es pedig, mert csak intézményi összeg van); INS TEMPO SCL103D, tanulók szintenként és községenként, 1995–'+uev+'. Saját számítás.</p>';
+  return {va:va,sz:sz,ex:ex};
 }
 function jovoKartya(nev){
   var J=ISK.jovo, x=J&&J.kozseg[nev]; if (!x) return '';

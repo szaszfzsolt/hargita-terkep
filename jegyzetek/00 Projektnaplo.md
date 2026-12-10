@@ -315,3 +315,10 @@
 - Óvoda–VIII.: 87,9% tanul magyarul (2015/16: 85,7%), a lakosság 87,2%-a magyar anyanyelvű. Ahol kevesebben tanulnak magyarul, mint várnánk: Galócás, Gyergyótölgyes, Székelyandrásfalva, Maroshévíz, Vasláb, Csíkszentmihály, Gyergyóholló.
 - Ellenőrzés: Playwright, táblán és telefonon (mind a három mód, szintváltás, tanévváltás, lista → felugró ablak, községkártya): 0 JS-hiba. (Tesztkörnyezetben a műholdcsempék helyett üres csempék kellenek, különben a térkép nem töltődik be.)
 - Következő ötlet: **felső tagozat a falvakban 1992-höz képest** (5.) vagy **vizsga és társadalom** (9.).
+
+## 2026-12-10 este – 📉 Megszűnő tagozatok
+- Új nézet: falvanként hol szűnt meg / szünetelt / indult elemi vagy felső tagozat 2016/17–2025/26 (SIIIR), községenként a tanulólétszám változása 2005-höz vagy 2016-hoz képest (TEMPO). Részletek: [[Oktatasi terkep]].
+- Az eredeti ötlet (1992-től falvanként) adat híján nem megy: falvankénti adat 2015-től van, a 2015/16-os év hibás (tagintézmények az anyaiskolánál), szintbontás 1995-től, községhatár-változás 2002–2004.
+- Felső tagozat megszűnt: Sántatelek; szünetelt: Vágás; új: Székelylengyelfalva. Elemi megszűnt 9 faluban. Megyei felső tagozat 1995→2025: −30%.
+- Ellenőrzés: Playwright, táblán és telefonon (mindkét mód, szint- és alapév-váltás, lista → felugró ablak): 0 JS-hiba.
+- Következő ötlet: **vizsga és társadalom** (9.) vagy **rangsor-változás 2015 → 2026** (8.).

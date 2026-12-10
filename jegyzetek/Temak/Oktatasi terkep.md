@@ -67,12 +67,20 @@ Indult: 2026-12-08. A népességföldrajzi térkép Iskolahálózat-témájának
 - **Fájlok:** `python3 szkriptek/web/tannyelv_adat.py <muhely>` → `web/adat/tannyelv.js`. Kód: `iskTnyAllit`, `tnyKartya`, `tnyTelepHtml` (`web/lib/terkep.js`).
 - **Korlátok:** a népszámlálás a teljes lakosságról szól, nem a gyerekekről (a roma családokban több a gyerek); a líceumi szinten a bejárás torzít; a „tannyelv” az osztályé, nem a gyereké (vegyes családok).
 
+## 📉 Megszűnő tagozatok (2026-12-10 este)
+- Új nézet az Iskolahálózat témában (oktatási és népességföldrajzi lap), két móddal: **Falvak** (hol szűnt meg, szünetelt vagy indult elemi / felső tagozat 2016/17–2025/26, SIIIR; pont + lista + felugró ablak évenkénti létszámmal) és **Községek** (a felső tagozatosok vagy elemisek számának változása %-ban 2005/06-hoz vagy 2016/17-hez képest, elemi: 2012/13-hoz vagy 2016/17-hez; INS TEMPO SCL103D).
+- **Miért nem 1992-től falvanként:** falvankénti (egységenkénti) adat csak a SIIIR-ből van, 2015-től. A TEMPO községi, és a felső tagozatot csak 1995-től bontja (1992–94: nincs szintbontás). 1995-ös községi összevetés sincs, mert 2002–2004-ben 9 község vált ki (Csíkcsicsó, Csíkkozmás, Csíkszentlélek, Csíkmadaras, Galambfalva, Csíkrákos, Csíkszentimre, Máréfalva, Csíkszenttamás) – ezért a községi alap 2005. Megyei szinten: 1995: 17 043 → 2025: 11 871 felső tagozatos (−30%).
+- **Adathibák a forrásban:** 2015/16-ban több tagintézmény diákjai az anyaiskolánál szerepelnek (Kászonújfalu, Kászonfeltíz, Gyergyóhodos, Csíkpálfalva elemi, Petek) → hamis megszűnések, ezért a falusi idősor 2016/17-től indul. 2020/21: csak PJ-összeg, kimarad.
+- **Eredmények 2016/17–2025/26:** felső tagozat megszűnt: Sántatelek (utoljára 2016/17); szünetelt: Vágás (2023–24, 2025/26-ban egy V. osztály); új: Székelylengyelfalva (Waldorf-iskola, 2024/25-től). Elemi megszűnt: Vágás (2017/18 után), Ülke, Gyergyóholló (→ Hollósarka, 2019/20-tól ott van), Egerszék, Farcád, Barackospatak, Székelyfancsal, Székelydálya, Városfalva. Új elemi: Székelydobó, Hollósarka. Községenként (felső tagozat 2005→2025) a legnagyobb csökkenés: Balánbánya −75%.
+- **Zsolt:** Vágás és Csíkpálfalva elemi tagozata (a SIIIR-ben nincs elemis a falu iskolájában) – helyismerettel ellenőrizni, hová járnak az elemisek.
+- **Fájlok:** `python3 szkriptek/web/tagozat_adat.py <muhely>` → `web/adat/tagozat.js`. Kód: `iskTagAllit`, `tagHtml`, `tagEsemeny` (`web/lib/terkep.js`).
+
 ## Ötletek: mit lehet még a meglévő adatokból
 1. ✅ (2026-12-10, „🚌 Bejárás” nézet) **Bejárási távolság**: minden iskola nélküli faluból a legközelebbi általános iskola és líceum úttávolsága (OSM-úthálózat már megvan a közlekedési témában). Térkép: „hány km-t utazik egy ötödikes”.
 2. ✅ (2026-12-10, „⚠ Összevont osztályok” nézet) **Iskolabezárás-veszély**: összevonható az évjárat-adat (0–6 évesek) és az iskolák mostani létszáma → mely elemi iskolákba jár 2030-ban kevesebb mint 10 gyerek (összevont osztályok).
 3. **Nyolcadikosból érettségiző**: a községi nyolcadikosszám (képességvizsga-jelentkezők) és négy évvel később a megyei érettségizők aránya → becsült lemorzsolódás (csak megyei szinten megbízható).
 4. ✅ (2026-12-10, „🗣 Tannyelv” nézet) **Tannyelv**: az anyanyelvi vizsgajegy jelzi a magyar tagozatot; térkép a magyar és a román tannyelvű egységekről, nemzetiségi adattal (Népesség téma) összevetve.
-5. **Felső tagozat a falvakban 1992-höz képest**: a SCL103D szinti idősorból, hol szűnt meg az V–VIII. osztály.
+5. ✅ (2026-12-10, „📉 Megszűnő tagozatok” nézet; falvanként csak 2016-tól, községenként 2005-től) **Felső tagozat a falvakban 1992-höz képest**: a SCL103D szinti idősorból, hol szűnt meg az V–VIII. osztály.
 6. **Hó és iskola**: télen a hegyi falvakból való bejárás (Fogyó hó + iskolanélküli falvak) – földrajzórai feladat.
 7. **Születés → óvoda → iskola „folyosó”**: évjáratonként animáció, ahogy egy 2019-es évjárat végigmegy (született, ma itt lakik, óvodás, előkészítős 2025-ben).
 8. **Rangsor-változás**: iskolák helyezése 2015 → 2026 lejtődiagramon (slope chart).
