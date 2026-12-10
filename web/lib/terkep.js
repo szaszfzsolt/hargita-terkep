@@ -2858,6 +2858,11 @@ function tnyKartya(nev){
 var TAG_KAT=[['fe0','megszűnt a felső tagozat','#c92a2a'],['el0','megszűnt az elemi tagozat','#f76707'],['szun','szünetelt, újraindult','#fab005'],['uj','új tagozat','#37b24d']];
 var TAG_SZ=[['fe','Felső tagozat (V–VIII.)','Általános (V–VIII.)',[2005,2016],'a','felső tagozat (V–VIII.)'],['el','Elemi (előkészítő–IV.)','Elemi (I–IV.)',[2012,2016],'e','elemi tagozat (előkészítő–IV.)']];
 var TAG_ST=[-50,'#c92a2a',-25,'#ff8787',0,'#f1f3f5',25,'#74c0fc',50,'#1971c2'];
+// Helyismeret: kézi megjegyzések a falvakhoz (forrás: Szász Ferenc Zsolt, 2026-12)
+var TAG_MEGJ={
+  'Bögöz|Vágás':'A vágási Márton Áron Általános Iskola Székelydobó, Vágás és Béta közös iskolája: 2018/19 óta itt csak felső tagozat van, az elemisek Székelydobón és Bétán tanulnak. Nem minden gyerek jön ide: egyesek Bögözbe járnak, másokat a szülők Székelyudvarhelyre hordanak.',
+  'Bögöz|Székelydobó':'A Vágás–Székelydobó–Béta iskolaközösség elemi tagozata: 2018/19 óta itt tanulnak a dobói elemisek (előtte Vágáson); V. osztálytól Vágásra járnak.',
+  'Bögöz|Béta':'A Vágás–Székelydobó–Béta iskolaközösség elemi tagozata; V. osztálytól Vágásra (vagy Bögözbe, Székelyudvarhelyre) járnak.'};
 function tagSz(){ return TAG_SZ.filter(function(x){ return x[0]===(iskAll.gsz||'fe'); })[0]; }
 function tagEvTv(e){ return tv2(e); }
 // egy település eseményei: [kategória, szint betű, év]
@@ -2877,6 +2882,7 @@ function tagHtml(k,t){
   var T=ISK.tag, s=T.telep[k+'|'+t]; if (!s) return '';
   var o='<div class="utp"><b class="c">'+esc(t)+'</b><div class="meta">'+(t!==k?esc(k)+' · ':'')+'beíratott tanulók a település iskoláiban (SIIIR)</div>';
   o+=tagEsemeny(s).map(function(x){ var K=TAG_KAT.filter(function(z){ return z[0]===x[0]; })[0]; return '<div><b style="color:'+K[2]+'">●</b> '+tagEsSzoveg(x)+'</div>'; }).join('');
+  if (TAG_MEGJ[k+'|'+t]) o+='<div style="margin:4px 0;padding:4px 6px;border-left:3px solid #4dabf7;font-size:12.5px"><b>Helyismeret:</b> '+esc(TAG_MEGJ[k+'|'+t])+'</div>';
   o+='<table class="isktab evftab"><tr><th></th>'+T.evek.map(function(e){ return '<th>'+String(e).slice(2)+'/'+String(e+1).slice(2)+'</th>'; }).join('')+'</tr>'+
     [['e','elemi'],['a','felső']].map(function(z){ return '<tr><td>'+z[1]+'</td>'+s[z[0]].map(function(v){ return '<td class="'+(v?'':'evf0')+'">'+v+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>';
   o+='<div class="meta" style="margin-top:4px">Ha egy tagozat „megszűnt”, a gyerekek a község másik iskolájába (anyaiskola) vagy a szomszéd faluba járnak; egy év kimaradása azt is jelentheti, hogy abban az évben nem volt ilyen korú gyerek. A 2020/21-es tanév hiányzik a forrásból.</div>';
@@ -2896,7 +2902,7 @@ function iskTagAllit(){
     var db=[0,0,0,0]; L.forEach(function(x){ x.e.forEach(function(e){ db[TAG_KAT.map(function(z){ return z[0]; }).indexOf(e[0])]++; }); });
     sz=megye+'Falvanként a minisztérium iskolai adatai (SIIIR) 2016/17-től '+tv2(ISK.tag.evek[ISK.tag.evek.length-1])+'-ig követhetők. Ennyi idő alatt '+db[0]+' faluban szűnt meg a felső tagozat és '+db[1]+' faluban az elemi tagozat; '+db[2]+' helyen szünetelt egy tagozat, '+db[3]+' helyen indult új. Korábbra (1992-től) falvankénti adat nincs, csak községenkénti: válts a „Községek” nézetre. Kattints egy pontra: évenkénti létszám.';
     ex='<div class="hint" style="color:var(--ink);margin:4px 0">'+TAG_KAT.map(function(k,i){ return '<div><b style="color:'+k[2]+'">●</b> '+k[1]+': <b>'+db[i]+'</b></div>'; }).join('')+'</div>';
-    ex+='<ol class="isklista taglista">'+L.map(function(x,j){ var K=TAG_KAT[x.kat]; return '<li data-k="'+esc(x.k)+'" data-t="'+esc(x.t)+'"><b class="h" style="color:'+K[2]+'">'+(j+1)+'.</b><span>'+esc(x.t)+'<small>'+(x.t!==x.k?esc(x.k)+' · ':'')+x.e.map(tagEsSzoveg).join('; ')+'</small></span></li>'; }).join('')+'</ol>';
+    ex+='<ol class="isklista taglista">'+L.map(function(x,j){ var K=TAG_KAT[x.kat]; return '<li data-k="'+esc(x.k)+'" data-t="'+esc(x.t)+'"><b class="h" style="color:'+K[2]+'">'+(j+1)+'.</b><span>'+esc(x.t)+'<small>'+(x.t!==x.k?esc(x.k)+' · ':'')+x.e.map(tagEsSzoveg).join('; ')+(TAG_MEGJ[x.k+'|'+x.t]?' · ℹ helyismeret':'')+'</small></span></li>'; }).join('')+'</ol>';
   } else {
     va+='<label>Szint: <select id="iskGsz">'+TAG_SZ.map(function(x){ return '<option value="'+x[0]+'"'+(x[0]===S[0]?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select></label>'+
       '<label>Ehhez képest: <select id="iskGb">'+S[3].map(function(e){ return '<option value="'+e+'"'+(e===b?' selected':'')+'>'+tv2(e)+'</option>'; }).join('')+'</select></label>';

@@ -322,3 +322,4 @@
 - Felső tagozat megszűnt: Sántatelek; szünetelt: Vágás; új: Székelylengyelfalva. Elemi megszűnt 9 faluban. Megyei felső tagozat 1995→2025: −30%.
 - Ellenőrzés: Playwright, táblán és telefonon (mindkét mód, szint- és alapév-váltás, lista → felugró ablak): 0 JS-hiba.
 - Következő ötlet: **vizsga és társadalom** (9.) vagy **rangsor-változás 2015 → 2026** (8.).
+- Zsolt helyismerete: Vágás = Székelydobó–Vágás–Béta közös iskolája (elemi Dobón és Bétán, felső Vágáson; egyesek Bögözbe, Udvarhelyre járnak). Felugró ablakban „Helyismeret” megjegyzésként (`TAG_MEGJ`).
