@@ -2860,7 +2860,7 @@ var TAG_SZ=[['fe','Felső tagozat (V–VIII.)','Általános (V–VIII.)',[2005,2
 var TAG_ST=[-50,'#c92a2a',-25,'#ff8787',0,'#f1f3f5',25,'#74c0fc',50,'#1971c2'];
 // Helyismeret: kézi megjegyzések a falvakhoz (forrás: Szász Ferenc Zsolt, 2026-12)
 var TAG_MEGJ={
-  'Bögöz|Vágás':'A vágási Márton Áron Általános Iskola Székelydobó, Vágás és Béta közös iskolája: 2018/19 óta itt csak felső tagozat van, az elemisek Székelydobón és Bétán tanulnak. Nem minden gyerek jön ide: egyesek Bögözbe járnak, másokat a szülők Székelyudvarhelyre hordanak.',
+  'Bögöz|Vágás':'A vágási Márton Áron Általános Iskola Székelydobó, Vágás és Béta közös iskolája: 2018/19 óta itt csak felső tagozat van, az elemisek Székelydobón és Bétán tanulnak. Nem minden gyerek jön ide: egyesek Bögözbe járnak, másokat a szülők Székelyudvarhelyre hordanak. 2023/24-ben és 2024/25-ben a kevés gyerek (osztályonként 3–5) miatt nem lehetett önálló osztályt indítani; összevont osztályok helyett a vágási felső tagozatosok Bögözben tanultak. 2025/26-ban újraindult az V. osztály, a következő tanévben ismét lesz ötödik; utána a létszám miatt bizonytalan.',
   'Bögöz|Székelydobó':'A Vágás–Székelydobó–Béta iskolaközösség elemi tagozata: 2018/19 óta itt tanulnak a dobói elemisek (előtte Vágáson); V. osztálytól Vágásra járnak.',
   'Bögöz|Béta':'A Vágás–Székelydobó–Béta iskolaközösség elemi tagozata; V. osztálytól Vágásra (vagy Bögözbe, Székelyudvarhelyre) járnak.'};
 function tagSz(){ return TAG_SZ.filter(function(x){ return x[0]===(iskAll.gsz||'fe'); })[0]; }
