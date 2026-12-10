@@ -75,6 +75,11 @@ Indult: 2026-12-08. A népességföldrajzi térkép Iskolahálózat-témájának
 - **Helyismeret (Zsolt, 2026-12-10):** a vágási iskola Székelydobó, Vágás és Béta közös iskolája; az elemisek Székelydobón és Bétán tanulnak (a SIIIR-ben: Vágás elemi 2017/18-ig, Székelydobó elemi 2018/19-től – ugyanaz az átszervezés). Nem mindenki jár Vágásra: egyesek Bögözbe, mások (szülők hordják) Székelyudvarhelyre. A térképen `TAG_MEGJ` (kézi megjegyzés a felugró ablakban). Vágás felső tagozata 2023/24–2024/25-ben valóban szünetelt: osztályonként 3–5 gyerek volt, önálló osztály nem indulhatott, összevont osztály helyett Bögözben tanultak; 2025/26-ban újraindult az V. osztály, a következő tanévben ismét lesz ötödik, utána bizonytalan (Zsolt). Jó tananyag az „⚠ Összevont osztályok” nézethez is. Nyitott: Csíkpálfalva elemi tagozata.
 - **Fájlok:** `python3 szkriptek/web/tagozat_adat.py <muhely>` → `web/adat/tagozat.js`. Kód: `iskTagAllit`, `tagHtml`, `tagEsemeny` (`web/lib/terkep.js`).
 
+## Tanügyi községlap 3. oldala (2026-12-10 este)
+- „Iskolába járás ma és holnap”: **térképkép** (188×66 mm) a község falvaiból a legközelebbi felső tagozatig vezető utakkal (szín = távolság-kategória, zöld pont = felső tagozatos iskola), **bejárási táblázat** (elemi / felső / líceum: km, cél iskola, perc), **évfolyamok 2025/26** településenként (narancs = nincs diák, sárga = összevont), **tagozatok változása 2016 óta** (a helyismereti megjegyzés első mondatával), **előrejelzés** (évfolyam-oszlopdiagram most és 2031/32, iskolánként elemi/felső most → 2031/32, színe az összevont-osztály kategória), **tannyelv** (2015/16 és 2025/26, lakosság 2021), **kérdések** az adatokból (2–5 fér ki).
+- Ha nem fér ki: a hosszabb oszlop legmagasabb táblázatának utolsó sorai maradnak le („… a többi a honlapon”), a kérdések rovata legalább 24 mm. Tesztelve: Bögöz, Maroshévíz, Csíkszentgyörgy (9 település), Zetelaka – vágás nélkül kifér.
+- Kód: `lapOkt3Terkep` (második rejtett térkép, a bejárási rétegekkel), `lapRajzOkt3`, `lapOkt3Bejar/Evf/Jovo/Tag/Tny`; CSS: a `#lap2` szabályai `#lap3`-ra is; a PDF-mentés és a nyomtatás mindhárom oldalt viszi.
+
 ## Ötletek: mit lehet még a meglévő adatokból
 1. ✅ (2026-12-10, „🚌 Bejárás” nézet) **Bejárási távolság**: minden iskola nélküli faluból a legközelebbi általános iskola és líceum úttávolsága (OSM-úthálózat már megvan a közlekedési témában). Térkép: „hány km-t utazik egy ötödikes”.
 2. ✅ (2026-12-10, „⚠ Összevont osztályok” nézet) **Iskolabezárás-veszély**: összevonható az évjárat-adat (0–6 évesek) és az iskolák mostani létszáma → mely elemi iskolákba jár 2030-ban kevesebb mint 10 gyerek (összevont osztályok).
@@ -98,7 +103,7 @@ Indult: 2026-12-08. A népességföldrajzi térkép Iskolahálózat-témájának
 - **Óvodai férőhelyek, napközis csoportok** – ISJ; a bölcsődékhez a CNI/PNRR-listák.
 
 ## Mit érdemes még a két oldalon bemutatni
-- 1. oldal: a térképre a legközelebbi líceum felé vezető bejárási vonal (ha megvan a 1. ötlet), és „X km a legközelebbi líceumig”.
+- ✅ A bejárás a 3. oldalra került (térkép + táblázat).
 - 2. oldal: tannyelvenkénti bontás, osztálylétszám (osztályok száma), tanárok, és egy előrejelzés-sáv a vonaldiagramon (2026–2031 az évjáratokból).
 
 ## Kapcsolódó

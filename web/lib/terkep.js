@@ -522,6 +522,7 @@ function lapKeszit(){
   $('#lapAll').textContent='Készül a térkép…'; $('#bLapNyomtat').disabled=true; $('#bLapPdf').disabled=true;
   $('#lap').innerHTML='<p style="padding:40mm 0;text-align:center;color:#4d6178">A térkép rajzolása… (néhány másodperc)</p>';
   if($('#lap2')){ $('#lap2').hidden=true; $('#lap2').innerHTML=''; }
+  if($('#lap3')){ $('#lap3').hidden=true; $('#lap3').innerHTML=''; }
   // a laphoz kellő adatok: népesség (2011, 2021, felekezetek), régi népszámlálások, QR-kód
   var vart=2, terkep=null, adatKesz=false;
   function tovabb(){ if(--vart===0) lapRajz(nev,p,terkep); }
@@ -831,8 +832,11 @@ function lapRajzOkt(nev,p,tk){
     if(db) t.insertAdjacentHTML('beforeend','<tr><td colspan="4" class="kicsi">… és még '+db+' település: a honlapon (QR-kód).</td></tr>');
     var c2=lap.querySelectorAll('.also>div')[1], fs=c2&&c2.querySelector('.falusz'); if(fs && c2.scrollHeight>c2.clientHeight+1) fs.remove(); });
   lapRajzOkt2(nev,p,km);
-  $('#lapAll').textContent='A két oldal elkészült. Nyomtatáskor: A4, álló, „Háttérgrafika” bekapcsolva.';
-  $('#bLapNyomtat').disabled=false; $('#bLapPdf').disabled=false;
+  var lapKesz=function(n){ $('#lapAll').textContent=(n===3?'A három':'A két')+' oldal elkészült. Nyomtatáskor: A4, álló, „Háttérgrafika” bekapcsolva.'; $('#bLapNyomtat').disabled=false; $('#bLapPdf').disabled=false; };
+  if($('#lap3') && (ISK.bejar||ISK.jovo||ISK.tny)){ $('#lapAll').textContent='A 3. oldal térképe készül…';
+    var hiv=function(tk3){ try { lapRajzOkt3(nev,p,tk3); lapKesz(3); } catch(e){ lapKesz(2); } };
+    if(ISK.bejar) lapOkt3Terkep(nev,hiv); else hiv(null); }
+  else lapKesz(2);
 }
 function lapRajzOkt2(nev,p,km){
   var el=$('#lap2'); if(!el) return;
@@ -882,6 +886,120 @@ function lapRajzOkt2(nev,p,km){
   var k=el.querySelector('.kerdes'), ol=k&&k.querySelector('ol');
   requestAnimationFrame(function(){ while(ol && ol.children.length>1 && ol.lastElementChild.getBoundingClientRect().bottom>k.getBoundingClientRect().bottom) ol.lastElementChild.remove();
     if(ol && ol.lastElementChild && ol.lastElementChild.getBoundingClientRect().bottom>k.getBoundingClientRect().bottom+1) k.remove(); });
+}
+/* ---------- Tanügyi községlap 3. oldala: iskolába járás ma és holnap (bejárás, évfolyamok, előrejelzés, tagozatok, tannyelv) ---------- */
+function lapOkt3Terkep(nev,cb){
+  // második térképkép: út a legközelebbi felső tagozatig, a község falvaiból
+  var B=ISK.bejar, f=kozsegNev[nev]; if(!B||!f){ cb(null); return; }
+  var fc=bejGeo('fe'); fc.features=fc.features.filter(function(g){ return g.properties.k===nev || (g.geometry.type==='LineString' && falvak.some(function(v){ return v.properties.k===nev && v.geometry.coordinates[0]===g.geometry.coordinates[0][0] && v.geometry.coordinates[1]===g.geometry.coordinates[0][1]; })); });
+  var bb=bbox(f.geometry); fc.features.forEach(function(g){ (g.geometry.type==='LineString'?g.geometry.coordinates:[g.geometry.coordinates]).forEach(function(c){ bb[0][0]=Math.min(bb[0][0],c[0]); bb[0][1]=Math.min(bb[0][1],c[1]); bb[1][0]=Math.max(bb[1][0],c[0]); bb[1][1]=Math.max(bb[1][1],c[1]); }); });
+  // a célt jelző iskolák (felső tagozat) pontjai
+  var celok={}; Object.keys(B.telep).forEach(function(k){ var r=B.telep[k].fe; if(k.split('|')[0]===nev && r && r.km) celok[r.i]=1; });
+  ISK.f.forEach(function(q){ if(q.k===nev && q.n25 && q.n25.alt>0) celok[q.i]=1; });
+  var isk={type:'FeatureCollection',features:Object.keys(celok).map(function(i){ return {type:'Feature',geometry:{type:'Point',coordinates:iskKoord(+i)},properties:{n:ISK.f[i].t}}; })};
+  var doboz=document.createElement('div'); doboz.style.cssText='position:fixed;left:-3000px;top:0;width:760px;height:267px'; // 188 × 66 mm
+  document.body.appendChild(doboz);
+  var st=map.getStyle(); delete st.terrain; delete st.sky;
+  st.sources.iskbejar={type:'geojson',data:fc}; st.sources.lap3isk={type:'geojson',data:isk};
+  st.layers.forEach(function(l){
+    if(l.id==='kozseg-kitolt') l.paint['fill-opacity']=0;
+    if(l.id==='maszk'){ l.paint['fill-color']='#ffffff'; l.paint['fill-opacity']=0.5; }
+    if(/^isk-/.test(l.id)){ l.layout=l.layout||{}; l.layout.visibility=/^isk-bejar/.test(l.id)?'visible':'none'; if(l.id==='isk-bejar-szoveg') delete l.minzoom; }
+    if(l.id==='nevek-kiemelt'){ l.layout['text-anchor']='top'; l.layout['text-offset']=[0,0.85]; }
+  });
+  st.layers.push({id:'lap3-isk',type:'circle',source:'lap3isk',paint:{'circle-radius':6,'circle-color':ISK_SZIN.alt,'circle-stroke-color':'#fff','circle-stroke-width':2}});
+  var m3; try { m3=new maplibregl.Map({container:doboz,style:st,bounds:bb,fitBoundsOptions:{padding:{top:28,bottom:28,left:28,right:52}},interactive:false,attributionControl:false,pixelRatio:2,fadeDuration:0,canvasContextAttributes:{preserveDrawingBuffer:true}}); }
+  catch(e){ doboz.remove(); cb(null); return; }
+  m3.on('styleimagemissing',function(e){ try { var im=map.getImage&&map.getImage(e.id); if(im && !m3.hasImage(e.id)) m3.addImage(e.id,im.data,{pixelRatio:im.pixelRatio,sdf:im.sdf}); } catch(err){} });
+  var kesz=false;
+  function vege(){ if(kesz) return; kesz=true; var kep=''; try{ kep=m3.getCanvas().toDataURL('image/jpeg',0.9); }catch(e){}
+    var c=m3.getCanvasContainer(), w=c.clientWidth, h=c.clientHeight, mpp=tavolsag(m3.unproject([w/2-50,h/2]),m3.unproject([w/2+50,h/2]))/100;
+    var cel=mpp*w*0.22, nice=[100,200,250,500,1000,2000,2500,5000,10000,20000], hossz=nice[0]; nice.forEach(function(x){ if(x<=cel) hossz=x; });
+    var pxPerMm=w/188; m3.remove(); doboz.remove();
+    cb({kep:kep,lepteMm:(hossz/mpp)/pxPerMm,hossz:hossz,hTxt:function(m){ return m>=1000?(m/1000).toLocaleString('hu-HU')+' km':m+' m'; },meretarany:Math.round(mpp*pxPerMm*1000/1000)*1000}); }
+  m3.on('load',function(){ m3.once('idle',function(){ setTimeout(vege,150); }); });
+  setTimeout(vege,20000);
+}
+function lapOkt3Bejar(nev){
+  var B=ISK.bejar; if(!B) return '';
+  var fl=(falvakKozseg[nev]||[]).slice().sort(function(a,b){ return (b.properties.p||0)-(a.properties.p||0); });
+  var cella=function(r){ if(!r) return '<td class="sz">–</td>'; if(!r.km) return '<td class="sz" style="color:#2b8a3e">helyben</td>';
+    var K=BEJ_KAT[bejKat(r.km)]; return '<td class="sz"><b style="color:'+K[2]+'">●</b> '+szamT(r.km)+' km<br><span class="kicsi">'+esc(ISK.f[r.i].t)+(r.min?', ~'+r.min+' p':'')+'</span></td>'; };
+  return '<table class="bejtab"><thead><tr><th>Település</th><th class="sz">Elemi</th><th class="sz">Felső tagozat</th><th class="sz">Líceum</th></tr></thead><tbody>'+
+    fl.map(function(f){ var x=B.telep[nev+'|'+f.properties.n]; if(!x) return ''; return '<tr><td>'+esc(f.properties.n)+(x.p?'<br><span class="kicsi">'+szam(x.p)+' lakos</span>':'')+'</td>'+cella(x.el)+cella(x.fe)+cella(x.li)+'</tr>'; }).join('')+'</tbody></table>';
+}
+function lapOkt3Evf(nev){
+  var l=iskEvfFalvak().filter(function(x){ return x.k===nev; }).sort(function(a,b){ return b.n-a.n; }); if(!l.length) return '';
+  return '<table class="evftab"><thead><tr><th style="text-align:left!important">Település</th>'+EVF_ROV.map(function(r){ return '<th>'+(r==='0.'?'0':r.replace('.',''))+'</th>'; }).join('')+'</tr></thead><tbody>'+
+    l.map(function(x){ var cel=x.felso?9:5; return '<tr><td style="text-align:left!important">'+esc(x.t)+'</td>'+x.e.map(function(v,i){ return '<td class="'+(i<cel&&!v?'evf0':'')+(x.szim[i]?' evfsz':'')+'">'+(i<cel||v?v:'·')+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>';
+}
+function lapOkt3Jovo(nev){
+  var J=ISK.jovo, x=J&&J.kozseg[nev]; if(!x) return '';
+  var t=J.evek[J.evek.length-1];
+  var o=dgOszlop({cimkek:EVF_ROV.map(function(r){ return r==='0.'?'0':r.replace('.',''); }),sorok:[{nev:tv2(J.alap),szin:'#adb5bd',v:x.e},{nev:tv2(t),szin:'#4dabf7',v:jovoKerek(x.p[t])}],W:330,H:82,ertek:Math.max.apply(null,x.e)<100,cim:''})+
+    '<div class="dgjm"><span><i style="background:#adb5bd"></i>'+tv2(J.alap)+' (SIIIR)</span><span><i style="background:#4dabf7"></i>'+tv2(t)+' (becslés)</span></div>';
+  var tl=jovoTelep().filter(function(y){ return y.k===nev; });
+  if(tl.length) o+='<table><thead><tr><th>Iskola helye</th><th class="sz">Elemi most → '+tv2(t)+'</th><th class="sz">Felső most → '+tv2(t)+'</th></tr></thead><tbody>'+tl.map(function(y){ var a=jovoErtek(y,jovoMut('el'),t), b=jovoErtek(y,jovoMut('fe'),t);
+    var el=a[0]?a[0]+' → <b style="color:'+VESZ_KAT[veszKat(a[1])][3]+'">'+a[1]+'</b>':'–'; return '<tr><td>'+esc(y.t)+'</td><td class="sz">'+el+'</td><td class="sz">'+(b[0]?b[0]+' → <b>'+b[1]+'</b>':'–')+'</td></tr>'; }).join('')+'</tbody></table>'+
+    '<div class="kicsi">Elemi szám színe: <b style="color:'+VESZ_KAT[0][3]+'">10 alatt</b> (egy összevont osztály), <b style="color:'+VESZ_KAT[1][3]+'">10–19</b>, <b style="color:#b08900">20–49</b>, <b style="color:'+VESZ_KAT[3][3]+'">50+</b>. Becslés a születésekből és a mai arányokból; bezárást, átirányítást nem lát előre.</div>';
+  return o;
+}
+function lapOkt3Tag(nev){
+  var T=ISK.tag; if(!T) return '';
+  // nyomtatásban a helyismereti megjegyzésnek csak az első mondata (a teljes szöveg a honlapon)
+  var elso=function(m){ if(!m) return ''; var re=/[a-záéíóöőúüű)]\. (?=[A-ZÁÉÍÓÖŐÚÜŰ])/g, x; while((x=re.exec(m))) if(x.index>=60) return m.slice(0,x.index+2)+' (Bővebben a honlapon.)'; return m; };
+  var l=Object.keys(T.telep).filter(function(k){ return k.split('|')[0]===nev; }).map(function(k){ return [k.split('|')[1],tagEsemeny(T.telep[k]),elso(TAG_MEGJ[k])]; }).filter(function(x){ return x[1].length; });
+  if(!l.length) return '<p class="szoveg">2016/17 óta a község egyik településén sem szűnt meg és nem indult új elemi vagy felső tagozat (SIIIR).</p>';
+  return l.map(function(x){ return '<div class="szoveg"><b>'+esc(x[0])+':</b> '+x[1].map(tagEsSzoveg).join('; ')+(x[2]?'<div class="kicsi" style="font-size:7.3pt;color:#14202c">'+esc(x[2])+'</div>':'')+'</div>'; }).join('');
+}
+function lapOkt3Tny(nev){
+  var T=ISK.tny, x=T&&T.kozseg[nev]; if(!x || !Object.keys(x.d).length) return '';
+  var u=T.evek[T.evek.length-1], e0=T.evek[0], N=tnyNep(x.nemz), A=tnyNep(x.any);
+  var o='<table><thead><tr><th>Szint</th><th class="sz">'+tv2(e0)+' magyar / román</th><th class="sz">'+tv2(u)+' magyar / román</th></tr></thead><tbody>'+
+    TNY_SZ.slice(1,5).map(function(s){ var a=tnyKoz(nev,e0,s[2]), b=tnyKoz(nev,u,s[2]); if((!a||!a.n)&&(!b||!b.n)) return ''; var f=function(v){ return v&&v.n?v.h+' / '+v.r:'–'; }; return '<tr><td>'+s[1]+'</td><td class="sz">'+f(a)+'</td><td class="sz"><b>'+f(b)+'</b></td></tr>'; }).join('')+'</tbody></table>';
+  var ia=tnyKoz(nev,u,[0,1,2]);
+  if(N&&A) o+='<div class="szoveg">Lakosság (2021): '+tnyPct(N.hu)+' magyar, '+tnyPct(N.ro)+' román'+(N.roma>=1?', '+tnyPct(N.roma)+' roma':'')+' nemzetiségű; '+tnyPct(A.hu)+' magyar anyanyelvű.'+(ia&&ia.n?' Óvodától VIII. osztályig <b>'+tnyPct(ia.a)+'</b> tanul magyarul.':'')+'</div>';
+  return o;
+}
+function lapRajzOkt3(nev,p,tk){
+  var el=$('#lap3'); if(!el) return;
+  var ma=new Date().toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'}), B=ISK.bejar;
+  var o='<div class="fej"><div><h1>'+esc(nev)+': iskolába járás ma és holnap</h1><div class="alc">Bejárás, évfolyamok, előrejelzés, tagozatok, tannyelv · '+(p.tipus==='város'?'város':'község')+' · Hargita megye</div></div><div class="datum">3. oldal<br>'+ma+'</div></div>';
+  if(tk && B){ o+=lapTerkepKep(tk).replace('class="terkepkep"','class="terkepkep t3"');
+    o+='<div class="jelm"><span><b>Út a legközelebbi felső tagozatig (V–VIII.):</b></span>'+BEJ_KAT.map(function(k){ return '<span><i style="width:3mm;height:3mm;border-radius:50%;background:'+k[2]+';border:0.4pt solid #0d1824"></i>'+k[3]+'</span>'; }).join('')+'<span><i style="width:3mm;height:3mm;border-radius:50%;background:'+ISK_SZIN.alt+';border:0.8pt solid #fff;outline:0.4pt solid #0d1824"></i>felső tagozatos iskola</span></div>'; }
+  o+='<div class="ket"><div><h2>Milyen messze az iskola? <small>úttávolság a legközelebbi iskoláig, autóval</small></h2>'+(lapOkt3Bejar(nev)||'<p class="kicsi">Nincs adat.</p>')+'</div>'+
+     '<div><h2>Évfolyamok '+tv2(ISK.lEv)+' <small>diák osztályonként; narancs: nincs diák, sárga aláhúzás: összevont osztály</small></h2>'+(lapOkt3Evf(nev)||'<p class="kicsi">A községben nincs iskola.</p>')+
+     (ISK.tag?'<h2 style="margin-top:2mm">Tagozatok változása 2016 óta</h2>'+lapOkt3Tag(nev):'')+'</div></div>';
+  o+='<div class="ket"><div><h2>Ki jár majd iskolába? <small>évfolyamok most és '+(ISK.jovo?tv2(ISK.jovo.evek[ISK.jovo.evek.length-1]):'')+'-ban</small></h2>'+(lapOkt3Jovo(nev)||'<p class="kicsi">Nincs előrejelzés.</p>')+'</div>'+
+     '<div><h2>Tannyelv <small>óvodások, diákok (SIIIR) és a lakosság (2021)</small></h2>'+(lapOkt3Tny(nev)||'<p class="kicsi">Nincs adat.</p>')+'</div></div>';
+  // kérdések az adatokból
+  var q=[], fl=(falvakKozseg[nev]||[]).map(function(f){ return [f.properties.n,B&&B.telep[nev+'|'+f.properties.n]]; }).filter(function(x){ return x[1] && x[1].fe && x[1].fe.km; }).sort(function(a,b){ return b[1].fe.km-a[1].fe.km; });
+  if(fl.length) q.push('Melyik faluból kell a legmesszebb utaznia egy ötödikesnek? Hány km és kb. hány perc ez autóval? Mennyi idő lehet iskolabusszal vagy gyalog?');
+  else q.push('A község minden településén van felső tagozat? Nézd meg a térképen, honnan járnak be a gyerekek a községbe!');
+  q.push('Keresd meg a térképen, melyik falvakon át vezet az út az iskoláig! Milyen domborzati akadályokat (völgy, hágó, erdő) kell megtenni?');
+  q.push('Melyik évfolyamban nincs diák a község iskoláiban? Mi lehet ennek az oka, és mi történik ilyenkor a gyerekekkel?');
+  if(ISK.jovo) q.push('Hány elemis lesz a községben '+tv2(ISK.jovo.evek[ISK.jovo.evek.length-1])+'-ban? Melyik iskolában kerülhet a létszám 10 alá?');
+  if(ISK.tny) q.push('Hasonlítsd össze a magyar tannyelvű gyerekek arányát a magyar anyanyelvű lakosok arányával! Ha eltér, mi lehet az oka?');
+  q.push('Tervezz meg egy iskolabusz-útvonalat a község falvai között! Hol legyenek a megállók?');
+  o+='<div class="kerdes"><h2>Kérdések, feladatok</h2><ol>'+q.map(function(x){ return '<li>'+x+'<div class="v"></div></li>'; }).join('')+'</ol></div>';
+  o+='<div class="lab"><span>Források: bejárás: OSRM útvonaltervező az OpenStreetMap úthálózatán (© OpenStreetMap-közreműködők), saját számítás; évfolyamok, tannyelv, tagozatok: Oktatási Minisztérium, SIIIR (data.gov.ro); előrejelzés: SIIIR + INS TEMPO POP201D (születések); lakosság: INS, 2021-es népszámlálás · Alaptérkép: '+esc(ALAP_NEV[allapot.alap]())+'</span><span>szaszfzsolt.github.io/hargita-terkep</span></div>';
+  el.className='okt'; el.innerHTML=o; el.hidden=false;
+  // ami nem fér ki: a kérdések rovata zsugorodik; ha a táblázatok így is kilógnak, a leghosszabb táblázat utolsó sorai maradnak le
+  requestAnimationFrame(function(){
+    var k=el.querySelector('.kerdes'), lab=el.querySelector('.lab'), alja=function(){ return el.getBoundingClientRect().bottom-parseFloat(getComputedStyle(el).paddingBottom); };
+    var vagas=0;
+    while(lab.getBoundingClientRect().bottom>alja()+1 && vagas<80){
+      var sorok=function(t){ return t.querySelectorAll('tr:not(.tobb)'); };
+      var oszlopH=function(t){ return [].slice.call(t.closest('.ket>div').children).reduce(function(h,x){ return h+x.getBoundingClientRect().height; },0); };
+      // a magasabb sorpár celláját vágjuk: a hosszabb oszlop legmagasabb táblázatából
+      var tb=[].slice.call(el.querySelectorAll('.ket table tbody')).filter(function(t){ return sorok(t).length>3; }).sort(function(a,c){ return oszlopH(c)-oszlopH(a) || c.getBoundingClientRect().height-a.getBoundingClientRect().height; })[0];
+      if(!tb) break; var sr=sorok(tb); sr[sr.length-1].remove(); vagas++;
+      if(!tb.querySelector('.tobb')) tb.insertAdjacentHTML('beforeend','<tr class="tobb"><td colspan="10" class="kicsi">… a többi a honlapon (QR-kód az 1. oldalon).</td></tr>');
+    }
+    var ol=k&&k.querySelector('ol');
+    while(ol && ol.children.length>1 && ol.lastElementChild.getBoundingClientRect().bottom>k.getBoundingClientRect().bottom) ol.lastElementChild.remove();
+    if(ol && ol.lastElementChild && ol.lastElementChild.getBoundingClientRect().bottom>k.getBoundingClientRect().bottom+1) k.remove();
+  });
 }
 function lapRajz(nev,p,tk){
   if(LAP.lap==='oktatas.html' && ISK){ lapRajzOkt(nev,p,tk); return; }
@@ -938,11 +1056,11 @@ $('#bLapPdf').addEventListener('click',function(){
   var vege=function(szoveg){ gomb.disabled=false; all.textContent=szoveg||regi; };
   var n=2, hiba=function(){ vege('A PDF nem készült el. Használd a Nyomtatás gombot.'); };
   var tovabb=function(){ if(--n) return;
-    var lapok=[$('#lap')]; if($('#lap2')&&!$('#lap2').hidden) lapok.push($('#lap2'));
+    var lapok=[$('#lap')]; if($('#lap2')&&!$('#lap2').hidden) lapok.push($('#lap2')); if($('#lap3')&&!$('#lap3').hidden) lapok.push($('#lap3'));
     var pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
     pdf.setProperties({title:nev+' – községlap',subject:LAP.cim||'Hargita megye térképe',creator:'szaszfzsolt.github.io/hargita-terkep'});
     var kep=function(i){   // oldalanként képpé alakítjuk, egymás után
-      if(i>=lapok.length){ pdf.save(nev+' községlap.pdf'); vege('A PDF letöltődött: '+nev+' községlap.pdf'+(lapok.length>1?' (2 oldal)':'')); return; }
+      if(i>=lapok.length){ pdf.save(nev+' községlap.pdf'); vege('A PDF letöltődött: '+nev+' községlap.pdf'+(lapok.length>1?' ('+lapok.length+' oldal)':'')); return; }
       var lap=lapok[i];
       html2canvas(lap,{scale:2.6,backgroundColor:'#ffffff',logging:false,windowWidth:Math.max(lap.scrollWidth+40,document.documentElement.clientWidth)}).then(function(c){
         if(i) pdf.addPage('a4','portrait');

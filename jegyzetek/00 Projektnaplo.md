@@ -324,3 +324,7 @@
 - Következő ötlet: **vizsga és társadalom** (9.) vagy **rangsor-változás 2015 → 2026** (8.).
 - Zsolt helyismerete: Vágás = Székelydobó–Vágás–Béta közös iskolája (elemi Dobón és Bétán, felső Vágáson; egyesek Bögözbe, Udvarhelyre járnak). Felugró ablakban „Helyismeret” megjegyzésként (`TAG_MEGJ`).
 - Vágás felső tagozata 2023/24–2024/25-ben valóban szünetelt (3–5 gyerek osztályonként, Bögözben tanultak), 2025/26-ban újraindult az V. osztály; a megjegyzés kiegészítve.
+
+## 2026-12-10 este – Tanügyi községlap 3. oldal
+- Új 3. oldal a nyomtatható tanügyi községlapon: bejárási térkép és táblázat, évfolyamok, tagozatváltozások (helyismerettel), előrejelzés, tannyelv, kérdések. Részletek: [[Oktatasi terkep]].
+- Ellenőrzés: Playwright, 4 község (Bögöz, Maroshévíz, Csíkszentgyörgy, Zetelaka), nyomtatás PDF-be: 3 oldal, nem lóg ki, 0 JS-hiba.
