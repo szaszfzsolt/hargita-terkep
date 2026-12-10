@@ -330,3 +330,4 @@
 - Ellenőrzés: Playwright, 4 község (Bögöz, Maroshévíz, Csíkszentgyörgy, Zetelaka), nyomtatás PDF-be: 3 oldal, nem lóg ki, 0 JS-hiba.
 - Javítva: a 3. oldalon a „… a többi a honlapon” sor 10 oszlopos volt, ezért a bejárási táblázat csak a hasáb felét töltötte ki (Zsolt jelezte, Felsőboldogfalva).
 - Helyismeret: Székelylengyelfalva Waldorf-iskolája (Udvarhely környékéről, iskolabusz Felsőboldogfalváról Udvarhelyen át); a megjegyzés az előrejelzés és az összevont osztályok felugró ablakában is.
+- Rendrakás a 3. oldalon: lakosság nélküli bejárási táblázat, kiegyenlített hasábok, tartalomhoz igazodó térképmagasság, Waldorf-lábjegyzet az előrejelzésnél. Mind a 67 egységen kifér minden, legalább 3 kérdéssel.

@@ -482,3 +482,6 @@ figure.kepK img{width:clamp(90px,10vw,150px);height:clamp(68px,7.5vw,110px);obje
 #lap3 .kerdes .v{height:4mm}
 #lap3 table.bejtab td{white-space:nowrap}
 #lap3 table.bejtab td .kicsi{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lap3 .ket .szak>h2{margin-top:0}
+#lap3 .ket .szak+.szak{margin-top:2mm}
+#lap3 .ket{align-items:start}

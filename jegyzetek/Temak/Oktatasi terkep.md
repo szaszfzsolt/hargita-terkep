@@ -80,6 +80,8 @@ Indult: 2026-12-08. A népességföldrajzi térkép Iskolahálózat-témájának
 - Ha nem fér ki: a hosszabb oszlop legmagasabb táblázatának utolsó sorai maradnak le („… a többi a honlapon”), a kérdések rovata legalább 24 mm. Tesztelve: Bögöz, Maroshévíz, Csíkszentgyörgy (9 település), Zetelaka – vágás nélkül kifér.
 - Kód: `lapOkt3Terkep` (második rejtett térkép, a bejárási rétegekkel), `lapRajzOkt3`, `lapOkt3Bejar/Evf/Jovo/Tag/Tny`; CSS: a `#lap2` szabályai `#lap3`-ra is; a PDF-mentés és a nyomtatás mindhárom oldalt viszi.
 
+- **Rendrakás (2026-12-10 késő este):** a bejárási táblázatból kikerült a lakosságszám (az 1. oldalon megvan); a rovatok egy kéthasábos blokkban, a bejárás balra, az évfolyamok jobbra rögzítve, a többi a rövidebb hasáb aljára (`lapOkt3Elrendez`); a térkép magassága 66 → legfeljebb 40 mm-ig csökken, amíg minden táblázatsor és legalább 3 kérdés kifér (`lapOkt3Magassag`, előbb üres térképhellyel kimérve). Az előrejelzési táblázatban a Waldorf-iskola csillagot és lábjegyzetet kap (`JOVO_NEM`). Tesztelve mind a 67 közigazgatási egységen: sehol nem marad le sor, 3–6 kérdés fér ki, 0 JS-hiba.
+
 ## Ötletek: mit lehet még a meglévő adatokból
 1. ✅ (2026-12-10, „🚌 Bejárás” nézet) **Bejárási távolság**: minden iskola nélküli faluból a legközelebbi általános iskola és líceum úttávolsága (OSM-úthálózat már megvan a közlekedési témában). Térkép: „hány km-t utazik egy ötödikes”.
 2. ✅ (2026-12-10, „⚠ Összevont osztályok” nézet) **Iskolabezárás-veszély**: összevonható az évjárat-adat (0–6 évesek) és az iskolák mostani létszáma → mely elemi iskolákba jár 2030-ban kevesebb mint 10 gyerek (összevont osztályok).
