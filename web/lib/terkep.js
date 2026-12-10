@@ -2773,6 +2773,7 @@ function jovoHtml(k,t){
   var o='<div class="utp"><b class="c">'+esc(t)+'</b><div class="meta">'+(t!==k?esc(k)+' · ':'')+'Várható diáklétszám a település iskoláiban, '+tv2(ev)+' (előrejelzés)</div>';
   if (el[0]) o+='<div>Elemi tagozat (előkészítő–IV.): <b>'+el[0]+' → '+el[1]+'</b> ('+elojel(el[2])+'%)</div>';
   if (fe[0]) o+='<div>Felső tagozat (V–VIII.): <b>'+fe[0]+' → '+fe[1]+'</b> ('+elojel(fe[2])+'%)</div>';
+  o+=tagMegjHtml(k,t);
   o+=jovoTabla(x,ev)+'<div class="meta">Felső sor: '+tv2(ISK.jovo.alap)+' (SIIIR), alsó: '+tv2(ev)+' (becslés; piros: várhatóan nem lesz diák). Akik már iskolába járnak, évről évre feljebb lépnek; az új előkészítősök és ötödikesek a község születéseiből jönnek, a település mai részesedése szerint. Kis iskolánál ±2–3 gyerek is sokat számít: ez irány, nem pontos szám.</div>';
   return o+'</div>';
 }
@@ -2838,6 +2839,7 @@ function veszHtml(k,t){
   var o='<div class="utp"><b class="c">'+esc(t)+'</b><div class="meta">'+(t!==k?esc(k)+' · ':'')+'Elemi tagozat (előkészítő–IV.), a település iskoláiban együtt</div>';
   o+='<div>'+tv2(J.alap)+': <b>'+r[0]+'</b> diák → '+tv2(ev)+': <b>'+n1+'</b> (becslés)</div>';
   o+='<div style="margin:3px 0"><b style="color:'+K[3]+'">● '+K[4]+':</b> '+K[5]+'</div>';
+  o+=tagMegjHtml(k,t);
   o+='<div class="meta" style="margin-top:4px">Évről évre (az első oszlop a SIIIR, a többi becslés):</div>'+veszSorHtml(x,ev);
   if (el && r[0]>=10) o+='<div>Várhatóan '+tv2(el)+'-ban csökken először 10 alá.</div>';
   o+='<div class="meta" style="margin-top:4px">Évfolyamonként:</div>'+jovoTabla(x,ev);
@@ -2980,7 +2982,9 @@ var TAG_ST=[-50,'#c92a2a',-25,'#ff8787',0,'#f1f3f5',25,'#74c0fc',50,'#1971c2'];
 var TAG_MEGJ={
   'Bögöz|Vágás':'A vágási Márton Áron Általános Iskola Székelydobó, Vágás és Béta közös iskolája: 2018/19 óta itt csak felső tagozat van, az elemisek Székelydobón és Bétán tanulnak. Nem minden gyerek jön ide: egyesek Bögözbe járnak, másokat a szülők Székelyudvarhelyre hordanak. 2023/24-ben és 2024/25-ben a kevés gyerek (osztályonként 3–5) miatt nem lehetett önálló osztályt indítani; összevont osztályok helyett a vágási felső tagozatosok Bögözben tanultak. 2025/26-ban újraindult az V. osztály, a következő tanévben ismét lesz ötödik; utána a létszám miatt bizonytalan.',
   'Bögöz|Székelydobó':'A Vágás–Székelydobó–Béta iskolaközösség elemi tagozata: 2018/19 óta itt tanulnak a dobói elemisek (előtte Vágáson); V. osztálytól Vágásra járnak.',
+  'Felsőboldogfalva|Székelylengyelfalva':'Székelylengyelfalván Waldorf-iskola működik: diákjait Székelyudvarhely egész környékéről kapja, felmenő ágon bővül (2024/25-től felső tagozat is), a szülők önzetlen adományaiból. A diákokat a Felsőboldogfalváról induló iskolabusz Székelyudvarhelyen át gyűjti össze. Ezért a létszáma nem a falu gyerekeitől függ: az előrejelzés (amely a helyi születésekből számol) itt nem érvényes.',
   'Bögöz|Béta':'A Vágás–Székelydobó–Béta iskolaközösség elemi tagozata; V. osztálytól Vágásra (vagy Bögözbe, Székelyudvarhelyre) járnak.'};
+function tagMegjHtml(k,t){ var m=TAG_MEGJ[k+'|'+t]; return m?'<div style="margin:4px 0;padding:4px 6px;border-left:3px solid #4dabf7;font-size:12.5px"><b>Helyismeret:</b> '+esc(m)+'</div>':''; }
 function tagSz(){ return TAG_SZ.filter(function(x){ return x[0]===(iskAll.gsz||'fe'); })[0]; }
 function tagEvTv(e){ return tv2(e); }
 // egy település eseményei: [kategória, szint betű, év]

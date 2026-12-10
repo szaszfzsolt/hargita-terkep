@@ -328,3 +328,5 @@
 ## 2026-12-10 este – Tanügyi községlap 3. oldal
 - Új 3. oldal a nyomtatható tanügyi községlapon: bejárási térkép és táblázat, évfolyamok, tagozatváltozások (helyismerettel), előrejelzés, tannyelv, kérdések. Részletek: [[Oktatasi terkep]].
 - Ellenőrzés: Playwright, 4 község (Bögöz, Maroshévíz, Csíkszentgyörgy, Zetelaka), nyomtatás PDF-be: 3 oldal, nem lóg ki, 0 JS-hiba.
+- Javítva: a 3. oldalon a „… a többi a honlapon” sor 10 oszlopos volt, ezért a bejárási táblázat csak a hasáb felét töltötte ki (Zsolt jelezte, Felsőboldogfalva).
+- Helyismeret: Székelylengyelfalva Waldorf-iskolája (Udvarhely környékéről, iskolabusz Felsőboldogfalváról Udvarhelyen át); a megjegyzés az előrejelzés és az összevont osztályok felugró ablakában is.
