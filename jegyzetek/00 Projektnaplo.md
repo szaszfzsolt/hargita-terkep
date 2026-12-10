@@ -303,3 +303,9 @@
 - Ellenőrzés: Playwright, táblán és telefonon, 0 JS-hiba.
 - Következő ötlet az oktatási listáról: **bejárási távolság** (iskola nélküli falvakból a legközelebbi iskoláig).
 
+## 2026-12-10 este – 🚌 Bejárás: hány km az iskola?
+- Új nézet az oktatási (és népességföldrajzi) térképen: minden településről a legközelebbi elemi tagozat, felső tagozat és líceum úttávolsága, autós ideje és útvonala (OSRM, OpenStreetMap-úthálózat; Zsolt gépének böngészőjéből lekérdezve). Részletek: [[Oktatasi terkep]].
+- Felső tagozat 167 településen nincs helyben (48 ezer lakos), átlag 3,5 km; líceum 247 településről átlag 8,9 km, a legmesszebb Bélbor (25,8 km), Farkaspalló, Kászonfeltíz, Homoródújfalu.
+- Ellenőrzés: Playwright, táblán és telefonon (nézet, szintváltás, lista → felugró ablak), népességföldrajzi lap: 0 JS-hiba.
+- **Zsolt:** a megyehatár menti falvaknál (Bélbor, Homoródújfalu, Székelyszentlélek környéke) érdemes ránézni, nem a szomszéd megyébe járnak-e; Egerszék és Gyürke számai kétesek.
+- Következő ötlet az oktatási listáról: **tannyelv-térkép** (4.) vagy **felső tagozat a falvakban 1992-höz képest** (5.).
