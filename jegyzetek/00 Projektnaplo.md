@@ -309,3 +309,9 @@
 - Ellenőrzés: Playwright, táblán és telefonon (nézet, szintváltás, lista → felugró ablak), népességföldrajzi lap: 0 JS-hiba.
 - **Zsolt:** a megyehatár menti falvaknál (Bélbor, Homoródújfalu, Székelyszentlélek környéke) érdemes ránézni, nem a szomszéd megyébe járnak-e; Egerszék és Gyürke számai kétesek.
 - Következő ötlet az oktatási listáról: **tannyelv-térkép** (4.) vagy **felső tagozat a falvakban 1992-höz képest** (5.).
+
+## 2026-12-10 este – 🗣 Tannyelv
+- Új nézet: a magyar és román tannyelvű óvodások, diákok aránya községenként (2015/16–2025/26), eltérés a 2021-es magyar anyanyelvű lakosság arányától, és iskolák településenként. Községkártyán is. Részletek: [[Oktatasi terkep]].
+- Óvoda–VIII.: 87,9% tanul magyarul (2015/16: 85,7%), a lakosság 87,2%-a magyar anyanyelvű. Ahol kevesebben tanulnak magyarul, mint várnánk: Galócás, Gyergyótölgyes, Székelyandrásfalva, Maroshévíz, Vasláb, Csíkszentmihály, Gyergyóholló.
+- Ellenőrzés: Playwright, táblán és telefonon (mind a három mód, szintváltás, tanévváltás, lista → felugró ablak, községkártya): 0 JS-hiba. (Tesztkörnyezetben a műholdcsempék helyett üres csempék kellenek, különben a térkép nem töltődik be.)
+- Következő ötlet: **felső tagozat a falvakban 1992-höz képest** (5.) vagy **vizsga és társadalom** (9.).
