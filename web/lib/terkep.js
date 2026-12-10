@@ -1886,7 +1886,7 @@ var ISK_SZINT=[
 var ISK_SZIN={}, ISK_NEV={}; ISK_SZINT.forEach(function(x){ ISK_SZIN[x[0]]=x[2]; ISK_NEV[x[0]]=x[1]; });
 var ISK_HELY=['közelítő hely (a település pontja mellett)','pontos hely','valószínű hely (a település egyetlen ilyen épülete az OpenStreetMapen)','kézzel megadott hely (helyismeret alapján)'];
 function iskBetolt(kesz){ scriptBetolt('adat/iskolak.js','HARGITA_ISK',function(){ ISK=window.HARGITA_ISK; iskElokeszit();
-  var tovabb=function(){ ISK.felv=window.HARGITA_FELV||null; var vege=function(){ ISK.jovo=window.HARGITA_JOVO||null; if (!ISK.jovo) { var g=document.querySelector('[data-im="jovo"]'); if (g) g.hidden=true; } kesz(); }; scriptBetolt('adat/jovo.js','HARGITA_JOVO',vege,vege); }; scriptBetolt('adat/felveteli.js','HARGITA_FELV',tovabb,tovabb); }); }
+  var tovabb=function(){ ISK.felv=window.HARGITA_FELV||null; var vege=function(){ ISK.jovo=window.HARGITA_JOVO||null; if (!ISK.jovo) { var g=document.querySelector('[data-im="jovo"]'); if (g) g.hidden=true; } var vege2=function(){ ISK.helyi=window.HARGITA_HELYI||null; kesz(); }; scriptBetolt('adat/helyi_siiir.js','HARGITA_HELYI',vege2,vege2); }; scriptBetolt('adat/jovo.js','HARGITA_JOVO',vege,vege); }; scriptBetolt('adat/felveteli.js','HARGITA_FELV',tovabb,tovabb); }); }
 function iskElokeszit(){
   if (ISK._kesz) return; ISK._kesz=true;
   ISK.f=ISK.egysegek.features.map(function(f){ return f.properties; });
@@ -2294,6 +2294,7 @@ function iskHtml(p){
   if (p.st==='PJ') { var tag=ISK.f.filter(function(q){ return q.pj===p.i; }); o+='<div>Önálló intézmény'+(tag.length?', '+tag.length+' tagintézménnyel: '+tag.map(function(q){ return esc(q.n)+' ('+esc(q.t)+')'; }).join(', '):'')+'.</div>'; }
   else if (p.st==='AR' && p.pj!=null) o+='<div>Tagintézmény, anyaiskolája: <b>'+esc(ISK.f[p.pj].n)+'</b> ('+esc(ISK.f[p.pj].t)+').</div>';
   if (p.cim) o+='<div class="meta">📍 '+esc(p.cim)+'</div>';
+  var hx=helyiEgyseg(p); if (hx) o+='<div>Óvodás '+hx[0]+'-ben: <b>'+hx[1].ossz+'</b> <span class="meta">(az iskola SIIIR-listája szerint)</span></div>';
   if (p.ny || p.n25) o+='<div class="meta">'+(p.ny?'Tannyelv: <b>'+ISK_NY[p.ny]+'</b>':'')+(p.n25?(p.ny?' · ':'')+tv2(ISK.lEv)+': '+['bol','ovo','ele','alt','lic','pro','post'].filter(function(k){ return p.n25[k]; }).map(function(k){ return {bol:'bölcsőde',ovo:'óvoda',ele:'elemi',alt:'felső tagozat',lic:'líceum',pro:'szakiskola',post:'posztliceális'}[k]+' '+p.n25[k]; }).join(', '):'')+'</div>';
   if (p.l) o+='<div style="font-weight:600;margin-top:6px">👧 Beíratott gyerekek, tanulók ebben az épületben (SIIIR)</div>'+iskSor(p.l);
   if (p.lpj && p.lpj.length) o+='<div class="meta">Az egész intézmény a tagintézményekkel: '+iskSor(p.lpj,true)+'</div>';
@@ -2654,6 +2655,24 @@ function jovoKartya(nev){
   o+='<p class="hint" style="color:var(--ink)">Folytonos vonal: INS TEMPO 2012–2024, a '+tv2(J.alap)+'-os pont a SIIIR évfolyamaiból; szaggatott vonal: becslés. Az új évjáratok a község születéseiből (INS TEMPO) és a mostani arányokból jönnek; ami már iskolában van, feljebb lép. Iskolabezárást, összevonást nem lát előre. Részletek: „🔮 Ki jár majd iskolába?” nézet.</p>';
   return o;
 }
+/* ---------- Helyi SIIIR-adatok (az iskola saját tanulólistájából; most csak Bögöz) – web/adat/helyi_siiir.js ---------- */
+function helyiEgyseg(p){ var H=ISK.helyi, K=H&&H.kozseg[p.k]; if (!K) return null; var x=K.telep.filter(function(y){ return y.kod===String(p.c); })[0]; return x?[K.tanev,x]:null; }
+function helyiKartya(nev){
+  var H=ISK.helyi, K=H&&H.kozseg[nev]; if (!K) return '';
+  var T=K.telep, ossz=T.reduce(function(s,x){ return s+x.ossz; },0), tav=T.reduce(function(s,x){ return s+(x.tavaly||0); },0);
+  var cs=K.csoportok.map(function(c,i){ return T.some(function(x){ return x.csop[i]; })?i:-1; }).filter(function(i){ return i>=0; });
+  var csNev={'kiscsoport':'kis','középső csoport':'középső','nagycsoport':'nagy','vegyes csoport':'vegyes'};
+  var o='<h4>🧸 Óvodások '+K.tanev+' – az iskola SIIIR-listájából</h4>';
+  o+='<div class="nepkat"><span>Óvodás a községben '+K.tanev+'-ben: <b>'+ossz+'</b></span><span>'+tv2(ISK.lEv)+'-ban (SIIIR, data.gov.ro): <b>'+tav+'</b> ('+elojel(tav?Math.round((ossz-tav)/tav*1000)/10:0)+'%)</span></div>';
+  o+='<table class="isktab"><tr><th>Település</th><th>'+tv2(ISK.lEv).slice(2)+'</th><th>'+K.tanev.slice(2)+'</th>'+cs.map(function(i){ return '<th>'+csNev[K.csoportok[i]]+'</th>'; }).join('')+'</tr>'+
+    T.map(function(x){ return '<tr><td>'+esc(x.t)+'</td><td>'+(x.tavaly==null?'–':x.tavaly)+'</td><td><b>'+x.ossz+'</b></td>'+cs.map(function(i){ return '<td>'+(x.csop[i]||'')+'</td>'; }).join('')+'</tr>'; }).join('')+
+    '<tr><td><b>Összesen</b></td><td>'+tav+'</td><td><b>'+ossz+'</b></td>'+cs.map(function(i){ return '<td>'+T.reduce(function(s,x){ return s+x.csop[i]; },0)+'</td>'; }).join('')+'</tr></table>';
+  var SZ=['#4dabf7','#f59f00','#51cf66','#cc5de8','#ff6b6b','#20c997'];
+  var sorok=T.map(function(x,j){ return {nev:x.t,szin:SZ[j%SZ.length],v:x.kor}; });
+  o+=dgOszlop({cimkek:K.korok.map(function(k){ return k.replace(' éves','').replace('2 év alatti','2 alatt'); }),sorok:sorok,W:320,H:130,ertek:1,cim:'Életkor '+K.kornap.slice(0,4)+'. szept. 1-jén (betöltött év)'})+dgJm(sorok);
+  o+='<p class="hint" style="color:var(--ink)">Forrás: '+esc(K.forras)+'. A 2 évesek év végéig betöltik a 3-at, ezért járhatnak kiscsoportba. Ilyen részletes, friss adat csak ehhez a községhez van, mert a többi község iskoláinak listájához nem férünk hozzá; a térkép többi része mindenhol a nyilvános adatokból (INS TEMPO, data.gov.ro) készül.</p>';
+  return o;
+}
 function iskInfo(){
   var el=$('#iIsk');
   if (allapot.tema==='isk' && ISK && ISK.felv && iskAll.m==='felv' && map.getSource('iskfelv') && iskInfo.utolso!==allapot.kozseg) { iskInfo.utolso=allapot.kozseg; iskFrissitCsakSzoveg(); }
@@ -2673,6 +2692,7 @@ function iskInfo(){
   if (ef.length) o+='<h4>🕳 Évfolyamok '+tv2(ISK.lEv)+' (piros: nincs diák, sárga: összevont osztály)</h4>'+ef.sort(function(a,b){ return b.n-a.n; }).map(function(x){ return '<div style="font-size:12.5px;font-weight:600;margin-top:4px">'+esc(x.t)+(x.hiany.length?' <span style="color:#e8590c">· hiányzik: '+evfTartomany(x.hiany)+'</span>':'')+'</div>'+iskEvfTabla(x); }).join('');
   if (ISK.jovo) o+=jovoKartya(nev);
   o+=iskUtan(nev,false);
+  o+=helyiKartya(nev);
   var ej=iskEvjaratDg(nev); if (ej) o+='<h4>👶 Évjáratok: született és ma itt lakik</h4>'+ej;
   var en=iskEnDg(nev);
   if (en) { var V=iskVizsga(nev), M=iskVizsga(null), e3=ISK.evek.en.slice(-3), r=function(k,o2){ var x=vkIdoszak(o2.en,e3,k).v; return x==null?'–':szamT(iskKerek(x,k==='p5'?0:2))+(k==='p5'?'%':''); };

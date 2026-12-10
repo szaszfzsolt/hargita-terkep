@@ -294,3 +294,7 @@
 - Ellenőrzés: Playwright táblán (1920×1080) és telefonon (390×844): nézet, minden mutató, tanévváltás, lista → felugró ablak, községkártya (Bögöz, Csíkszereda, Kányád), tanügyi községlap (2 oldal, nem lóg ki; a kérdések száma ugyanannyi, mint előtte): 0 JS-hiba (csak a tesztkörnyezetben elérhetetlen csempék).
 - **Zsolt:** élesben megnézni a települési köröket és feliratokat; a kis iskolák (Marosfő, Fülpe, Fundoja) számai csak irányt mutatnak.
 
+## 2026-12-10 – Bögöz: óvodások 2026/27 az iskola SIIIR-listájából
+- Bögöz községkártyáján új szakasz (csak itt, mert más községek listájához nincs hozzáférés): 127 óvodás 2026/27-ben, településenként és csoportonként, életkor szerint; az egységek felugró ablakában is. Adat: `web/adat/helyi_siiir.js`, szkript: `szkriptek/web/helyi_siiir_adat.py`. Részletek: [[Oktatasi terkep]].
+- Ellenőrzés: Playwright, táblán és telefonon, 0 JS-hiba.
+

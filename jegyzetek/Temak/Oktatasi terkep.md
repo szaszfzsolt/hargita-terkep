@@ -32,6 +32,11 @@ Indult: 2026-12-08. A népességföldrajzi térkép Iskolahálózat-témájának
 - A „legmagasabb szint” a 2021-es egységlistán alapul (a 2025-ös összevonások nélkül). Ahol egy tagintézmény létszáma már az anyaiskolánál szerepel (pl. Vágás 2023 óta), a táblázatban „–” áll.
 - Az óvodába járók aránya lakcím szerinti gyerekszámmal számol: a külföldön élő, de itt bejelentett gyerekek lefelé húzzák.
 
+## Helyi SIIIR-adat: Bögöz óvodásai 2026/27 (2026-12-10)
+- Csak Bögöz községnél: a községkártyán „🧸 Óvodások 2026/27 – az iskola SIIIR-listájából” (település × csoport táblázat a 2025/26-os SIIIR-számmal összevetve, életkor-oszlopdiagram), és az óvodás egységek felugró ablakában egy sor. 127 óvodás (Bögöz 48, Agyagfalva 44, Székelydobó 22, Béta 13).
+- Forrás: az iskola saját SIIIR-tanulólistája, Zsolt gépén név nélkül összesítve (muhely: `eszkozok/iskolak/ovodasok_siiir.py`, eredmény: `adatok/iskolak/hargita/siiir_ovodasok/bogoz-2026-2027/`). A weboldalra csak település × csoport és település × korcsoport összeg kerül, nemek szerinti bontás nem.
+- Frissítés: `python3 szkriptek/web/helyi_siiir_adat.py <a reszletes.csv útvonala>` → `web/adat/helyi_siiir.js`. Napközi az exportban nincs jelölve.
+
 ## Ki jár majd iskolába? (2026-12-10, v2.6)
 - Új nézet: **🔮 Ki jár majd iskolába?** Előrejelzés 2026/27–2031/32-re, községenként (színezés) és a települések iskoláira (körök, mellettük a várható létszám). Mutató: elemi tagozat, felső tagozat, előkészítősök, ötödikesek, előkészítő–VIII.; tanévválasztó. Lista: községek a legnagyobb csökkenéssel kezdve, és a 15 legkisebb várható létszámú település (kattintásra odarepül, felugró ablak évfolyamonként 2025/26 és a választott év).
 - **Módszer (évjárat-továbbvezetés):** a SIIIR 2025/26-os évfolyamai évről évre feljebb lépnek (elemin belül, felső tagozaton belül); az új előkészítősök a 6 évvel, az új ötödikesek a 11 évvel korábbi születésekből (INS TEMPO POP201D, az anya lakhelye szerint) jönnek, a község mai „elemis / született” és „felső tagozatos / született” arányával (ebben benne van a bejárás és az elvándorlás). Településre a község új évjáratát a település mai részesedése szerint osztja el. 2031/32-ig minden évjárat megszületett.
