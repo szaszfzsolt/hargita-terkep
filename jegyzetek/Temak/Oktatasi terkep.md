@@ -32,6 +32,12 @@ Indult: 2026-12-08. A népességföldrajzi térkép Iskolahálózat-témájának
 - A „legmagasabb szint” a 2021-es egységlistán alapul (a 2025-ös összevonások nélkül). Ahol egy tagintézmény létszáma már az anyaiskolánál szerepel (pl. Vágás 2023 óta), a táblázatban „–” áll.
 - Az óvodába járók aránya lakcím szerinti gyerekszámmal számol: a külföldön élő, de itt bejelentett gyerekek lefelé húzzák.
 
+## ⚠ Összevont osztályok – bezárás-veszély (2026-12-10)
+- Új nézet: minden település, ahol ma van elemi oktatás (146), a kör színe az elemi tagozat (előkészítő–IV.) várható létszámának kategóriája a választott tanévben: **10 alatt** (az egész elemi egy osztály, bezárás/csatolás határa) · **10–19** (egy-két összevont osztály) · **20–49** (részben összevont) · **50+** (minden évfolyam külön lehet). Fehér keret: lejjebb csúszik a mostani kategóriájából. Lista a 20 alattiakról, felugró ablakban évről évre sor és évfolyamtábla; a községkártya „🔮” részében egy sor a 20 alatti iskolákról.
+- Eredmény: 10 alatt 2025/26-ban 7, 2031/32-ben várhatóan 11 iskola (pl. Marosfő, Fülpe, Fundoja, Hargitafürdő, Kalnács, Atyha, Hidegkút, Lóvész, Küküllőkeményfalva, Tibód, Hodgya); 10–19 között 25 → 26.
+- Határ: 198/2023-as törvény 23. cikk a 141/2025-tel módosítva: elemi osztály 12–24 diák, kisebbségi tannyelvű osztály legalább ennek 80%-a (≈10). Kivételt a minisztérium engedélyezhet.
+- Adat: nincs új fájl, a `jovo.js`-ből számol. Kód: `VESZ_KAT`, `iskVeszAllit`, `veszGeo`, `veszHtml` (`web/lib/terkep.js`), gomb a három lapon (`data-im="vesz"`).
+
 ## Helyi SIIIR-adat: Bögöz óvodásai 2026/27 (2026-12-10)
 - Csak Bögöz községnél: a községkártyán „🧸 Óvodások 2026/27 – az iskola SIIIR-listájából” (település × csoport táblázat a 2025/26-os SIIIR-számmal összevetve, életkor-oszlopdiagram), és az óvodás egységek felugró ablakában egy sor. 127 óvodás (Bögöz 48, Agyagfalva 44, Székelydobó 22, Béta 13).
 - Forrás: az iskola saját SIIIR-tanulólistája, Zsolt gépén név nélkül összesítve (muhely: `eszkozok/iskolak/ovodasok_siiir.py`, eredmény: `adatok/iskolak/hargita/siiir_ovodasok/bogoz-2026-2027/`). A weboldalra csak település × csoport és település × korcsoport összeg kerül, nemek szerinti bontás nem.
@@ -48,7 +54,7 @@ Indult: 2026-12-08. A népességföldrajzi térkép Iskolahálózat-témájának
 
 ## Ötletek: mit lehet még a meglévő adatokból
 1. **Bejárási távolság**: minden iskola nélküli faluból a legközelebbi általános iskola és líceum úttávolsága (OSM-úthálózat már megvan a közlekedési témában). Térkép: „hány km-t utazik egy ötödikes”.
-2. ~~**Iskolabezárás-veszély**~~ → kész alapváltozat: 🔮 Ki jár majd iskolába? (2026-12-10). **Iskolabezárás-veszély**: összevonható az évjárat-adat (0–6 évesek) és az iskolák mostani létszáma → mely elemi iskolákba jár 2030-ban kevesebb mint 10 gyerek (összevont osztályok).
+2. ✅ (2026-12-10, „⚠ Összevont osztályok” nézet) **Iskolabezárás-veszély**: összevonható az évjárat-adat (0–6 évesek) és az iskolák mostani létszáma → mely elemi iskolákba jár 2030-ban kevesebb mint 10 gyerek (összevont osztályok).
 3. **Nyolcadikosból érettségiző**: a községi nyolcadikosszám (képességvizsga-jelentkezők) és négy évvel később a megyei érettségizők aránya → becsült lemorzsolódás (csak megyei szinten megbízható).
 4. **Tannyelv**: az anyanyelvi vizsgajegy jelzi a magyar tagozatot; térkép a magyar és a román tannyelvű egységekről, nemzetiségi adattal (Népesség téma) összevetve.
 5. **Felső tagozat a falvakban 1992-höz képest**: a SCL103D szinti idősorból, hol szűnt meg az V–VIII. osztály.

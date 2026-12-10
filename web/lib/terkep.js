@@ -1886,7 +1886,7 @@ var ISK_SZINT=[
 var ISK_SZIN={}, ISK_NEV={}; ISK_SZINT.forEach(function(x){ ISK_SZIN[x[0]]=x[2]; ISK_NEV[x[0]]=x[1]; });
 var ISK_HELY=['közelítő hely (a település pontja mellett)','pontos hely','valószínű hely (a település egyetlen ilyen épülete az OpenStreetMapen)','kézzel megadott hely (helyismeret alapján)'];
 function iskBetolt(kesz){ scriptBetolt('adat/iskolak.js','HARGITA_ISK',function(){ ISK=window.HARGITA_ISK; iskElokeszit();
-  var tovabb=function(){ ISK.felv=window.HARGITA_FELV||null; var vege=function(){ ISK.jovo=window.HARGITA_JOVO||null; if (!ISK.jovo) { var g=document.querySelector('[data-im="jovo"]'); if (g) g.hidden=true; } var vege2=function(){ ISK.helyi=window.HARGITA_HELYI||null; kesz(); }; scriptBetolt('adat/helyi_siiir.js','HARGITA_HELYI',vege2,vege2); }; scriptBetolt('adat/jovo.js','HARGITA_JOVO',vege,vege); }; scriptBetolt('adat/felveteli.js','HARGITA_FELV',tovabb,tovabb); }); }
+  var tovabb=function(){ ISK.felv=window.HARGITA_FELV||null; var vege=function(){ ISK.jovo=window.HARGITA_JOVO||null; if (!ISK.jovo) { ['jovo','vesz'].forEach(function(m){ var g=document.querySelector('[data-im="'+m+'"]'); if (g) g.hidden=true; }); } var vege2=function(){ ISK.helyi=window.HARGITA_HELYI||null; kesz(); }; scriptBetolt('adat/helyi_siiir.js','HARGITA_HELYI',vege2,vege2); }; scriptBetolt('adat/jovo.js','HARGITA_JOVO',vege,vege); }; scriptBetolt('adat/felveteli.js','HARGITA_FELV',tovabb,tovabb); }); }
 function iskElokeszit(){
   if (ISK._kesz) return; ISK._kesz=true;
   ISK.f=ISK.egysegek.features.map(function(f){ return f.properties; });
@@ -1921,6 +1921,11 @@ function iskReteg(){
     map.addLayer({id:'isk-jovo',type:'circle',source:'iskjovo',layout:{visibility:'none','circle-sort-key':['-',0,['get','n1']]},paint:{'circle-color':['interpolate',['linear'],['get','v']].concat(ISK_VALT_ST),'circle-stroke-color':'#0d1824','circle-stroke-width':1.2,
       'circle-radius':['interpolate',['linear'],['zoom'],8,['interpolate',['linear'],['sqrt',['max',['get','n1'],0]],0,2.5,40,13],12,['interpolate',['linear'],['sqrt',['max',['get','n1'],0]],0,5,40,26]]}});
     map.addLayer({id:'isk-jovo-szoveg',type:'symbol',source:'iskjovo',minzoom:9.6,layout:{visibility:'none','text-field':['get','szoveg'],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],9.6,10,12,13],'text-anchor':'top','text-offset':[0,0.9],'text-padding':2},paint:{'text-color':'#fff','text-halo-color':'#0d1824','text-halo-width':1.6}}); }
+  // Összevont osztályok / bezárás-veszély: az elemi tagozatok várható létszáma, kategória szerint színezve
+  if (ISK.jovo) { map.addSource('iskvesz',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    map.addLayer({id:'isk-vesz',type:'circle',source:'iskvesz',layout:{visibility:'none','circle-sort-key':['-',0,['get','n1']]},paint:{'circle-color':['match',['get','kat']].concat([].concat.apply([],VESZ_KAT.map(function(x,i){ return [i,x[3]]; }))).concat(['#adb5bd']),'circle-stroke-color':['case',['get','uj'],'#fff','#0d1824'],'circle-stroke-width':['case',['get','uj'],2.4,1.2],
+      'circle-radius':['interpolate',['linear'],['zoom'],8,['interpolate',['linear'],['sqrt',['max',['get','n1'],0]],0,3,10,7,40,12],12,['interpolate',['linear'],['sqrt',['max',['get','n1'],0]],0,6,10,13,40,24]]}});
+    map.addLayer({id:'isk-vesz-szoveg',type:'symbol',source:'iskvesz',minzoom:9.6,filter:['<',['get','kat'],2],layout:{visibility:'none','text-field':['get','szoveg'],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],9.6,10,12,13],'text-anchor':'top','text-offset':[0,0.9],'text-padding':2},paint:{'text-color':'#fff','text-halo-color':'#0d1824','text-halo-width':1.6}}); }
   // Felvételi: vonalak a nyolcadikosok iskolájától (vagy községétől) a líceumig
   map.addSource('iskfelv',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   map.addLayer({id:'isk-felv-vonal',type:'line',source:'iskfelv',filter:['==',['geometry-type'],'LineString'],layout:{visibility:'none','line-cap':'round'},paint:{'line-color':'#ffd43b','line-opacity':0.85,'line-width':['interpolate',['linear'],['get','n'],1,1.2,10,3.5,50,8,200,14]}});
@@ -2191,8 +2196,9 @@ function iskFrissit(){
   var KOZ={letsz:1,ovod:1,enk:1,felv:1,jovo:1};
   ['isk-jovo','isk-jovo-szoveg'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='jovo'?'visible':'none'); });
   ['isk-evf','isk-evf-szoveg'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='evf'?'visible':'none'); });
+  ['isk-vesz','isk-vesz-szoveg'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='vesz'?'visible':'none'); });
   ['isk-felv-vonal','isk-felv-cel','isk-felv-szam'].forEach(function(id){ if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',be&&iskAll.m==='felv'?'visible':'none'); });
-  ['isk-pont','isk-nev'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be&&!KOZ[iskAll.m]&&iskAll.m!=='falu'&&iskAll.m!=='evf'?'visible':'none'); });
+  ['isk-pont','isk-nev'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be&&!KOZ[iskAll.m]&&iskAll.m!=='falu'&&iskAll.m!=='evf'&&iskAll.m!=='vesz'?'visible':'none'); });
   ['isk-falu','isk-falu-betu'].forEach(function(id){ map.setLayoutProperty(id,'visibility',be&&iskAll.m==='falu'?'visible':'none'); });
   // a falvak iskolái nézetben a kiemelt településnevek a kör alá kerülnek, hogy ne takarják el
   var fb=be&&iskAll.m==='falu'; map.setLayoutProperty('nevek-kiemelt','text-anchor',fb?'top':'center'); map.setLayoutProperty('nevek-kiemelt','text-offset',fb?[0,0.85]:[0,0]);
@@ -2206,6 +2212,8 @@ function iskFrissit(){
     var L=(m==='letsz'?iskLetszAllit:m==='ovod'?iskOvodAllit:m==='felv'?iskFelvAllit:iskEnkAllit)(); va=L.va; sz=L.sz; ex=L.ex;
   } else if (m==='jovo' && ISK.jovo) {
     var L3=iskJovoAllit(); va=L3.va; sz=L3.sz; ex=L3.ex;
+  } else if (m==='vesz' && ISK.jovo) {
+    var L4=iskVeszAllit(); va=L4.va; sz=L4.sz; ex=L4.ex;
   } else if (m==='evf') {
     var L2=iskEvfAllit(); va=L2.va; sz=L2.sz; ex=L2.ex;
   } else if (m==='falu') {
@@ -2254,6 +2262,7 @@ function iskFrissit(){
   var sfa=$('#iskFa'); if (sfa) sfa.addEventListener('change',function(){ iskAll.fa=this.value; iskFrissit(); });
   document.querySelectorAll('.iskklista li').forEach(function(li){ li.addEventListener('click',function(){ valaszt(li.dataset.k); }); });
   document.querySelectorAll('.evflista li').forEach(function(li){ li.addEventListener('click',function(){ var x=iskEvfFalvak().filter(function(y){ return y.k===li.dataset.k && y.t===li.dataset.t; })[0]; if (!x) return; map.flyTo({center:x.ll,zoom:Math.max(map.getZoom(),12.5),duration:1200}); setTimeout(function(){ iskEvfPopup(x.k,x.t); },900); }); });
+  document.querySelectorAll('.veszlista li').forEach(function(li){ li.addEventListener('click',function(){ var x=jovoTelep().filter(function(y){ return y.k===li.dataset.k && y.t===li.dataset.t; })[0]; if (!x) return; map.flyTo({center:x.ll,zoom:Math.max(map.getZoom(),12.5),duration:1200}); setTimeout(function(){ veszPopup(x.k,x.t); },900); }); });
   var sjo=$('#iskJo'); if (sjo) sjo.addEventListener('change',function(){ iskAll.jo=this.value; iskFrissit(); });
   var sje=$('#iskJev'); if (sje) sje.addEventListener('change',function(){ iskAll.jev=+this.value; iskFrissit(); });
   document.querySelectorAll('.jovolista li').forEach(function(li){ li.addEventListener('click',function(){ var x=jovoTelep().filter(function(y){ return y.k===li.dataset.k && y.t===li.dataset.t; })[0]; if (!x) return; map.flyTo({center:x.ll,zoom:Math.max(map.getZoom(),12.5),duration:1200}); setTimeout(function(){ jovoPopup(x.k,x.t); },900); }); });
@@ -2340,6 +2349,8 @@ function iskSor(l,rovid){
   return (rovid?'':sv)+'<span>'+a[0]+'/'+String(a[0]+1).slice(2)+': <b>'+szam(a[1])+'</b> → '+b[0]+'/'+String(b[0]+1).slice(2)+': <b>'+szam(b[1])+'</b>'+(a[1]?' ('+(b[1]>=a[1]?'+':'−')+Math.abs(Math.round((b[1]-a[1])/a[1]*100))+'%)':'')+'</span>';
 }
 function iskKattint(box){
+  if (map.getLayer('isk-vesz') && map.getLayoutProperty('isk-vesz','visibility')==='visible') {
+    var fv=map.queryRenderedFeatures(box,{layers:['isk-vesz','isk-vesz-szoveg']}); if (fv.length) { veszPopup(fv[0].properties.k,fv[0].properties.t); return true; } return false; }
   if (map.getLayer('isk-jovo') && map.getLayoutProperty('isk-jovo','visibility')==='visible') {
     var fj=map.queryRenderedFeatures(box,{layers:['isk-jovo','isk-jovo-szoveg']}); if (fj.length) { jovoPopup(fj[0].properties.k,fj[0].properties.t); return true; } return false; }
   if (map.getLayer('isk-evf') && map.getLayoutProperty('isk-evf','visibility')==='visible') {
@@ -2641,6 +2652,57 @@ function jovoDg(nev,W,H){
   sorok=sorok.filter(function(s){ return s.v.some(function(v){ return v; }); });
   return dgVonal({evek:ev,sorok:sorok,W:W||320,H:H||140,cimke:1,cim:'Diáklétszám és előrejelzés'})+dgJm(sorok);
 }
+/* ---------- ⚠ Összevont osztályok: az elemi tagozatok (előkészítő–IV.) várható létszáma (a jovo.js előrejelzéséből) ---------- */
+// [kód, alsó határ, felső határ, szín, rövid név, magyarázat]; 10 ≈ a kisebbségi tannyelvű elemi osztály legkisebb létszáma (12 × 80%)
+var VESZ_KAT=[
+  ['a',0,10,'#e03131','10 diák alatt','Kevesebb gyerek, mint amennyi egyetlen osztályhoz kell: az egész elemi tagozat egy összevont osztály, ilyenkor merül fel a bezárás vagy a szomszéd iskolához csatolás.'],
+  ['b',10,20,'#f76707','10–19 diák','Az öt évfolyam egy vagy két összevont (szimultán) osztályban tanul.'],
+  ['c',20,50,'#fab005','20–49 diák','Néhány évfolyam közös osztályban tanul, a többi külön.'],
+  ['d',50,1e9,'#37b24d','50 vagy több','Átlagosan évfolyamonként legalább 10 gyerek: minden évfolyam lehet külön osztály.']];
+function veszKat(n){ for (var i=0;i<VESZ_KAT.length;i++) if (n<VESZ_KAT[i][2]) return i; return VESZ_KAT.length-1; }
+function veszSor(x){ var mu=jovoMut('el'); return [jovoOsszeg(x.e,mu)].concat(ISK.jovo.evek.map(function(t){ return Math.round(jovoOsszeg(x.p[t],mu)); })); }
+function veszTelep(){ return jovoTelep().filter(function(x){ return jovoOsszeg(x.e,jovoMut('el'))>0; }); }
+function veszGeo(){
+  var t=jovoEv(), J=ISK.jovo;
+  return {type:'FeatureCollection',features:veszTelep().map(function(x){ var r=veszSor(x), n0=r[0], n1=r[1+J.evek.indexOf(t)], k=veszKat(n1);
+    return {type:'Feature',geometry:{type:'Point',coordinates:x.ll},properties:{k:x.k,t:x.t,n0:n0,n1:n1,kat:k,uj:k<veszKat(n0),szoveg:x.t+'\n'+n1+' fő (ma '+n0+')'}}; })};
+}
+function veszSorHtml(x,kiemel){
+  var J=ISK.jovo, r=veszSor(x), ev=[J.alap].concat(J.evek);
+  return '<table class="isktab evftab veszsor"><tr>'+ev.map(function(e){ return '<th'+(e===kiemel?' style="text-decoration:underline"':'')+'>'+String(e).slice(2)+'/'+String(e+1).slice(2)+'</th>'; }).join('')+'</tr><tr>'+
+    r.map(function(n,j){ var k=VESZ_KAT[veszKat(n)]; return '<td style="background:'+k[3]+';color:'+(veszKat(n)===2?'#1a1a1a':'#fff')+';font-weight:700;border-radius:3px" title="'+k[4]+'">'+n+'</td>'; }).join('')+'</tr></table>';
+}
+function veszHtml(k,t){
+  var x=jovoTelep().filter(function(y){ return y.k===k && y.t===t; })[0]; if (!x) return '';
+  var J=ISK.jovo, ev=jovoEv(), r=veszSor(x), n1=r[1+J.evek.indexOf(ev)], K=VESZ_KAT[veszKat(n1)];
+  var el=J.evek.filter(function(e,j){ return r[1+j]<10; })[0];
+  var o='<div class="utp"><b class="c">'+esc(t)+'</b><div class="meta">'+(t!==k?esc(k)+' · ':'')+'Elemi tagozat (előkészítő–IV.), a település iskoláiban együtt</div>';
+  o+='<div>'+tv2(J.alap)+': <b>'+r[0]+'</b> diák → '+tv2(ev)+': <b>'+n1+'</b> (becslés)</div>';
+  o+='<div style="margin:3px 0"><b style="color:'+K[3]+'">● '+K[4]+':</b> '+K[5]+'</div>';
+  o+='<div class="meta" style="margin-top:4px">Évről évre (az első oszlop a SIIIR, a többi becslés):</div>'+veszSorHtml(x,ev);
+  if (el && r[0]>=10) o+='<div>Várhatóan '+tv2(el)+'-ban csökken először 10 alá.</div>';
+  o+='<div class="meta" style="margin-top:4px">Évfolyamonként:</div>'+jovoTabla(x,ev);
+  o+='<div class="meta">Kis iskolánál ±2–3 gyerek is sokat számít: ez irány, nem pontos szám. Nem tudja előre, ha egy falu gyerekeit máshová viszik, vagy ha az iskolát összevonják.</div>';
+  return o+'</div>';
+}
+function veszPopup(k,t){ var x=jovoTelep().filter(function(y){ return y.k===k && y.t===t; })[0]; if (!x) return; popup.remove(); utPopup.setLngLat(x.ll).setHTML(veszHtml(k,t)).addTo(map); }
+function iskVeszAllit(){
+  var J=ISK.jovo, t=jovoEv(), ti=1+J.evek.indexOf(t), T=veszTelep();
+  var src=map.getSource('iskvesz'); if (src) src.setData(veszGeo());
+  var db0=[0,0,0,0], db1=[0,0,0,0], uj=[];
+  T.forEach(function(x){ var r=veszSor(x), a=veszKat(r[0]), b=veszKat(r[ti]); db0[a]++; db1[b]++; if (b<a && b<2) uj.push(x.t); });
+  var va='<label>Tanév: <select id="iskJev">'+J.evek.map(function(e){ return '<option value="'+e+'"'+(e===t?' selected':'')+'>'+tv2(e)+'</option>'; }).join('')+'</select></label>';
+  var sz='Hány gyerek jár majd az elemi tagozatra (előkészítő–IV. osztály) azokon a településeken, ahol ma van elemi oktatás, és mit jelent ez az osztályokra. A '+T.length+' ilyen település közül '+tv2(J.alap)+'-ban '+db0[0]+' iskolában volt 10-nél kevesebb diák, '+tv2(t)+'-ban várhatóan '+db1[0]+' iskolában lesz. '+
+    'A törvény szerint egy elemi osztály legalább 12 diák, a magyar (kisebbségi) tannyelvű osztályokban legalább ennek 80%-a, vagyis 10 körül; ha kevesebb a gyerek, több évfolyam tanul együtt egy összevont (szimultán) osztályban. '+
+    'A kör színe a '+tv2(t)+'-os várható létszám kategóriája, a mérete a létszám; fehér keret: ide csúszik le a mostani kategóriájából. Kattints rájuk!';
+  var ex='<table class="isktab"><tr><th></th><th>'+tv2(J.alap)+'</th><th>'+tv2(t)+'</th></tr>'+VESZ_KAT.map(function(k,i){ return '<tr><td><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:'+k[3]+';margin-right:5px;vertical-align:-1px"></i>'+k[4]+'</td><td>'+db0[i]+'</td><td><b>'+db1[i]+'</b></td></tr>'; }).join('')+'</table>';
+  ex+='<div class="hint" style="color:var(--ink);margin:4px 0">'+VESZ_KAT.map(function(k){ return '<div><b style="color:'+k[3]+'">●</b> <b>'+k[4]+'</b>: '+k[5]+'</div>'; }).join('')+'</div>';
+  var tl=T.map(function(x){ return {x:x,r:veszSor(x)}; }).filter(function(y){ return y.r[ti]<20; }).sort(function(a,b){ return a.r[ti]-b.r[ti] || a.r[0]-b.r[0]; });
+  ex+='<div style="font-size:13px;font-weight:600;margin-top:8px">Ahol '+tv2(t)+'-ban 20-nál kevesebb elemis lesz ('+tl.length+' település)</div><ol class="isklista veszlista">'+tl.map(function(y,j){ var k=VESZ_KAT[veszKat(y.r[ti])];
+    return '<li data-k="'+esc(y.x.k)+'" data-t="'+esc(y.x.t)+'"><b class="h" style="color:'+k[3]+'">'+(j+1)+'.</b><span>'+esc(y.x.t)+'<small>'+(y.x.t!==y.x.k?esc(y.x.k):'')+'</small></span><span class="e"><b>'+y.r[0]+' → '+y.r[ti]+'</b><small>'+k[4]+'</small></span></li>'; }).join('')+'</ol>';
+  ex+='<p class="hint" style="color:var(--ink)">Becslés, nem jóslat: a „🔮 Ki jár majd iskolába?” előrejelzéséből (SIIIR '+tv2(J.alap)+' évfolyamonként, INS TEMPO POP201D születések, a település mai részesedése). Iskolabezárást, átirányítást nem lát előre. Létszámszabály: a 198/2023-as tanügyi törvény 23. cikke a 141/2025-ös törvénnyel módosítva (elemi osztály: legalább 12, legfeljebb 24 diák; kisebbségi tannyelvű osztály: legalább ennek 80%-a). Kivételt a minisztérium engedélyezhet. Saját számítás.</p>';
+  return {va:va,sz:sz,ex:ex};
+}
 function jovoKartya(nev){
   var J=ISK.jovo, x=J&&J.kozseg[nev]; if (!x) return '';
   var t=J.evek[J.evek.length-1], el=jovoErtek(x,jovoMut('el'),t), fe=jovoErtek(x,jovoMut('fe'),t);
@@ -2652,6 +2714,8 @@ function jovoKartya(nev){
   var tl=jovoTelep().filter(function(y){ return y.k===nev; });
   if (tl.length>1) o+='<table class="isktab"><tr><th>Település</th><th>Elemi</th><th>Felső</th></tr>'+tl.map(function(y){ var a=jovoErtek(y,jovoMut('el'),t), b=jovoErtek(y,jovoMut('fe'),t);
     var f=function(r){ return r[0]?r[0]+' → <b>'+r[1]+'</b>':'–'; }; return '<tr><td>'+esc(y.t)+'</td><td>'+f(a)+'</td><td>'+f(b)+'</td></tr>'; }).join('')+'</table>';
+  var kv=veszTelep().filter(function(y){ return y.k===nev; }).map(function(y){ return [y.t,veszSor(y)]; }).filter(function(y){ return y[1][y[1].length-1]<20; });
+  if (kv.length) o+='<div style="margin:4px 0">⚠ <b>Kis elemi tagozat '+tv2(t)+'-ban</b> (20 diák alatt, összevont osztályok): '+kv.map(function(y){ var n=y[1][y[1].length-1]; return esc(y[0])+' <b style="color:'+VESZ_KAT[veszKat(n)][3]+'">'+n+'</b>'; }).join(', ')+'. Térképen: „⚠ Összevont osztályok” nézet.</div>';
   o+='<p class="hint" style="color:var(--ink)">Folytonos vonal: INS TEMPO 2012–2024, a '+tv2(J.alap)+'-os pont a SIIIR évfolyamaiból; szaggatott vonal: becslés. Az új évjáratok a község születéseiből (INS TEMPO) és a mostani arányokból jönnek; ami már iskolában van, feljebb lép. Iskolabezárást, összevonást nem lát előre. Részletek: „🔮 Ki jár majd iskolába?” nézet.</p>';
   return o;
 }

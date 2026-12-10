@@ -298,3 +298,8 @@
 - Bögöz községkártyáján új szakasz (csak itt, mert más községek listájához nincs hozzáférés): 127 óvodás 2026/27-ben, településenként és csoportonként, életkor szerint; az egységek felugró ablakában is. Adat: `web/adat/helyi_siiir.js`, szkript: `szkriptek/web/helyi_siiir_adat.py`. Részletek: [[Oktatasi terkep]].
 - Ellenőrzés: Playwright, táblán és telefonon, 0 JS-hiba.
 
+## 2026-12-10 este – ⚠ Összevont osztályok (iskolabezárás-veszély)
+- Új nézet az oktatási térképen: az elemi tagozatok várható létszáma 2031/32-ig, négy kategóriában (10 alatt / 10–19 / 20–49 / 50+), a tanügyi törvény osztálylétszám-szabálya szerint. 10 alatt: ma 7, 2031/32-ben várhatóan 11 iskola. Részletek: [[Oktatasi terkep]].
+- Ellenőrzés: Playwright, táblán és telefonon, 0 JS-hiba.
+- Következő ötlet az oktatási listáról: **bejárási távolság** (iskola nélküli falvakból a legközelebbi iskoláig).
+
