@@ -994,7 +994,7 @@ function lapRajzOkt3(nev,p,tk){
       // a magasabb sorpár celláját vágjuk: a hosszabb oszlop legmagasabb táblázatából
       var tb=[].slice.call(el.querySelectorAll('.ket table tbody')).filter(function(t){ return sorok(t).length>3; }).sort(function(a,c){ return oszlopH(c)-oszlopH(a) || c.getBoundingClientRect().height-a.getBoundingClientRect().height; })[0];
       if(!tb) break; var sr=sorok(tb); sr[sr.length-1].remove(); vagas++;
-      if(!tb.querySelector('.tobb')) tb.insertAdjacentHTML('beforeend','<tr class="tobb"><td colspan="10" class="kicsi">… a többi a honlapon (QR-kód az 1. oldalon).</td></tr>');
+      if(!tb.querySelector('.tobb')){ var ncol=Math.max.apply(null,[].map.call(tb.closest('table').rows,function(r){ return [].reduce.call(r.cells,function(n,c){ return n+(c.colSpan||1); },0); })); tb.insertAdjacentHTML('beforeend','<tr class="tobb"><td colspan="'+ncol+'" class="kicsi" style="white-space:normal">… a többi a honlapon (QR-kód az 1. oldalon).</td></tr>'); }
     }
     var ol=k&&k.querySelector('ol');
     while(ol && ol.children.length>1 && ol.lastElementChild.getBoundingClientRect().bottom>k.getBoundingClientRect().bottom) ol.lastElementChild.remove();
