@@ -33,7 +33,7 @@ Három hullám:
 1. **Népességcsúcs-térkép:** a község színe a legnépesebb év; mellé „1910-hez képest” nézet és lejátszás 1850–2021 a meglévő évválasztóval. Adat: `nepmult.js` + `nepesseg.js`.
 2. **Hó × magasság diagram:** községpontok (x = átlagmagasság, y = elveszett havas nap), kattintásra községválasztás. Továbbvitel: „legsérülékenyebb hósáv” réteg az 500 m-es hópixelekből és a domborzatból.
 3. **Vágás Natura 2000-en belül és kívül:** évenként ha (S2 2019–2025, Hansen 2001–2024). A vágáscsempék (z13) és a `vedett.js` poligonjai megvannak; offline Python-számítás.
-4. **Ki jár majd iskolába?** Az óvodai és elemi létszámokból (TEMPO SCL103D 1992–2025, SIIIR 2015–2025) korcsoport-továbbvezetés: hány ötödikes lesz 4–6 év múlva községenként; összevetve a népességváltozással → mely iskolák ürülhetnek ki.
+4. ✅ (2026-12-10, oktatási térkép, lásd [[Oktatasi terkep]]) **Ki jár majd iskolába?** Az óvodai és elemi létszámokból (TEMPO SCL103D 1992–2025, SIIIR 2015–2025) korcsoport-továbbvezetés: hány ötödikes lesz 4–6 év múlva községenként; összevetve a népességváltozással → mely iskolák ürülhetnek ki.
 5. **Hidegzsebben élők:** a MODIS téli éjszakai átlag kiolvasása a falupontokon → „a megye leghidegebb falvai”, a havas napokkal együtt.
 
 ### B) Új megjelenítési formák

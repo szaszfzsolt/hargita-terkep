@@ -286,3 +286,11 @@
 - Zsolt jelezte: Felsőboldogfalva felirata Székelylengyelfalvára „telepedett”. Ok: a falupont (hargita_falvak.csv) rossz koordinátát kapott. Javítva az OSM-pont szerint (46,27447; 25,28040), ugyanott van a falu iskolája is.
 - Ellenőrzés mind a 264 településre az OpenStreetMap helységpontjaival (Overpass, Zsolt Chrome-jából): 45 pont 1 km-nél messzebb volt; a 2 km-nél nagyobb eltérésű **24 pontot javítottam** az OSM szerint (pl. Tusnád: Tusnádfürdő helyén volt, Csíkszentgyörgy 7 km, Gyimesközéplok 9 km, Kápolnásfalu 6 km, Homoródszentmárton 6 km, Gyergyóholló 6 km, Gyergyótölgyes 5 km). A javítás az adat.js-ben, nepesseg.js-ben, telepulesek.geojson-ban, a CSV-ben és a két EE-szkriptben is megtörtént (az EE-appokat Zsoltnak újra kell közzétennie, ha ott is kell). Gyürke (9 km eltérés) maradt: az OSM-pont kétes.
 - Az 1–2 km-es eltérések (21 db) a falu kiterjedéséből is adódhatnak, ezeket nem bántottam.
+
+## 2026-12-10 – Ki jár majd iskolába? (v2.6)
+- Új nézet az Iskolahálózat témában (oktatási és népességföldrajzi lap): **🔮 Ki jár majd iskolába?** – előrejelzés 2026/27–2031/32 községenként és a települések iskoláira, évjárat-továbbvezetéssel (SIIIR 2025/26 évfolyamai + születések 2011–2025). Részletek: [[Oktatasi terkep]].
+- Megye 2031/32-ig: elemi −14%, felső tagozat −4%, előkészítős −27% (3214 → kb. 2350). Visszamenőleges próba a TEMPO-idősoron: 4 év alatt a községek felénél 7%-nál kisebb eltérés.
+- Új: `szkriptek/web/jovo_adat.py` → `web/adat/jovo.js`; községkártya-szakasz, községlap 2. oldalán egy mondat.
+- Ellenőrzés: Playwright táblán (1920×1080) és telefonon (390×844): nézet, minden mutató, tanévváltás, lista → felugró ablak, községkártya (Bögöz, Csíkszereda, Kányád), tanügyi községlap (2 oldal, nem lóg ki; a kérdések száma ugyanannyi, mint előtte): 0 JS-hiba (csak a tesztkörnyezetben elérhetetlen csempék).
+- **Zsolt:** élesben megnézni a települési köröket és feliratokat; a kis iskolák (Marosfő, Fülpe, Fundoja) számai csak irányt mutatnak.
+
