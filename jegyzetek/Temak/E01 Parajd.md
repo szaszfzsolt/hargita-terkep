@@ -12,7 +12,7 @@ Az első „történetmesélő” nézet: görgethető lap, a térkép követi a
 6. A sós víz útja – Kis-Küküllő Parajdtól Balázsfalváig (OSM, 157 km), ivóvíz Maros megyében
 7. Mozog-e a föld? – radar (InSAR) vázlat, EGMS-réteg helye (**adat még nincs**, lásd lent)
 8. Turizmus – INS TEMPO: szálláshelyre érkezők évente (TUR104E) és havi vendégéjszakák (TUR105H); 570 ezer látogató (2023), helyi becslés ≈5%
-9. Mi lesz most? – idővonal 2025. július → 2026 ősz
+9. Mi lesz most? – idővonal 2025. július → 2026. december (utoljára frissítve: 2026-12-11), Erzsébet-tárna képeslap
 10. Összefoglalás, feladatok
 
 ## Adatok és szkriptek
@@ -33,7 +33,9 @@ Az első „történetmesélő” nézet: görgethető lap, a térkép követi a
 - [ ] **EGMS-adat (Zsolt):** bejelentkezés az EGMS Explorerbe (EU Login), Ortho Vertical 2020–2024 csempe Parajdra → a fájlt Claude feldolgozza. (Claude a beépített böngészőben is letöltheti, ha Zsolt bejelentkezett.)
 - [ ] A 2021–2025-ös EGMS-frissítés (várhatóan 2026 végén) már a katasztrófát is mutatja: ha megjelenik, ugyanez a lépés.
 - [ ] Zsolt nézze át: a Só-szoros jelölése (a patak OSM-vonalának a sófelszínhez legközelebbi pontja) a valódi betörési helyen van-e.
-- [ ] Fotók a fejezetekhez (Commons, szabad licenc): Só-szoros 2025, csövek, víznyelők.
+- [x] Fotók a fejezetekhez (2026-12-11): 6 Commons-kép a 2., 3., 8. és 9. fejezetben, `web/kepek/parajd/foto/`.
+- [ ] Katasztrófafotó (Só-szoros 2025, csövek, víznyelők): a Commonson még nincs szabad licencű kép. Ha megjelenik, vagy Zsolt saját fotót készít, a 4–5. fejezetbe kerülhet.
+- [ ] Hírek: a 9. fejezet idővonalát havonta érdemes frissíteni (veszélyhelyzet, új bánya, EGMS 2021–2025 megjelenése).
 
 ---
 **Kapcsolódó:** [[00 Projektnaplo|Projektnapló]] · [[Uj adatforrasok|Új adatforrások]] · [[Webes terkep|Webes térkép]]

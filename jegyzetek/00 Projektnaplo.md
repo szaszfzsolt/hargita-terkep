@@ -331,3 +331,9 @@
 - Javítva: a 3. oldalon a „… a többi a honlapon” sor 10 oszlopos volt, ezért a bejárási táblázat csak a hasáb felét töltötte ki (Zsolt jelezte, Felsőboldogfalva).
 - Helyismeret: Székelylengyelfalva Waldorf-iskolája (Udvarhely környékéről, iskolabusz Felsőboldogfalváról Udvarhelyen át); a megjegyzés az előrejelzés és az összevont osztályok felugró ablakában is.
 - Rendrakás a 3. oldalon: lakosság nélküli bejárási táblázat, kiegyenlített hasábok, tartalomhoz igazodó térképmagasság, Waldorf-lábjegyzet az előrejelzésnél. Mind a 67 egységen kifér minden, legalább 3 kérdéssel.
+
+## 2026-12-11 este – Parajd (E01) v1.1: friss hírek és fotók
+- 9. fejezet idővonala 2026. december 11-ig frissítve: a beomlásveszély csökkent, de a tározó és az elterelő rendszer még nincs kész (prefektus, nov. 4.); 60 bányászt elbocsátottak (nov. 23–24.); a SALROM szerint a régi bánya menthetetlen, sós tó lesz, próbafúrások egy új bányához és látogatható tárnához (jurnalul.ro, dec. 9.); veszélyhelyzet 2027. jan. 4-ig.
+- EGMS 2021–2025: a CLMS 2026 utolsó negyedévére ígérte, megjelenése még nem látszik; a lapon ezt jelezzük.
+- 6 Commons-fotó a fejezetekben (`web/kepek/parajd/foto/`, 1000 px, összesen kb. 1 MB): Sóhegy sófelszín, József-bánya beszakadt térsége, sós víz a Sóhegyen (RodicaB, CC BY-SA 4.0), bánya bejárata és belseje 2024 (Pasztilla, CC BY-SA 4.0), Erzsébet-tárna 1898, régi képeslap (CC0). A 2025-ös katasztrófáról (Só-szoros, csövek, víznyelők) a Commonson nincs szabad licencű fotó.
+- Ellenőrzés: Playwright, tábla (1366×768) és telefon (390×844): 6/6 kép betölt, nincs kilógás, 0 JS-hiba (a csempeszerverek a munkakörnyezetből nem érhetők el, ez nem a lap hibája).

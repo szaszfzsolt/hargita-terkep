@@ -55,6 +55,7 @@ Az idegen adatokra, képekre és könyvtárakra **a saját licencük vonatkozik*
 | Védett területek | `web/adat/vedett.js` | UNEP-WCMC és IUCN, Protected Planet (WDPA) |
 | Népesség | `web/adat/nepesseg.js`, `nepmult.js` | INS, 2011-es és 2021-es népszámlálás, INS TEMPO; 1850–2002: Varga E. Árpád, Erdély etnikai és felekezeti statisztikája |
 | Parajd-esettanulmány műholdképei | `web/kepek/parajd/s2/` | módosított Copernicus Sentinel-2 adatok (ESA), AWS Earth Search; szabad felhasználás forrásmegjelöléssel |
+| Parajd-esettanulmány fotói | `web/kepek/parajd/foto/` | Wikimedia Commons: RodicaB, Pasztilla aka Attila Terbócs (CC BY-SA 4.0), régi képeslap (CC0); szerző és licenc képenként a lapon |
 | Parajd: turizmus | `adatok/kesz/parajd/tempo_*.csv` | INS TEMPO Online (TUR104E, TUR105H) |
 | Témacsempék (vágás, erdővesztés, hőmérséklet) | `web/retegek/` | saját számítás Copernicus Sentinel-2, Hansen/UMD/Google/USGS/NASA (CC BY 4.0), USGS/NASA Landsat és NASA MODIS adatokból |
 | Látnivalók fotói | `web/kepek/latnivalok/` | Wikimedia Commons; közkincs, CC BY-SA 3.0 vagy 4.0; szerző és licenc képenként a térképen |

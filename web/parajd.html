@@ -75,6 +75,12 @@ section.lepes p{margin:0 0 12px}
 figure{margin:14px 0}
 figure svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
 figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+figure.foto img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+figure.foto.par{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+figure.foto.par img{aspect-ratio:3/4;object-fit:cover}
+figure.foto.par figcaption{grid-column:1/-1}
+.kred{display:block;font-size:12.5px;margin-top:2px}
+.kred a{color:var(--mut)}
 ol.ido{list-style:none;margin:10px 0;padding:0;border-left:3px solid var(--line)}
 ol.ido li{position:relative;padding:2px 0 12px 18px;font-size:16px;line-height:1.45}
 ol.ido li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
@@ -185,6 +191,7 @@ footer li{margin:3px 0}
       <figcaption>Egyszerűsített, nem méretarányos metszet. A sótömzs legnagyobb átmérője kb. 1,4 km, és 2700 m mélységig nyúlik le. A patak közvetlenül a só fölött folyik.</figcaption>
     </figure>
     <p>A só vízben oldódik. Ahol víz éri, üregek, víznyelők, beszakadások keletkeznek: ezt <b>sókarsztnak</b> nevezzük. Parajdon ezért a só és a víz találkozása mindig is veszélyes volt.</p>
+    <figure class="foto"><img src="kepek/parajd/foto/sohegy-sofelszin.jpg" alt="Fehér, csupasz sólejtők a parajdi Sóhegyen, fenyőkkel a peremen" loading="lazy" decoding="async"><figcaption>A Sóhegy természetvédelmi területen a só a felszínre bukkan. Az eső barázdákat old bele: ez a sókarszt (2020). <span class="kred">Fotó: RodicaB · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Salt_mountain_Praid_reserve.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>
     <p class="forras">Méretek: Infostart/MTI, 2024. június.</p>
   </section>
 
@@ -193,6 +200,7 @@ footer li{margin:3px 0}
     <h2>Egy patak, amely átvágja a sóhegyet</h2>
     <p>A Korond-patak délkeletről, Korond felől érkezik, és Parajdnál ömlik a Kis-Küküllőbe. Az utolsó szakaszán szűk szoroson, a <b>Só-szoroson</b> folyik át: itt a patakmeder közvetlenül a só fölött vezet.</p>
     <p>A meder alatt régi, felhagyott bányatérségek is vannak. Már korábban is előfordult, hogy víz szivárgott a bányába: 2024 májusában egy hónapra le kellett állítani a termelést és a látogatást.</p>
+    <figure class="foto par"><img src="kepek/parajd/foto/jozsef-banya-beszakadas.jpg" alt="A régi József-bánya beszakadt térsége tetőszerkezet alatt" loading="lazy" decoding="async"><img src="kepek/parajd/foto/sohegy-sos-viz.jpg" alt="Sókiválással fehér szélű patakocska fa vályúkkal a Sóhegy oldalában" loading="lazy" decoding="async"><figcaption>Balra: a régi József-bánya beszakadt térsége a Sóhegyen. Jobbra: sós víz folyik le a hegyoldalon, a partján fehér sókiválással (mindkettő 2020). <span class="kred">Fotó: RodicaB · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Joseph_mine,_Praid,_the_old_mines.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://commons.wikimedia.org/wiki/File:Joseph_mine,_old_mines.jpg" target="_blank" rel="noopener">2</a></span></figcaption></figure>
     <div class="jm"><span><i style="background:#2f8fd8"></i>Korond-patak</span><span><i style="background:#9ecbf0"></i>Kis-Küküllő</span><span><i class="p" style="background:#ffd23f"></i>sóbánya</span></div>
     <div class="kerdes"><b>Gondolkodj!</b> Mi történik, ha egy patak vize sóval érintkezik? Miért különösen veszélyes ez egy nagy esőzés idején?</div>
     <p class="forras">2024-es leállás: Agerpres, 2025. május 6. Vízrajz: © OpenStreetMap-közreműködők.</p>
@@ -254,7 +262,7 @@ footer li{margin:3px 0}
     </figure>
     <p>Az <b>Európai Talajmozgás-szolgáltatás (EGMS)</b> ezekből a mérésekből ingyenes térképet készít egész Európára. A legfrissebb változat a <b>2020–2024</b> közötti időszakot mutatja, vagyis a katasztrófa <b>előtti</b> állapotot: mozgott-e már akkor a Sóhegy, süllyedt-e a Só-szoros környéke?</p>
     <div class="kiemel" id="egmsAllapot">Az EGMS-adat még nincs a térképen: a letöltéshez bejelentkezés kell, ez a következő lépés. Addig a térkép a Sóhegyet mutatja 3D-ben.</div>
-    <p>A 2025-ös katasztrófát a 2021–2025-ös EGMS-frissítés fogja megmutatni. 2026 júliusában a bánya szeizmikus műszerei apró rengéseket (mikroszeizmicitást) jeleztek, és megnőtt a patak sótartalma. A hatóságok narancssárga riasztást rendeltek el, kitelepítés nélkül; a SALROM szerint semmi nem utalt beomlásra.</p>
+    <p>A 2025-ös katasztrófát a 2021–2025-ös EGMS-frissítés fogja megmutatni; ezt a szolgáltató 2026 utolsó negyedévére ígérte. 2026 júliusában a bánya szeizmikus műszerei apró rengéseket (mikroszeizmicitást) jeleztek, és megnőtt a patak sótartalma. A hatóságok narancssárga riasztást rendeltek el, kitelepítés nélkül; a SALROM szerint semmi nem utalt beomlásra.</p>
     <p class="forras">EGMS: Copernicus Land Monitoring Service (land.copernicus.eu). 2026. júliusi riasztás: SALROM-közlemény (2026. július 28.), economedia.ro, gandul.ro.</p>
   </section>
 
@@ -262,6 +270,7 @@ footer li{margin:3px 0}
     <span class="sz">8. Turizmus</span>
     <h2>Egy falu, amely a bányából élt</h2>
     <p>Parajdra a legtöbben gyógyulni jöttek: a bánya sós levegője a légúti betegeknek segít. A vendégházak, éttermek, árusok és a fürdő mind a bánya látogatóira épültek.</p>
+    <figure class="foto par"><img src="kepek/parajd/foto/banya-bejarat-2024.jpg" alt="A parajdi sóbánya alagútbejárata „Noroc bun – Jó szerencsét” felirattal" loading="lazy" decoding="async"><img src="kepek/parajd/foto/banya-belseje-2024.jpg" alt="Látogatók a sóbánya hatalmas, világos termében, játszótérrel és padokkal" loading="lazy" decoding="async"><figcaption>A sóbánya egy évvel a katasztrófa előtt: a bejárat „Jó szerencsét!” bányászköszöntéssel, lent a kőfalú termekben játszótér, padok, sétálók (2024. augusztus). <span class="kred">Fotó: Pasztilla aka Attila Terbócs · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Parajdi_s%C3%B3b%C3%A1nya_2024_01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://commons.wikimedia.org/wiki/File:Parajdi_s%C3%B3b%C3%A1nya_2024_06.jpg" target="_blank" rel="noopener">2</a></span></figcaption></figure>
     <div class="szam">
       <div><b>570 ezer</b><span>látogató a sóbányában (2023)</span></div>
       <div><b id="tSzall">–</b><span id="tSzallM">szálláshelyre érkezett turista</span></div>
@@ -277,15 +286,19 @@ footer li{margin:3px 0}
   <section class="lepes" data-lepes="jovo">
     <span class="sz">9. Mi lesz most?</span>
     <h2>Másfél évvel később</h2>
+    <p class="forras" style="margin-top:-6px">Utoljára frissítve: 2026. december 11.</p>
     <ol class="ido">
       <li><b>2025. július vége</b>Elkészül a patak ideiglenes elterelése a csöveken. Néhány nappal később egy felhőszakadás után a víz átbukik az ideiglenes gáton.</li>
       <li><b>2025. október</b>Az ellenőrző testület jelentése: az árvízveszélyt éveken át alábecsülték.</li>
       <li><b>2026. június</b>Terv: részben újranyitnák a nyolcvan éve lezárt Erzsébet-tárnát, vagy új kitermelési részt nyitnának.</li>
       <li><b>2026. július 25–27.</b>Mikroszeizmikus rengések, sósabb patakvíz, narancssárga riasztás.</li>
-      <li class="szurke"><b>2026 ősze</b>A községben a veszélyhelyzetet hónapról hónapra meghosszabbítják. A bánya víz alatt van.</li>
+      <li><b>2026 ősze</b>A községben a veszélyhelyzetet hónapról hónapra meghosszabbítják. A prefektus szerint egy hirtelen, nagyobb beomlás veszélye jelentősen csökkent, de az árhullámokat visszatartó tározó és vízelvezető rendszer még nem épült meg.</li>
+      <li><b>2026. november 23–24.</b>A SALROM a parajdi bánya 125 dolgozójából 60-at elbocsát. Mind a föld alatt dolgoztak, és a környéken kevés a munkahely.</li>
+      <li><b>2026. december</b>A SALROM igazgatója szerint a régi bánya nem menthető meg, valószínűleg sós tó lesz belőle. Próbafúrásokkal keresnek stabil helyet egy új bányának és egy új látogatható tárnának, de időpontot még nem mondanak. A veszélyhelyzet 2027. január 4-ig tart, a Só-szorosba tilos belépni.</li>
     </ol>
+    <figure class="foto"><img src="kepek/parajd/foto/erzsebet-tarna-1898.jpg" alt="Régi fekete-fehér képeslap: az 1898-as Erzsébet-tárna kőkapuja, előtte bányászok" loading="lazy" decoding="async"><figcaption>Az Erzsébet-tárna bejárata egy 20. század eleji képeslapon. A tárnát 1898-ban nyitották, később lezárták; 2026-ban felmerült, hogy részben újranyitják. <span class="kred">Fotó: ismeretlen szerző (régi képeslap) · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Salina_Praid,_intrarea_in_galeria_Erzsebet-Elisabeta.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>
     <div class="kiemel">A parajdi katasztrófa nem egyetlen nap alatt történt. Évekig szivárgott a víz, a figyelmeztetések ismertek voltak. A természeti folyamat (sóoldódás, árvíz) és az emberi döntések (bányászat, elmaradt mederrendezés) együtt vezettek ide.</div>
-    <p class="forras">Digi24 (2025. július 28.), Adevărul, 444.hu (2025. július 31.), ProTV (2025. október 18.), economx.hu (2026. június 4.), bzi.ro (2026. november).</p>
+    <p class="forras">Digi24 (2025. július 28.), Adevărul, 444.hu (2025. július 31.), ProTV (2025. október 18.), economx.hu (2026. június 4.), bzi.ro (2026. november), maszol.ro/Agerpres (2026. november 4. és 10., december 4.), jurnalul.ro (interjú a SALROM igazgatójával, 2026. december 9.).</p>
   </section>
 
   <section class="lepes" data-lepes="vege">
@@ -308,6 +321,7 @@ footer li{margin:3px 0}
       <li>Vízfolyások, települések, létesítmények: © OpenStreetMap-közreműködők (ODbL)</li>
       <li>Határok: geoBoundaries (CC BY 4.0) · magyar településnevek: Varga E. Árpád nyomán</li>
       <li>Talajmozgás: European Ground Motion Service (EGMS), Copernicus Land Monitoring Service</li>
+      <li>Fotók: Wikimedia Commons – RodicaB (CC BY-SA 4.0), Pasztilla aka Attila Terbócs (CC BY-SA 4.0), régi képeslap (CC0); a szerző és a licenc képenként a képaláírásban</li>
       <li>Hírek és számok: MTI/Infostart, Agerpres, Digi24, Szabad Európa Rádió, telex.hu/Transtelex, economx.hu, origo.hu, 444.hu, economedia.ro, bzi.ro, SALROM-közlemények (a pontos dátumok az egyes fejezetek alatt)</li>
     </ul>
     Készítette: Szász Ferenc Zsolt, Claude segítségével · <a href="https://github.com/szaszfzsolt/hargita-terkep">github.com/szaszfzsolt/hargita-terkep</a>
