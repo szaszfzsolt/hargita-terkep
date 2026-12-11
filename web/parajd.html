@@ -114,6 +114,23 @@ ol.ido li.szurke::before{border-color:var(--mut)}
 #cmpSor label{display:flex;align-items:center;gap:6px}
 #cmpSor select{font:inherit;font-size:15px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 6px}
 #cmpSor .gomb{min-height:40px}
+/* animált metszet */
+figure.metszet svg{background:var(--card)}
+.mtSzoveg{font-size:16px;min-height:3.2em;margin:10px 0 6px}
+.mtVez{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mtVez .gomb{min-height:40px}
+.mtLepesek{display:flex;flex-wrap:wrap;gap:6px}
+.mtLepesek button{font:inherit;font-size:13.5px;font-weight:600;min-height:36px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:2px 10px;cursor:pointer}
+.mtLepesek button[aria-current=step]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.mtFolyik{stroke-dasharray:6 6;animation:mtFolyik .6s linear infinite}
+@keyframes mtFolyik{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.mtFolyik{animation:none}}
+/* változáskiemelés */
+#cmpValt{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+#cmpValt.lathato{display:block}
+#cmpValtGomb[aria-pressed=true]{border-color:#e4572e;color:#e4572e}
+#cmpValtJm{font-size:13.5px;color:var(--mut)}
+#cmpValtJm i{display:inline-block;width:12px;height:12px;background:#ff2a2a;border-radius:3px;margin-right:5px;vertical-align:-1px}
 /* idősor a térképen */
 #ido{position:absolute;left:12px;right:12px;bottom:34px;z-index:3;background:rgba(13,24,36,.86);color:#fff;border-radius:12px;padding:8px 12px;display:none;font-size:15px}
 #ido.lathato{display:block}
@@ -215,22 +232,90 @@ footer li{margin:3px 0}
       <li><b>május 28–30.</b>A víz a látogatható részt is eléri. Miután a bánya megtelt, a patak visszatér a medrébe.</li>
       <li><b>június eleje</b>A hatóságok bejelentik: a bánya teljesen elárasztva, kb. 4 millió m³ víz van benne. A Só-szoros fölött kráterek nyílnak. A környékről több tucat embert kitelepítenek, a parajdi fürdőt bezárják.</li>
     </ol>
+    <p>Indítsd el a metszetet, vagy kattints a dátumokra: így követheted, merre jutott a víz.</p>
+    <figure class="metszet" id="metszet" style="color:var(--ink)">
+      <svg viewBox="0 0 560 330" role="img" aria-labelledby="mtCim">
+        <title id="mtCim">Animált metszet: hogyan töltötte meg a víz a parajdi sóbányát 2025 tavaszán</title>
+        <defs>
+          <pattern id="sopat2" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e8eff6"/><path d="M0 6h12M6 0v12" stroke="#cfdbe7" stroke-width=".8"/></pattern>
+          <linearGradient id="vizgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3e8"/><stop offset="1" stop-color="#1f5f9e"/></linearGradient>
+          <clipPath id="mtRegi"><path d="M105 182 Q110 128 125 106 Q140 128 145 182Z M160 182 Q166 132 180 110 Q194 132 200 182Z M214 182 Q220 142 232 122 Q244 142 250 182Z"/><rect x="105" y="176" width="190" height="8"/></clipPath>
+          <clipPath id="mtUj"><rect x="300" y="176" width="26" height="8"/><rect x="318" y="176" width="8" height="124"/><path d="M326 246 L332 214 L470 214 L476 246Z M326 300 L334 262 L472 262 L480 300Z"/></clipPath>
+        </defs>
+        <path d="M0 60 C40 58 90 62 118 66 L138 80 L162 80 L182 66 C220 56 260 36 300 34 C340 34 380 50 420 58 C470 62 520 60 560 60 V330 H0Z" fill="#d9c7a3"/>
+        <path d="M58 330 C52 240 68 150 104 100 Q118 84 138 84 L162 84 Q200 62 250 46 Q300 38 340 46 Q400 62 440 110 C480 170 500 250 496 330Z" fill="url(#sopat2)" stroke="#8aa4bd" stroke-width="1.5"/>
+        <!-- üregek (üresen) -->
+        <g fill="#3b3226" opacity=".85">
+          <path d="M105 182 Q110 128 125 106 Q140 128 145 182Z M160 182 Q166 132 180 110 Q194 132 200 182Z M214 182 Q220 142 232 122 Q244 142 250 182Z"/>
+          <rect x="105" y="176" width="190" height="8"/><rect x="300" y="176" width="26" height="8"/><rect x="318" y="176" width="8" height="124"/>
+          <path d="M326 246 L332 214 L470 214 L476 246Z M326 300 L334 262 L472 262 L480 300Z"/>
+          <rect x="437" y="40" width="6" height="174"/>
+        </g>
+        <!-- víz -->
+        <g clip-path="url(#mtRegi)"><rect id="mtVizRegi" x="0" y="184" width="560" height="200" fill="url(#vizgr)"/></g>
+        <g clip-path="url(#mtUj)"><rect id="mtVizUj" x="0" y="300" width="560" height="200" fill="url(#vizgr)"/></g>
+        <!-- védőgát -->
+        <g id="mtGat"><rect x="292" y="168" width="9" height="22" fill="#7a6a54" stroke="#3b3226"/></g>
+        <g id="mtGatTort" opacity="0"><path d="M292 168 l9 0 l-2 7 l3 4 l-4 5 l3 6 l-9 0 l2 -6 l-3 -5 l2 -5z" fill="#7a6a54" stroke="#3b3226" transform="rotate(14 296 180)"/></g>
+        <!-- beömlés -->
+        <g id="mtBeoml" fill="none" stroke="#2f8fd8" stroke-linecap="round" opacity="0">
+          <path class="mtFolyik" d="M146 82 Q140 95 128 112" stroke-width="5"/>
+          <path class="mtFolyik" d="M156 82 Q166 96 178 114" stroke-width="5"/>
+        </g>
+        <g id="mtNyelok" fill="#2b2117" opacity="0"><path d="M140 80 l5 7 l5 -7z M155 80 l4 6 l4 -6z"/></g>
+        <g id="mtKraterek" fill="#2b2117" opacity="0"><path d="M128 72 q8 12 16 0z M168 74 q7 10 14 0z M192 64 q6 9 12 0z"/></g>
+        <!-- patak -->
+        <ellipse id="mtPatak" cx="150" cy="79" rx="14" ry="3.2" fill="#2f8fd8"/>
+        <!-- feliratok -->
+        <g font-family="system-ui,sans-serif" font-size="13" fill="currentColor">
+          <text x="150" y="18" text-anchor="middle" font-weight="700">Só-szoros</text><path d="M150 22 V62" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/>
+          <text x="300" y="26" text-anchor="middle">Sóhegy</text>
+          <text x="455" y="36">akna</text>
+          <text x="20" y="112" font-size="12">régi, felhagyott</text><text x="20" y="127" font-size="12">bányák</text><path d="M86 122 L104 140" stroke="currentColor" opacity=".7"/>
+          <text x="262" y="160" font-size="12">védőgát</text>
+          <text x="490" y="232" font-size="12">látogatható</text><text x="490" y="246" font-size="12">rész</text>
+          <text x="490" y="278" font-size="12">termelő-</text><text x="490" y="292" font-size="12">szint</text><text x="490" y="306" font-size="11" opacity=".75">(Telegdy)</text>
+          <text x="80" y="315" font-size="12" opacity=".8">sótömzs</text>
+          <text id="mtTerfogat" x="300" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5f9e" opacity="0">≈ 4 millió m³ víz</text>
+        </g>
+        <g font-family="system-ui,sans-serif"><rect x="384" y="74" width="168" height="30" rx="8" fill="#0d1824" opacity=".85"/><text id="mtDatum" x="468" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#ffd23f"></text></g>
+      </svg>
+      <p class="mtSzoveg" id="mtSzoveg" aria-live="polite"></p>
+      <div class="mtVez">
+        <button class="gomb" id="mtLejatsz" type="button">▶ Lejátszás</button>
+        <div class="mtLepesek" id="mtLepesek" role="group" aria-label="A katasztrófa szakaszai"></div>
+      </div>
+      <figcaption>Vázlat, nem méretarányos: az üregek helye, alakja és mélysége csak jelképes. A szakaszok a fenti idővonalat követik.</figcaption>
+    </figure>
     <p>A térképen a lapozóval végignézheted a műholdképeket. Figyeld a Só-szorost: hol jelenik meg csupasz föld, munkagép, új út?</p>
     <div class="kiemel">A Sentinel-2 műhold néhány naponta lefényképezi a területet, de csak felhőmentes napokon látunk valamit. Egy képpont 10 × 10 méter: egy autó nem látszik, egy új út vagy egy letarolt partszakasz igen.</div>
     <p class="forras">Infostart/MTI (2025. május 28., június 3–6.), Digi24, Szabad Európa Rádió (romania.europalibera.org, 2025. október), economx.hu.</p>
   </section>
 
+  <section class="lepes" data-lepes="kocka">
+    <span class="sz">5. Mekkora 4 millió m³?</span>
+    <h2>Egy vízkocka a Sóhegy fölött</h2>
+    <p>A bányát kb. <b>4 millió m³</b> víz töltötte meg. Ez a szám túl nagy ahhoz, hogy el tudjuk képzelni. Öntsük hát a vizet egyetlen kockába! A térképen ez a kocka áll a Sóhegy fölött, a domborzat valódi magasságával, nagyítás nélkül.</p>
+    <div class="szam">
+      <div><b>≈ 159 m</b><span>a kocka éle: mint egy 50 emeletes toronyház</span></div>
+      <div><b>≈ 1600</b><span>olimpiai úszómedence (egyenként 50 × 25 × 2 m = 2500 m³)</span></div>
+    </div>
+    <div class="gombsor"><button type="button" id="kockaUjra">▶ Építsd fel újra a kockát</button></div>
+    <div class="kerdes"><b>Számold ki!</b> Szorozd össze: 159 × 159 × 159. Mennyi jön ki? És ha tudod, hogy egy kád kb. 0,15 m³ vizet fogad be: hány kádnyi víz ömlött a bányába?</div>
+    <p class="forras">Vízmennyiség: a hatóságok 2025. júniusi becslése (lásd a 4. fejezet forrásait). A kocka és a medencék saját számítás.</p>
+  </section>
+
   <section class="lepes" data-lepes="osszevet">
-    <span class="sz">5. Előtte – utána</span>
+    <span class="sz">6. Előtte – utána</span>
     <h2>Mit lát a műhold?</h2>
     <p>Húzd a térképen a csúszkát! Balra egy katasztrófa előtti, jobbra egy későbbi felvétel. A sárga pöttyök a fontos helyeket jelölik.</p>
     <p>Az elterelés: a patak vizét 2 méter átmérőjű csövekbe fogták, és a hegyoldalhoz rögzítve, a patak régi, ősi medre mentén vezették el a sótömzs fölött. Az ideiglenes munkák 2025 júliusának végére készültek el; a végleges elterelés a patak felső szakaszán tervezett tározókkal együtt még hátravan.</p>
-    <div class="kerdes"><b>Figyeld meg!</b> Keress három különbséget a két kép között! Melyik változást okozta a víz, és melyiket az ember?</div>
+    <div class="kerdes"><b>Figyeld meg!</b> Keress három különbséget a két kép között! Melyik változást okozta a víz, és melyiket az ember? Utána nyomd meg a <b>Mi változott?</b> gombot: a gép pirossal jelöli, ahol a felszín kivilágosodott. Minden piros folt a katasztrófa nyoma? Nézd meg a szántókat és a kaszálókat is!</div>
     <p class="forras">Felvételek: módosított Copernicus Sentinel-2 adatok (ESA), az AWS Earth Search archívumából. Elterelés: Infostart/MTI (2025. június 3.), origo.hu, SALROM-közlemény (2025. július).</p>
   </section>
 
   <section class="lepes" data-lepes="sos">
-    <span class="sz">6. A sós víz útja</span>
+    <span class="sz">7. A sós víz útja</span>
     <h2>Patakból folyóba, folyóból a csapba</h2>
     <p>Az elárasztott bányából és a beszakadt mederből sós víz került a Korond-patakba, onnan a <b>Kis-Küküllőbe</b>. A folyó Parajdtól nyugatra, Sóváradon, Makfalván, Erdőszentgyörgyön és Dicsőszentmártonon át kb. 160 km-t tesz meg Balázsfalváig, ahol a Nagy-Küküllővel egyesül.</p>
     <p>2025 júniusában a Kis-Küküllő sótartalma többször megugrott: amikor bányafödém-darabok omlottak be, és amikor a mederben dolgozó gépek felkavarták a sós vizet. A víztisztítók nem tudták kiszűrni a sót. <b>Maros megye 16 településén</b> ihatatlanná vált a csapvíz, köztük Dicsőszentmártonban is. Sótalanító berendezéseket kellett felállítani.</p>
@@ -240,7 +325,7 @@ footer li{margin:3px 0}
   </section>
 
   <section class="lepes" data-lepes="radar">
-    <span class="sz">7. Mozog-e a föld?</span>
+    <span class="sz">8. Mozog-e a föld?</span>
     <h2>Radar az űrből: milliméterek a magasból</h2>
     <p>A <b>Sentinel-1</b> radarműholdak felhőn át és éjjel is „látnak”. Hat–tizenkét naponta mérik, milyen messze van tőlük a felszín. Ha két mérés között a talaj néhány millimétert süllyed, a visszavert hullám fázisa megváltozik. Ezt a módszert <b>radarinterferometriának</b> (InSAR) nevezzük.</p>
     <figure>
@@ -267,7 +352,7 @@ footer li{margin:3px 0}
   </section>
 
   <section class="lepes" data-lepes="turizmus">
-    <span class="sz">8. Turizmus</span>
+    <span class="sz">9. Turizmus</span>
     <h2>Egy falu, amely a bányából élt</h2>
     <p>Parajdra a legtöbben gyógyulni jöttek: a bánya sós levegője a légúti betegeknek segít. A vendégházak, éttermek, árusok és a fürdő mind a bánya látogatóira épültek.</p>
     <figure class="foto par"><img src="kepek/parajd/foto/banya-bejarat-2024.jpg" alt="A parajdi sóbánya alagútbejárata „Noroc bun – Jó szerencsét” felirattal" loading="lazy" decoding="async"><img src="kepek/parajd/foto/banya-belseje-2024.jpg" alt="Látogatók a sóbánya hatalmas, világos termében, játszótérrel és padokkal" loading="lazy" decoding="async"><figcaption>A sóbánya egy évvel a katasztrófa előtt: a bejárat „Jó szerencsét!” bányászköszöntéssel, lent a kőfalú termekben játszótér, padok, sétálók (2024. augusztus). <span class="kred">Fotó: Pasztilla aka Attila Terbócs · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Parajdi_s%C3%B3b%C3%A1nya_2024_01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://commons.wikimedia.org/wiki/File:Parajdi_s%C3%B3b%C3%A1nya_2024_06.jpg" target="_blank" rel="noopener">2</a></span></figcaption></figure>
@@ -284,7 +369,7 @@ footer li{margin:3px 0}
   </section>
 
   <section class="lepes" data-lepes="jovo">
-    <span class="sz">9. Mi lesz most?</span>
+    <span class="sz">10. Mi lesz most?</span>
     <h2>Másfél évvel később</h2>
     <p class="forras" style="margin-top:-6px">Utoljára frissítve: 2026. december 11.</p>
     <ol class="ido">
@@ -302,7 +387,7 @@ footer li{margin:3px 0}
   </section>
 
   <section class="lepes" data-lepes="vege">
-    <span class="sz">10. Összefoglalás</span>
+    <span class="sz">11. Összefoglalás</span>
     <h2>Mit tanultunk?</h2>
     <p>Parajd példáján egyszerre látszik a <b>földtan</b> (sódiapír, sókarszt), a <b>vízrajz</b> (patak, folyó, vízgyűjtő), a <b>gazdaság</b> (bányászat, turizmus) és a <b>műholdas megfigyelés</b> (optikai kép és radar).</p>
     <div class="kerdes"><b>Feladatok</b><br>
@@ -340,6 +425,7 @@ footer li{margin:3px 0}
     <div id="cmpKep"><div class="belso" id="cmpBelso">
       <img id="cmpElotte" alt="Felvétel a katasztrófa előtt">
       <img id="cmpUtana" alt="Felvétel a katasztrófa után">
+      <canvas id="cmpValt" aria-hidden="true"></canvas>
       <div id="cmpTu"></div>
       <div id="cmpVonal"></div>
     </div>
@@ -348,7 +434,9 @@ footer li{margin:3px 0}
     <div id="cmpSor">
       <label>Előtte <select id="cmpA"></select></label>
       <label>Utána <select id="cmpB"></select></label>
+      <button class="gomb" id="cmpValtGomb" aria-pressed="false">Mi változott?</button>
       <button class="gomb" id="cmpNagy">Az egész kivágat</button>
+      <span id="cmpValtJm" hidden><i></i>kivilágosodott, csupasz felszín</span>
       <button class="gomb" id="cmpBezar">Vissza a térképre</button>
     </div>
   </div>
@@ -359,6 +447,59 @@ footer li{margin:3px 0}
 <script src="adat/adat.js"></script>
 <script src="adat/betuk.js"></script>
 <script src="adat/parajd.js"></script>
+<script>
+/* ---------- animált metszet (4. fejezet) – térkép nélkül is működik ---------- */
+(function(){
+'use strict';
+var $=function(q){return document.querySelector(q);};
+if(!$('#metszet')) return;
+var csendes=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// old/uj: a vízfelszín y-koordinátája a régi és az új bányarészben (kisebb = magasabb)
+var L=[
+ {g:'Szivárgás',d:'2025. május eleje',t:'Tartós esőzés. A patak vize a meder repedésein át a régi, felhagyott bányákba szivárog.',old:174,uj:300,be:.35,ny:0,kr:0,gat:0,pa:1,tf:0},
+ {g:'Víznyelők',d:'2025. május vége',t:'A Só-szorosban víznyelők nyílnak. A patak a régi bányákba zúdul, és azok gyorsan megtelnek.',old:126,uj:300,be:1,ny:1,kr:0,gat:0,pa:.45,tf:0},
+ {g:'A gát enged',d:'2025. május vége',t:'A föld alatti védőgát enged. A víz lezúdul a mélyebb szintekre: a termelőszint (Telegdy-bánya) víz alá kerül.',old:166,uj:254,be:1,ny:1,kr:0,gat:1,pa:.45,tf:0},
+ {g:'Látogatható rész',d:'2025. május 28–30.',t:'A víz eléri a látogatható részt is. Az akna és a tárnák sorra megtelnek.',old:142,uj:176,be:1,ny:1,kr:0,gat:1,pa:.45,tf:0},
+ {g:'Tele a bánya',d:'2025. június eleje',t:'A bánya színültig tele: kb. 4 millió m³ víz van benne. A patak visszatér a medrébe, a Só-szoros fölött kráterek nyílnak.',old:106,uj:176,be:0,ny:0,kr:1,gat:1,pa:1,tf:1}
+];
+var cur=Object.assign({},L[0]), idx=0, anim=null, lejatszIdo=null;
+function rajzol(st){
+  $('#mtVizRegi').setAttribute('y',st.old); $('#mtVizUj').setAttribute('y',st.uj);
+  $('#mtBeoml').setAttribute('opacity',st.be); $('#mtNyelok').setAttribute('opacity',st.ny); $('#mtKraterek').setAttribute('opacity',st.kr);
+  $('#mtGat').setAttribute('opacity',1-st.gat); $('#mtGatTort').setAttribute('opacity',st.gat);
+  $('#mtPatak').setAttribute('opacity',st.pa); $('#mtTerfogat').setAttribute('opacity',st.tf);
+}
+var KULCS=['old','uj','be','ny','kr','gat','pa','tf'];
+function menj(i,ido){
+  idx=i; var cel=L[i], tol=Object.assign({},cur), t0=null, T=csendes?0:(ido==null?1300:ido);
+  $('#mtDatum').textContent=cel.d; $('#mtSzoveg').innerHTML='<b>'+cel.d+'.</b> '+cel.t;
+  document.querySelectorAll('#mtLepesek button').forEach(function(b,j){ if(j===i) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  cancelAnimationFrame(anim);
+  function lep(ts){
+    if(t0==null) t0=ts; var x=T?Math.min(1,(ts-t0)/T):1, e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+    KULCS.forEach(function(k){ cur[k]=tol[k]+(cel[k]-tol[k])*e; }); rajzol(cur);
+    if(x<1) anim=requestAnimationFrame(lep);
+  }
+  anim=requestAnimationFrame(lep);
+}
+function megall(){ clearInterval(lejatszIdo); lejatszIdo=null; $('#mtLejatsz').textContent=idx===L.length-1?'↺ Újra':'▶ Lejátszás'; }
+function lejatsz(){
+  if(lejatszIdo){ megall(); return; }
+  if(idx>=L.length-1) menj(0,600);
+  $('#mtLejatsz').textContent='❚❚ Megállítás';
+  lejatszIdo=setInterval(function(){ if(idx>=L.length-1){ megall(); return; } menj(idx+1); if(idx>=L.length-1) megall(); },3200);
+}
+$('#mtLepesek').innerHTML=L.map(function(l,i){ return '<button type="button" data-i="'+i+'">'+(i+1)+'. '+l.g+'</button>'; }).join('');
+$('#mtLepesek').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; megall(); menj(+b.dataset.i); megall(); });
+$('#mtLejatsz').addEventListener('click',lejatsz);
+menj(0,0);
+// ha először görget oda, magától elindul
+if(!csendes&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); if(idx===0&&!lejatszIdo) lejatsz(); } },{threshold:.6});
+  io.observe($('#metszet svg'));
+}
+})();
+</script>
 <script>
 (function(){
 'use strict';
@@ -381,6 +522,12 @@ function datumHu(d){ var p=d.split('-'); return p[0]+'. '+HONAP[+p[1]-1]+' '+(+p
 function legkozelebbi(d){ var t=Date.parse(d),b=null,bd=1e15; KEPEK.forEach(function(k,i){ var x=Math.abs(Date.parse(k.datum)-t); if(x<bd){bd=x;b=i;} }); return b; }
 var DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 var ures={type:'FeatureCollection',features:[]};
+/* 4 millió m³ = egy 158,7 m élű kocka, a Sóhegy fölé állítva */
+var KOCKA_EL=Math.cbrt(4e6), KOCKA_KP=[25.1192,46.5451];
+function kockaGeo(){
+  var f=KOCKA_EL/2, dy=f/111320, dx=f/(111320*Math.cos(KOCKA_KP[1]*Math.PI/180)), x=KOCKA_KP[0], y=KOCKA_KP[1];
+  return {type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[x-dx,y-dy],[x+dx,y-dy],[x+dx,y+dy],[x-dx,y+dy],[x-dx,y-dy]]]}}]};
+}
 
 var stilus={version:8,glyphs:'betu://{fontstack}/{range}',
   sources:{
@@ -394,7 +541,8 @@ var stilus={version:8,glyphs:'betu://{fontstack}/{range}',
     pontok:{type:'geojson',data:P.pontok||ures},
     telep:{type:'geojson',data:P.telepulesek||ures},
     szall:{type:'geojson',data:P.szallasok||ures},
-    egms:{type:'geojson',data:P.egms||ures,attribution:'Talajmozgás: EGMS, Copernicus Land Monitoring Service'}
+    egms:{type:'geojson',data:P.egms||ures,attribution:'Talajmozgás: EGMS, Copernicus Land Monitoring Service'},
+    kocka:{type:'geojson',data:kockaGeo()}
   },
   layers:[
     {id:'hatter',type:'background',paint:{'background-color':'#1b2a3a'}},
@@ -411,6 +559,7 @@ var stilus={version:8,glyphs:'betu://{fontstack}/{range}',
     {id:'szall',type:'circle',source:'szall',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],12,3,16,7],'circle-color':'#ffd23f','circle-stroke-color':'#0d1824','circle-stroke-width':1.2}},
     {id:'telep-pont',type:'circle',source:'telep',paint:{'circle-radius':4,'circle-color':'#fff','circle-stroke-color':'#0d1824','circle-stroke-width':1.5}},
     {id:'telep-nev',type:'symbol',source:'telep',layout:{'text-field':['get','n'],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],8,13,12,17],'text-offset':[0,0.8],'text-anchor':'top','text-padding':2},paint:{'text-color':'#fff','text-halo-color':'#0d1824','text-halo-width':1.8}},
+    {id:'kocka',type:'fill-extrusion',source:'kocka',layout:{visibility:'none'},paint:{'fill-extrusion-color':'#2f8fd8','fill-extrusion-opacity':0.8,'fill-extrusion-height':0,'fill-extrusion-base':0,'fill-extrusion-vertical-gradient':true}},
     {id:'pont',type:'circle',source:'pontok',paint:{'circle-radius':7,'circle-color':'#ffd23f','circle-stroke-color':'#0d1824','circle-stroke-width':2}},
     {id:'pont-nev',type:'symbol',source:'pontok',layout:{'text-field':['get','n'],'text-font':['Noto Sans Medium'],'text-size':15,'text-offset':[0,1],'text-anchor':'top','text-max-width':10,'text-padding':2},paint:{'text-color':'#ffd23f','text-halo-color':'#0d1824','text-halo-width':2}}
   ]};
@@ -451,15 +600,29 @@ var LEPES={
   osszevet:function(){ terep(false); s2Mutat(P.kepek.utana,1); cmpNyit(); cim(''); },
   sos:function(){ terep(false); s2Off(); lathato('sosviz',true); cim('A Kis-Küküllő Parajdtól Balázsfalváig','A sós víz a folyóval lefelé, nyugat felé haladt'); },
   radar:function(){ terep(true,1.8); s2Mutat(P.kepek.utolso,1); if(P.egms&&P.egms.features.length){ lathato('egms',true); $('#egmsJm').classList.add('lathato'); cim('Talajmozgás 2020–2024 (EGMS)','Pontonként az átlagos függőleges sebesség, mm/év'); } else cim('A Sóhegy 3D-ben','Ide kerül az EGMS talajmozgás-térképe (2020–2024)'); },
+  kocka:function(){ terep(true,1); s2Mutat(P.kepek.utolso,1); var keskeny=$('#map').clientWidth<600;
+    map.flyTo({center:[25.1150,46.5418],zoom:keskeny?13.8:14.6,pitch:62,bearing:-28,duration:2200}); lathato('kocka',true); setTimeout(function(){ if(aktiv==='kocka') kockaNo(); },900); },
   turizmus:function(){ terep(false); s2Mutat(P.kepek.utolso,0.9); lathato('szall',true); cim('Szállások, vendéglátóhelyek, látnivalók Parajdon','Sárga pont: az OpenStreetMapben jelölt turisztikai hely'); },
   jovo:function(){ terep(true,1.6); s2Mutat(P.kepek.utolso,1); cim('A Só-szoros ma','Sentinel-2, '+(KEPEK[P.kepek.utolso]?datumHu(KEPEK[P.kepek.utolso].datum):'')); },
   vege:function(){ terep(false); s2Off(); cim('Parajd és a Sóvidék'); }
 };
+var kockaAnim=null;
+function kockaNo(){
+  cancelAnimationFrame(kockaAnim); var t0=null, T=matchMedia('(prefers-reduced-motion: reduce)').matches?0:2800;
+  function lep(ts){
+    if(t0==null) t0=ts; var x=T?Math.min(1,(ts-t0)/T):1, e=1-Math.pow(1-x,3), h=KOCKA_EL*e;
+    map.setPaintProperty('kocka','fill-extrusion-height',h);
+    cim('4 millió m³ víz egyetlen kockában','A kocka magassága: '+Math.round(h)+' m · víz: '+Math.round(KOCKA_EL*KOCKA_EL*h/1e4)/100+' millió m³ · valódi magasságok, nagyítás nélkül');
+    if(x<1) kockaAnim=requestAnimationFrame(lep);
+  }
+  kockaAnim=requestAnimationFrame(lep);
+}
 function s2Off(){ if(map.getLayer('s2kep')) map.setPaintProperty('s2kep','raster-opacity',0); }
 function alap(){
-  folyas(false); idoBe(false); cmpZar(true); lathato('sosviz',false); lathato('egms',false); lathato('szall',false);
+  folyas(false); idoBe(false); cmpZar(true); cancelAnimationFrame(kockaAnim); lathato('kocka',false); if(map.getLayer('kocka')) map.setPaintProperty('kocka','fill-extrusion-height',0); lathato('sosviz',false); lathato('egms',false); lathato('szall',false);
   $('#egmsJm').classList.remove('lathato'); clearInterval(lejatszIdo); $('#idoLejatsz').textContent='▶';
 }
+var PLUSZ_PONT={kocka:['Sóhegy','Só-szoros','Sóbánya (bejárat)']};
 function lepes(nev){
   if(!kesz||nev===aktiv) return;
   aktiv=nev;
@@ -468,9 +631,11 @@ function lepes(nev){
   var n=P.nezet[nev], keskeny=$('#map').clientWidth<600;
   if(n){ if(n.bounds) map.fitBounds(n.bounds,{padding:keskeny?16:40,pitch:n.pitch||0,bearing:n.bearing||0,duration:2200}); else map.flyTo({center:n.center,zoom:n.zoom-(keskeny?0.9:0),pitch:n.pitch||0,bearing:n.bearing||0,duration:2200,essential:true}); }
   (LEPES[nev]||function(){})();
-  var p=map.getSource('pontok'); if(p) p.setData({type:'FeatureCollection',features:(P.pontok.features||[]).filter(function(f){ return (f.properties.l||'').split(' ').indexOf(nev)>=0; })});
+  var p=map.getSource('pontok'); if(p) p.setData({type:'FeatureCollection',features:(P.pontok.features||[]).filter(function(f){ return (f.properties.l||'').split(' ').indexOf(nev)>=0||(PLUSZ_PONT[nev]||[]).indexOf(f.properties.n)>=0; })});
   var t=map.getSource('telep'); if(t) t.setData({type:'FeatureCollection',features:(P.telepulesek.features||[]).filter(function(f){ return (f.properties.l||'').split(' ').indexOf(nev)>=0; })});
 }
+
+$('#kockaUjra').addEventListener('click',function(){ if(aktiv==='kocka') kockaNo(); else document.querySelector('section[data-lepes=kocka]').scrollIntoView({behavior:'smooth',block:'center'}); });
 
 /* ---------- időcsúszka ---------- */
 function idoBe(be){ $('#ido').classList.toggle('lathato',be&&KEPEK.length>0); }
@@ -489,7 +654,43 @@ function cmpKepek(){
   var a=KEPEK[+$('#cmpA').value], b=KEPEK[+$('#cmpB').value]; if(!a||!b) return;
   $('#cmpElotte').src=kepUrl(a); $('#cmpUtana').src=kepUrl(b);
   $('#cmpBalC').textContent=datumHu(a.datum); $('#cmpJobbC').textContent=datumHu(b.datum);
+  if(valtBe) valtFrissit();
 }
+/* „Mi változott?” – ahol a második képen a felszín kivilágosodott és kevésbé zöld (csupasz föld, munkaterület, út) */
+var valtBe=false, valtSzam=0;
+function valtFrissit(){
+  var sz=++valtSzam, ia=$('#cmpElotte'), ib=$('#cmpUtana');
+  function kesz(im){ return im.decode?im.decode().catch(function(){}):Promise.resolve(); }
+  Promise.all([kesz(ia),kesz(ib)]).then(function(){ if(sz===valtSzam) valtSzamol(ia,ib); });
+}
+function valtSzamol(ia,ib){
+  var w=ia.naturalWidth, h=ia.naturalHeight, jm=$('#cmpValtJm'), A, B;
+  if(!w||!h||ib.naturalWidth!==w) return;
+  try{
+    var o=document.createElement('canvas'); o.width=w; o.height=h; var x=o.getContext('2d',{willReadFrequently:true});
+    x.drawImage(ia,0,0); A=x.getImageData(0,0,w,h).data; x.drawImage(ib,0,0); B=x.getImageData(0,0,w,h).data;
+  }catch(e){ jm.textContent='Ez a gomb csak a weboldalon működik (a gépre mentett fájlnál a böngésző nem engedi).'; jm.hidden=false; return; }
+  var n=w*h, La=new Float32Array(n), Lb=new Float32Array(n), ha=new Uint32Array(256), hb=new Uint32Array(256), i, j;
+  for(i=0;i<n;i++){ j=i*4; La[i]=(A[j]+A[j+1]+A[j+2])/3; Lb[i]=(B[j]+B[j+1]+B[j+2])/3; ha[La[i]|0]++; hb[Lb[i]|0]++; }
+  function med(hh){ var c=0; for(var v=0;v<256;v++){ c+=hh[v]; if(c>=n/2) return v||1; } return 1; }
+  var k=med(ha)/med(hb), m=new Uint8Array(n);
+  for(i=0;i<n;i++){ j=i*4; var gA=A[j+1]-(A[j]+A[j+2])/2, gB=B[j+1]-(B[j]+B[j+2])/2;
+    if(Lb[i]*k-La[i]>28 && gB-gA<-4 && Lb[i]>110) m[i]=1; }
+  // zaj ellen: csak a legalább 6 képpontos foltok maradnak
+  var lat=new Uint8Array(n), verem=new Int32Array(n), folt=new Int32Array(n), ki=new Uint8ClampedArray(n*4);
+  for(i=0;i<n;i++){ if(!m[i]||lat[i]) continue;
+    var sp=0, db=0; verem[sp++]=i; lat[i]=1;
+    while(sp){ var q=verem[--sp]; folt[db++]=q; var qx=q%w, cs=[qx>0?q-1:-1, qx<w-1?q+1:-1, q-w, q+w];
+      for(var c=0;c<4;c++){ var r=cs[c]; if(r>=0&&r<n&&m[r]&&!lat[r]){ lat[r]=1; verem[sp++]=r; } } }
+    if(db>=6) for(c=0;c<db;c++){ j=folt[c]*4; ki[j]=255; ki[j+1]=42; ki[j+2]=42; ki[j+3]=220; }
+  }
+  var cv=$('#cmpValt'); cv.width=w; cv.height=h; cv.getContext('2d').putImageData(new ImageData(ki,w,h),0,0);
+  jm.innerHTML='<i></i>kivilágosodott, csupasz felszín'; jm.hidden=false;
+}
+$('#cmpValtGomb').addEventListener('click',function(){
+  valtBe=!valtBe; this.setAttribute('aria-pressed',valtBe); $('#cmpValt').classList.toggle('lathato',valtBe);
+  if(valtBe) valtFrissit(); else $('#cmpValtJm').hidden=true;
+});
 var cmpZoom=2.2;
 function kepHely(c){ // lon/lat → a kivágat törtrésze (Web Mercator)
   function mx(l){ return l*Math.PI/180; } function my(f){ return Math.log(Math.tan(Math.PI/4+f*Math.PI/360)); }
@@ -507,7 +708,7 @@ function cmpMeret(){
   var bal=Math.max(0,-x)/w*100, jobb=Math.min(w,W-x)/w*100; cmpAllit((bal+jobb)/2);
   $('#cmpNagy').textContent=cmpZoom>1?'Az egész kivágat':'Nagyítás a Só-szorosra';
 }
-function cmpAllit(p){ cmpPoz=Math.max(0,Math.min(100,p)); $('#cmpUtana').style.clipPath='inset(0 0 0 '+cmpPoz+'%)'; $('#cmpVonal').style.left=cmpPoz+'%'; }
+function cmpAllit(p){ cmpPoz=Math.max(0,Math.min(100,p)); $('#cmpUtana').style.clipPath=$('#cmpValt').style.clipPath='inset(0 0 0 '+cmpPoz+'%)'; $('#cmpVonal').style.left=cmpPoz+'%'; }
 function cmpNyit(){ if(!KEPEK.length) return; $('#cmp').classList.add('lathato'); cmpMeret(); cmpKepek(); }
 function cmpZar(csendes){ $('#cmp').classList.remove('lathato'); }
 if(KEPEK.length){ opciok($('#cmpA'),P.kepek.elotte); opciok($('#cmpB'),P.kepek.utana); }

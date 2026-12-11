@@ -337,3 +337,10 @@
 - EGMS 2021–2025: a CLMS 2026 utolsó negyedévére ígérte, megjelenése még nem látszik; a lapon ezt jelezzük.
 - 6 Commons-fotó a fejezetekben (`web/kepek/parajd/foto/`, 1000 px, összesen kb. 1 MB): Sóhegy sófelszín, József-bánya beszakadt térsége, sós víz a Sóhegyen (RodicaB, CC BY-SA 4.0), bánya bejárata és belseje 2024 (Pasztilla, CC BY-SA 4.0), Erzsébet-tárna 1898, régi képeslap (CC0). A 2025-ös katasztrófáról (Só-szoros, csövek, víznyelők) a Commonson nincs szabad licencű fotó.
 - Ellenőrzés: Playwright, tábla (1366×768) és telefon (390×844): 6/6 kép betölt, nincs kilógás, 0 JS-hiba (a csempeszerverek a munkakörnyezetből nem érhetők el, ez nem a lap hibája).
+
+## 2026-12-11 este – Parajd (E01) v2: látványosabb
+- **Animált metszet** a 4. fejezetben: a víz útja öt szakaszban (szivárgás, víznyelők, a védőgát enged, látogatható rész, tele a bánya), vízszint-animációval, dátumokkal; magától indul, ha odagörgetünk, gombokkal léptethető; `prefers-reduced-motion` mellett nincs animáció. Térkép nélkül is működik (külön szkript).
+- **Új 5. fejezet: „Mekkora 4 millió m³?”** – 158,7 m élű vízkocka nő ki a Sóhegy fölött (fill-extrusion, domborzat nagyítás nélkül), élő m³-számlálóval; ≈1600 olimpiai medence. A többi fejezet eggyel hátrébb került (11 fejezet).
+- **„Mi változott?” gomb** az előtte–utána csúszkán: pirossal a kivilágosodott, kevésbé zöld képpontok; a szántók és kaszálók is jelennek, ez feladat lett („minden piros folt a katasztrófa nyoma?”).
+- Ötletelés eredménye (nincs kész): a sós víz animált útja, filmszerű nyitás, animált turizmusgrafikon, Esri Wayback nagy felbontású légifotó (ellenőrizendő). A Miskolci Egyetem 2025-ös Parajd-cikkét visszavonták (RETRACTED), nem használjuk.
+- Ellenőrzés: Playwright, tábla (1366×768) és telefon (390×844): metszet mind az 5 szakaszban, kocka, változáskiemelés két képpárral, nincs kilógás, 0 JS-hiba (a külső csempéket a teszt letiltotta, mert a munkakörnyezet nem éri el őket).
